@@ -1,1 +1,25 @@
-{"name":"MendiPlan","short_name":"MendiPlan","start_url":"./","display":"standalone","background_color":"#f5f7f6","theme_color":"#064e3b","icons":[{"src":"./logo.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "MendiGo — Planificador de Rutas",
+  "short_name": "MendiGo",
+  "description": "Mapa, ruleta e itinerarios de rutas de montaña y planes outdoor",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
