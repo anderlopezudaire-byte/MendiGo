@@ -441,6 +441,196 @@
     }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+    /* MIS SITIOS: TOOLBAR, COLUMN SWITCHER & COMPACT CARDS */
+    .sites-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 2px 0;
+    }
+    .sites-count-badge {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .view-switcher {
+      display: flex;
+      gap: 5px;
+    }
+    .view-col-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .view-col-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .sites-grid {
+      display: grid;
+      gap: 8px;
+    }
+    .sites-grid.cols-1 {
+      grid-template-columns: 1fr;
+    }
+    .sites-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sites-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .sites-grid .empty-state {
+      grid-column: 1 / -1;
+    }
+    .card.site-compact-card {
+      padding: 0;
+      overflow: hidden;
+      transition: box-shadow 0.18s ease;
+    }
+    .site-compact-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .site-compact-head:active {
+      background: #f8fafc;
+    }
+    .site-compact-cat {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      background: var(--primary-light);
+    }
+    .site-compact-name {
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .site-compact-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .site-compact-count {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .site-compact-count.done { background: var(--success-light); color: #065f46; }
+    .site-compact-count.partial { background: var(--warn-light); color: #92400e; }
+    .site-compact-count.pending { background: var(--danger-light); color: #991b1b; }
+    .site-compact-chev {
+      font-size: 11px;
+      color: var(--muted);
+      transition: transform 0.18s ease;
+    }
+    .card.site-compact-card.expanded .site-compact-chev {
+      transform: rotate(180deg);
+    }
+
+    /* Ajustes para vista de 2 columnas */
+    .sites-grid.cols-2 .site-compact-head {
+      padding: 9px 9px;
+      gap: 6px;
+    }
+    .sites-grid.cols-2 .site-compact-cat {
+      width: 26px;
+      height: 26px;
+      font-size: 14px;
+    }
+    .sites-grid.cols-2 .site-compact-name {
+      font-size: 13px;
+    }
+    .sites-grid.cols-2 .site-compact-chev {
+      display: none;
+    }
+
+    /* Ajustes para vista de 3 columnas */
+    .sites-grid.cols-3 .site-compact-head {
+      flex-direction: column;
+      text-align: center;
+      padding: 8px 5px;
+      gap: 4px;
+    }
+    .sites-grid.cols-3 .site-compact-cat {
+      width: 28px;
+      height: 28px;
+      font-size: 15px;
+    }
+    .sites-grid.cols-3 .site-compact-name {
+      width: 100%;
+      font-size: 11.5px;
+      line-height: 1.2;
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .sites-grid.cols-3 .site-compact-count {
+      font-size: 10px;
+      padding: 1px 6px;
+    }
+    .sites-grid.cols-3 .site-compact-chev {
+      display: none;
+    }
+
+    /* Desplegable al clicar */
+    .site-compact-body {
+      display: none;
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .card.site-compact-card.expanded {
+      grid-column: 1 / -1;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+    }
+    .card.site-compact-card.expanded .site-compact-head {
+      flex-direction: row;
+      text-align: left;
+      padding: 11px 12px;
+      gap: 8px;
+    }
+    .card.site-compact-card.expanded .site-compact-name {
+      font-size: 15px;
+      white-space: normal;
+      -webkit-line-clamp: unset;
+    }
+    .card.site-compact-card.expanded .site-compact-chev {
+      display: inline-block;
+    }
+    .card.site-compact-card.expanded .site-compact-body {
+      display: block;
+    }
+
     /* ROUTE CARD DETAILS */
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
     .cat-pill {
@@ -449,11 +639,96 @@
       font-size: 12px; font-weight: 700;
       background: var(--primary-light); color: var(--primary);
     }
-    .sub-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px 9px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 700;
-      background: #e0e7ff; color: #3730a3;
+    .inline-cat-box {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .inline-cat-box.open { display: flex; }
+    .emoji-picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      max-height: 122px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .color-picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      max-height: 88px;
+      overflow-y: auto;
+      padding: 3px;
+      flex: 1;
+    }
+    .emoji-opt {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .emoji-opt.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: scale(1.06);
+    }
+    .color-opt {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1.5px #cbd5e1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .color-opt.active {
+      box-shadow: 0 0 0 2.5px var(--text);
+      transform: scale(1.12);
+    }
+    .custom-color-wrap {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1.5px #94a3b8;
+      background: conic-gradient(#ef4444, #f59e0b, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ef4444);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .custom-color-wrap input[type="color"] {
+      position: absolute;
+      inset: -6px;
+      width: 36px;
+      height: 36px;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .cat-manage-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
     }
     .alt-pill {
       display: inline-flex; align-items: center; gap: 3px;
@@ -752,6 +1027,113 @@
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
+    /* ROULETTE MAP PICKER SHEET */
+    .rmp-sheet {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 845;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.24);
+      border: 2px solid var(--primary-mid);
+      padding: 12px;
+      max-height: 54%;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rmp-sheet.open { display: flex; }
+    .rmp-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 11px;
+    }
+    .rmp-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .rmp-tab.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+    .rmp-radius-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .rmp-km-input {
+      width: 64px;
+      padding: 4px 7px;
+      border-radius: 8px;
+      border: 1.5px solid var(--primary-mid);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text);
+      background: #fff;
+    }
+    .rmp-preview-list {
+      overflow-y: auto;
+      max-height: 115px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .custom-pin.rmp-selected {
+      box-shadow: 0 0 0 3.5px #f59e0b, 0 4px 10px rgba(0, 0, 0, 0.42);
+      transform: scale(1.12);
+    }
+    .custom-pin.rmp-unselected {
+      opacity: 0.46;
+    }
+    .custom-pin.rmp-in-radius {
+      box-shadow: 0 0 0 3.5px #2563eb, 0 4px 10px rgba(0, 0, 0, 0.35);
+      opacity: 1;
+    }
+    .rmp-pin-check {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #f59e0b;
+      color: #1e1b18;
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #fff;
+    }
+    .rmp-center-pin {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #064e3b;
+      border: 3px solid #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.32), 0 4px 10px rgba(0, 0, 0, 0.35);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
     /* CUSTOM MAP PINS */
     .custom-pin {
       display: flex; align-items: center; justify-content: center;
@@ -858,6 +1240,7 @@
           <div class="mfp-section-title">
             <span>Categorías / Planes (marca uno o varios)</span>
             <div style="display:flex; gap:4px;">
+              <button class="radius-pill" style="font-size:10.5px; background:var(--primary-light); color:var(--primary); border-color:#6ee7b7;" onclick="openCategoriesModal()">+ Nueva</button>
               <button class="radius-pill" style="font-size:10.5px;" onclick="setMapAllCategories(true)">Todas</button>
               <button class="radius-pill" style="font-size:10.5px;" onclick="setMapAllCategories(false)">Ninguna</button>
             </div>
@@ -907,6 +1290,64 @@
         </div>
         <div class="nearby-list" id="nearby-list"></div>
       </div>
+
+      <!-- Roulette Map Picker Drawer -->
+      <div class="rmp-sheet" id="roulette-map-picker-sheet">
+        <div class="nearby-header">
+          <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+            <span class="nearby-title">🎲 Selección para Ruleta</span>
+            <span class="proposal-badge" id="rmp-selected-count">0 activas</span>
+          </div>
+          <button class="radius-pill" onclick="closeRouletteMapPicker(false)">✕ Salir</button>
+        </div>
+
+        <div class="rmp-tabs">
+          <button type="button" class="rmp-tab active" id="rmp-tab-tap" onclick="setRoulettePickerSubMode('tap')">👆 Tocar rutas en mapa</button>
+          <button type="button" class="rmp-tab" id="rmp-tab-radius" onclick="setRoulettePickerSubMode('radius')">📍 Punto + radio (km)</button>
+        </div>
+
+        <!-- Submode 1: Tap pins directly -->
+        <div id="rmp-panel-tap" style="display:flex; flex-direction:column; gap:7px;">
+          <div style="font-size:12px; color:var(--muted);">
+            Toca encima de cada pin en el mapa para meterlo o sacarlo de la ruleta.
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="radius-pill" style="flex:1; padding:5px;" onclick="setAllVisibleMapRoutesInRoulette(true)">✅ Marcar visibles</button>
+            <button type="button" class="radius-pill" style="flex:1; padding:5px;" onclick="setAllVisibleMapRoutesInRoulette(false)">⬜ Quitar todas</button>
+          </div>
+        </div>
+
+        <!-- Submode 2: Point + X km radius -->
+        <div id="rmp-panel-radius" style="display:none; flex-direction:column; gap:7px;">
+          <div style="font-size:12px; color:var(--muted);" id="rmp-center-label">
+            Toca cualquier punto del mapa (o busca un pueblo arriba) para fijar el centro.
+          </div>
+          <div class="rmp-radius-row">
+            <span style="font-size:11px; font-weight:800; color:var(--muted);">Radio:</span>
+            <button type="button" class="radius-pill" data-rmp-rad="5" onclick="setRouletteRadiusKm(5)">5 km</button>
+            <button type="button" class="radius-pill" data-rmp-rad="10" onclick="setRouletteRadiusKm(10)">10 km</button>
+            <button type="button" class="radius-pill active" data-rmp-rad="20" onclick="setRouletteRadiusKm(20)">20 km</button>
+            <button type="button" class="radius-pill" data-rmp-rad="35" onclick="setRouletteRadiusKm(35)">35 km</button>
+            <button type="button" class="radius-pill" data-rmp-rad="50" onclick="setRouletteRadiusKm(50)">50 km</button>
+            <div style="display:flex; align-items:center; gap:3px;">
+              <input type="number" id="rmp-radius-input" class="rmp-km-input" min="1" max="500" step="1" value="20" oninput="setRouletteRadiusKm(this.value)" />
+              <span style="font-size:11.5px; font-weight:800; color:var(--text);">km</span>
+            </div>
+          </div>
+
+          <div class="rmp-preview-list" id="rmp-radius-preview"></div>
+
+          <div class="backup-grid">
+            <button type="button" class="btn-secondary" style="padding:7px; font-size:12px; border-color:#2563eb; color:#1e40af; background:#eff6ff;" onclick="applyRouletteRadiusSelection('replace')" id="rmp-btn-replace">🎯 Usar SOLO estas (0)</button>
+            <button type="button" class="btn-secondary" style="padding:7px; font-size:12px; border-color:#6ee7b7; color:#065f46; background:#ecfdf5;" onclick="applyRouletteRadiusSelection('add')" id="rmp-btn-add">➕ Sumar a ruleta (+0)</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" style="width:100%; padding:10px;" id="rmp-done-btn" onclick="closeRouletteMapPicker(true)">
+          🎲 Ir a la Ruleta (0 rutas)
+        </button>
+      </div>
+
     </section>
 
     <!-- 2. MIS SITIOS VIEW -->
@@ -914,18 +1355,45 @@
       <div class="container">
         <!-- Search & Filters -->
         <div class="filter-box">
-          <input type="text" class="search-input" id="sites-search" placeholder="🔎 Filtrar por nombre, pueblo, subgrupo o nota..." oninput="renderSites()" />
+          <input type="text" class="search-input" id="sites-search" placeholder="🔎 Filtrar por nombre, pueblo, categoría o nota..." oninput="renderSites()" />
           <div class="chips-row" id="status-chips">
             <button class="chip active" data-status="all" onclick="setStatusFilter('all')">Todos</button>
             <button class="chip" data-status="pending" onclick="setStatusFilter('pending')">🔴 Pendientes</button>
             <button class="chip" data-status="partial" onclick="setStatusFilter('partial')">🟡 Parciales</button>
             <button class="chip" data-status="done" onclick="setStatusFilter('done')">🟢 Hechos</button>
           </div>
-          <div class="chips-row" id="sub-chips"></div>
+          <div class="chips-row" id="cat-chips"></div>
+        </div>
+
+        <!-- Sites Toolbar: Total count & 1/2/3 Column Switcher -->
+        <div class="sites-toolbar">
+          <span class="sites-count-badge" id="sites-total-count">0 rutas</span>
+          <div class="view-switcher" role="group" aria-label="Columnas de vista">
+            <button type="button" class="view-col-btn active" data-cols="1" onclick="setSitesColumns(1)" title="1 columna">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                <rect x="2" y="3" width="12" height="2" rx="1"/>
+                <rect x="2" y="7" width="12" height="2" rx="1"/>
+                <rect x="2" y="11" width="12" height="2" rx="1"/>
+              </svg>
+            </button>
+            <button type="button" class="view-col-btn" data-cols="2" onclick="setSitesColumns(2)" title="2 columnas">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                <rect x="3" y="2.5" width="3.5" height="11" rx="1"/>
+                <rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/>
+              </svg>
+            </button>
+            <button type="button" class="view-col-btn" data-cols="3" onclick="setSitesColumns(3)" title="3 columnas">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+                <rect x="1.5" y="2.5" width="3" height="11" rx="1"/>
+                <rect x="6.5" y="2.5" width="3" height="11" rx="1"/>
+                <rect x="11.5" y="2.5" width="3" height="11" rx="1"/>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <!-- Sites List -->
-        <div id="sites-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+        <div id="sites-list" class="sites-grid cols-1"></div>
 
         <!-- JSON Backup & Import Card -->
         <div class="card backup-card">
@@ -967,13 +1435,18 @@
             <button class="chip" data-rst="done" onclick="toggleRouletteStatus('done')">🟢 Hechos</button>
           </div>
 
-          <!-- Category & Subgroup filter for Roulette -->
-          <div style="font-size:11px; font-weight:800; color:var(--muted); margin-bottom:4px;">CATEGORÍA Y ZONA:</div>
-          <div class="chips-row" style="margin-bottom:6px;" id="r-cat-chips"></div>
-          <div style="margin-bottom:8px;">
-            <select id="r-subgroup-select" onchange="onRouletteFilterChange()" style="width:100%; padding:7px 10px; border-radius:10px; border:1px solid var(--border); font-size:12.5px; background:#f8fafc; font-weight:700;">
-              <option value="all">🏔️ Todas las zonas / subgrupos</option>
-            </select>
+          <!-- Category filter for Roulette -->
+          <div style="font-size:11px; font-weight:800; color:var(--muted); margin-bottom:4px;">CATEGORÍA / TIPO DE PLAN:</div>
+          <div class="chips-row" style="margin-bottom:8px;" id="r-cat-chips"></div>
+
+          <!-- Map Selection Shortcuts for Roulette -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
+            <button type="button" class="btn-secondary" style="padding:8px 6px; font-size:12px; border-color:#6ee7b7; background:#ecfdf5; color:#064e3b;" onclick="openRouletteMapPicker('tap')">
+              👆 Tocar rutas en mapa
+            </button>
+            <button type="button" class="btn-secondary" style="padding:8px 6px; font-size:12px; border-color:#93c5fd; background:#eff6ff; color:#1e40af;" onclick="openRouletteMapPicker('radius')">
+              📍 Punto + radio (km)
+            </button>
           </div>
 
           <!-- Manual Checklist Selector -->
@@ -1039,9 +1512,9 @@
               </select>
             </div>
             <div class="field">
-              <label>Zona o inicio opcional</label>
+              <label>Categoría o inicio</label>
               <select id="auto-itin-anchor">
-                <option value="any">🌍 Cualquier zona</option>
+                <option value="any">🌍 Todas las categorías</option>
               </select>
             </div>
           </div>
@@ -1147,17 +1620,28 @@
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="field">
-          <label>Categoría / Tipo de plan</label>
-          <div style="display:flex; gap:5px;">
-            <select id="f-category" style="flex:1; min-width:0;"></select>
-            <button type="button" class="btn-secondary" style="padding:0 10px;" onclick="promptNewCategory()" title="Crear nueva categoría">+</button>
-          </div>
+      <div class="field">
+        <label>Categoría / Tipo de plan</label>
+        <div style="display:flex; gap:6px;">
+          <select id="f-category" style="flex:1; min-width:0;"></select>
+          <button type="button" class="btn-secondary" style="padding:0 12px; background:var(--primary-light); color:var(--primary); border-color:#6ee7b7; white-space:nowrap;" onclick="toggleInlineCategoryCreator()">+ Nueva</button>
         </div>
-        <div class="field">
-          <label>Subgrupo / Zona (opcional)</label>
-          <input type="text" id="f-subgroup" placeholder="Ej. Pirineos, Navarra..." />
+
+        <!-- Inline Quick Category Creator -->
+        <div class="inline-cat-box" id="inline-cat-box">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:12px; font-weight:800; color:var(--primary);">🏷️ Nueva categoría de plan</span>
+            <button type="button" class="radius-pill" onclick="toggleInlineCategoryCreator(false)">✕</button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="ic-emoji" value="📌" maxlength="4" style="width:48px; text-align:center; font-size:17px; padding:6px; border-radius:9px; border:1px solid var(--border); background:#fff;" title="Emoji" oninput="syncInlineEmojiHighlight(this.value)" />
+            <input type="text" id="ic-name" placeholder="Nombre (ej. Cascadas, Cuevas, Vivac, Fauna...)" style="flex:1; padding:7px 10px; border-radius:9px; border:1px solid var(--border); font-size:13px; background:#fff;" />
+          </div>
+          <div class="emoji-picker-row" id="ic-emoji-presets"></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div class="color-picker-row" id="ic-color-presets"></div>
+            <button type="button" class="btn-primary" style="padding:7px 12px; font-size:12.5px; flex-shrink:0;" onclick="saveInlineCategory()">Guardar categoría</button>
+          </div>
         </div>
       </div>
 
@@ -1250,8 +1734,40 @@
         <input type="password" id="s-apikey" placeholder="Dejar vacío para usar motor inteligente integrado" onchange="updateSettings()" />
       </div>
       <hr style="border:none; border-top:1px solid var(--border);" />
+      <button class="btn-secondary" style="background:var(--primary-light); color:var(--primary); border-color:#6ee7b7;" onclick="closeSettingsModal(); openCategoriesModal();">🏷️ Gestionar categorías / tipos de plan</button>
       <button class="btn-primary" onclick="closeSettingsModal(); switchTab('sites'); document.getElementById('import-details').open=true;">📥 Ir a Importar / Exportar JSON</button>
       <button class="act-btn del" style="padding:10px;" onclick="resetAllToZero()">🗑️ Vaciar todas las rutas (volver a 0)</button>
+    </div>
+  </div>
+
+  <!-- CATEGORIES MANAGER MODAL -->
+  <div class="modal-backdrop" id="categories-modal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>🏷️ Categorías / Tipos de Plan</h2>
+        <button class="radius-pill" onclick="closeCategoriesModal()">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted);">Crea categorías para organizar distintos planes (montaña, cascadas, cuevas, vivac, fauna, gastronomía, ferratas...).</p>
+
+      <div style="background:#f8fafc; border:1.5px solid var(--border); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:12px; font-weight:800; color:var(--primary);" id="cm-form-title">➕ Crear nueva categoría</div>
+        <input type="hidden" id="cm-edit-id" />
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="cm-emoji" value="📌" maxlength="4" style="width:50px; text-align:center; font-size:18px; padding:7px; border-radius:10px; border:1px solid var(--border); background:#fff;" oninput="syncManagerEmojiHighlight(this.value)" />
+          <input type="text" id="cm-name" placeholder="Nombre de la categoría..." style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid var(--border); font-size:13.5px; background:#fff;" />
+        </div>
+        <div class="emoji-picker-row" id="cm-emoji-presets"></div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div class="color-picker-row" id="cm-color-presets"></div>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button type="button" class="radius-pill" id="cm-cancel-edit" style="display:none;" onclick="resetCategoryManagerForm()">Cancelar</button>
+            <button type="button" class="btn-primary" style="padding:8px 13px; font-size:13px;" id="cm-save-btn" onclick="saveCategoryFromManager()">+ Añadir</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:11.5px; font-weight:800; color:var(--muted); text-transform:uppercase;">Categorías actuales</div>
+      <div id="cm-list" style="display:flex; flex-direction:column; gap:6px;"></div>
     </div>
   </div>
 
@@ -1259,6 +1775,40 @@
 
 <script>
   const STORAGE_KEY = 'mendigo_v11_state';
+
+  const EMOJI_CHOICES = [
+    // Montaña, cuevas y naturaleza
+    '⛰️', '🏔️', '🌋', '🪨', '🕳️', '🌲', '🌳', '🍂', '🌿', '🌸', '🍄', '🌅', '🌌', '🌙',
+    // Cascadas, agua y nieve
+    '💦', '💧', '🌊', '🏞️', '🏖️', '🏝️', '❄️', '⛷️', '🏂', '🧊', '🛶',
+    // Vivac, refugio y acampada
+    '🛌', '⛺', '🏕️', '🛖', '🏡', '🔥', '🔦', '🍳', '☕', '🍻', '🍽️',
+    // Animales y fauna
+    '🦅', '🦉', '🦇', '🦌', '🐗', '🦊', '🐺', '🐻', '🐐', '🐑', '🐎', '🐿️', '🦎', '🦋',
+    // Ruta, deporte, transporte y lugares
+    '🥾', '🏃', '🧗', '🚴', '🚵', '🧭', '🗺️', '📍', '📌', '🚩', '🔭', '📸', '🎒', '🏛️', '🚐', '🚗', '🚂', '🚠', '⭐', '❤️'
+  ];
+
+  const COLOR_CHOICES = [
+    // Rojos y corales
+    '#ef4444', '#dc2626', '#991b1b', '#fb7185', '#f43f5e',
+    // Rosas y magentas
+    '#ec4899', '#db2777', '#d946ef', '#c026d3',
+    // Naranjas y terracotas
+    '#fb923c', '#f97316', '#ea580c', '#c2410c',
+    // Amarillos y dorados
+    '#facc15', '#eab308', '#f59e0b', '#d97706',
+    // Verdes lima y bosque
+    '#a3e635', '#84cc16', '#4ade80', '#22c55e', '#16a34a', '#15803d',
+    // Esmeraldas y turquesas
+    '#10b981', '#059669', '#2dd4bf', '#14b8a6', '#0d9488',
+    // Cian y azules
+    '#06b6d4', '#0ea5e9', '#0284c7', '#3b82f6', '#2563eb', '#1d4ed8', '#1e3a8a',
+    // Índigos y morados
+    '#6366f1', '#4f46e5', '#8b5cf6', '#7c3aed', '#9333ea',
+    // Tierra, roca y pizarra
+    '#a16207', '#92400e', '#78350f', '#78716c', '#475569', '#1e293b'
+  ];
 
   const DEFAULT_CATEGORIES = [
     { id: 'montana', name: 'Montaña / Cimas', emoji: '⛰️', color: '#059669' },
@@ -1301,9 +1851,11 @@
   let searchCircle = null;
   let searchDebounce = null;
 
-  // Mis Sitios filters
+  // Mis Sitios filters & layout
   let statusFilter = 'all';
-  let subgroupFilter = 'all';
+  let categoryFilter = 'all';
+  let sitesColumns = Number(localStorage.getItem('mendigo_sites_cols')) || 1;
+  let expandedSiteIds = new Set();
 
   // Roulette state
   let rouletteStatuses = new Set(['pending', 'partial']);
@@ -1313,6 +1865,14 @@
   let eliminatedIds = new Set();
   let wheelAngle = 0;
   let isSpinning = false;
+
+  // Roulette Map Picker state
+  let rouletteMapPickerActive = false;
+  let roulettePickerSubMode = 'tap'; // 'tap' | 'radius'
+  let rouletteRadiusCenter = null; // { lat, lng, name }
+  let rouletteRadiusKm = 20;
+  let rmpCenterMarker = null;
+  let rmpRadiusCircle = null;
 
   // Itinerary state
   let itineraryIds = [];
@@ -1407,7 +1967,7 @@
 
     const emptyBanner = document.getElementById('map-empty-banner');
     if (emptyBanner) {
-      emptyBanner.style.display = (total === 0 && !searchedPlace) ? 'block' : 'none';
+      emptyBanner.style.display = (total === 0 && !searchedPlace && !rouletteMapPickerActive) ? 'block' : 'none';
     }
   }
 
@@ -1460,14 +2020,16 @@
     }
     renderMapFilterPanel();
     renderMapMarkers();
-    if (searchedPlace) renderNearbyDrawer();
+    if (searchedPlace && !rouletteMapPickerActive) renderNearbyDrawer();
+    if (rouletteMapPickerActive) updateRouletteMapPickerUI();
   }
 
   function setMapAllStatuses() {
     mapFilterStatuses = new Set(['pending', 'partial', 'done']);
     renderMapFilterPanel();
     renderMapMarkers();
-    if (searchedPlace) renderNearbyDrawer();
+    if (searchedPlace && !rouletteMapPickerActive) renderNearbyDrawer();
+    if (rouletteMapPickerActive) updateRouletteMapPickerUI();
   }
 
   function toggleMapCategory(catId) {
@@ -1485,7 +2047,8 @@
     }
     renderMapFilterPanel();
     renderMapMarkers();
-    if (searchedPlace) renderNearbyDrawer();
+    if (searchedPlace && !rouletteMapPickerActive) renderNearbyDrawer();
+    if (rouletteMapPickerActive) updateRouletteMapPickerUI();
   }
 
   function setMapAllCategories(selectAll) {
@@ -1496,7 +2059,8 @@
     }
     renderMapFilterPanel();
     renderMapMarkers();
-    if (searchedPlace) renderNearbyDrawer();
+    if (searchedPlace && !rouletteMapPickerActive) renderNearbyDrawer();
+    if (rouletteMapPickerActive) updateRouletteMapPickerUI();
   }
 
   function resetMapFilters() {
@@ -1504,7 +2068,8 @@
     mapFilterCategories = null;
     renderMapFilterPanel();
     renderMapMarkers();
-    if (searchedPlace) renderNearbyDrawer();
+    if (searchedPlace && !rouletteMapPickerActive) renderNearbyDrawer();
+    if (rouletteMapPickerActive) updateRouletteMapPickerUI();
     showToast('Mostrando todas las rutas en el mapa');
   }
 
@@ -1567,7 +2132,21 @@
     gpxLayer = L.layerGroup().addTo(map);
 
     map.on('contextmenu', (e) => {
+      if (rouletteMapPickerActive) return;
       openPlanModal(null, e.latlng.lat, e.latlng.lng);
+    });
+
+    map.on('click', (e) => {
+      if (rouletteMapPickerActive && roulettePickerSubMode === 'radius') {
+        rouletteRadiusCenter = {
+          lat: e.latlng.lat,
+          lng: e.latlng.lng,
+          name: `${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}`
+        };
+        drawRouletteRadiusOverlay();
+        renderMapMarkers();
+        updateRouletteMapPickerUI();
+      }
     });
 
     renderMapFilterPanel();
@@ -1632,10 +2211,22 @@
       const cat = allCats.find(c => c.id === plan.categoryId);
       const emoji = cat ? cat.emoji : '⛰️';
 
+      const inRoulette = rouletteMapPickerActive && isPlanSelectedForRoulette(plan);
+      const inRadiusPreview = rouletteMapPickerActive && roulettePickerSubMode === 'radius' && rouletteRadiusCenter &&
+        haversineKm(rouletteRadiusCenter.lat, rouletteRadiusCenter.lng, plan.lat, plan.lng) <= rouletteRadiusKm;
+
+      let extraPinClass = '';
+      if (rouletteMapPickerActive) {
+        if (inRoulette) extraPinClass = 'rmp-selected';
+        else if (inRadiusPreview) extraPinClass = 'rmp-in-radius';
+        else extraPinClass = 'rmp-unselected';
+      }
+
       const html = `
-        <div style="display:flex; flex-direction:column; align-items:center;">
-          <div class="custom-pin" style="width:${size}px; height:${size}px; background:${color}; font-size:${Math.round(size*0.52)}px;">
+        <div style="display:flex; flex-direction:column; align-items:center; position:relative;">
+          <div class="custom-pin ${extraPinClass}" style="position:relative; width:${size}px; height:${size}px; background:${color}; font-size:${Math.round(size*0.52)}px;">
             ${emoji}
+            ${inRoulette ? `<span class="rmp-pin-check">✓</span>` : ''}
           </div>
           ${showLabels ? `<div class="pin-label-tag">${escapeHtml(plan.name)}</div>` : ''}
         </div>
@@ -1648,22 +2239,32 @@
         iconAnchor: [size / 2, size / 2]
       });
 
-      const linksCount = (plan.links || []).length;
-      const doneCount = (plan.links || []).filter(l => l.done).length;
-      const popupHtml = `
-        <div style="min-width:170px; font-family:inherit;">
-          <div style="font-weight:800; font-size:14px; margin-bottom:2px;">${escapeHtml(plan.name)}</div>
-          <div style="font-size:11.5px; color:#64748b; margin-bottom:6px;">${escapeHtml(plan.location || '')}</div>
-          <div style="font-size:11.5px; font-weight:700; margin-bottom:8px;">
-            Estado: ${doneCount}/${linksCount} rutas hechas ${plan.altitude ? `· ${plan.altitude}m` : ''}
-          </div>
-          <button onclick="openPlanInSites('${plan.id}')" style="width:100%; padding:6px; border:none; border-radius:8px; background:#064e3b; color:#fff; font-weight:700; cursor:pointer;">
-            Ver ficha y enlaces
-          </button>
-        </div>
-      `;
+      const marker = L.marker([plan.lat, plan.lng], { icon });
 
-      L.marker([plan.lat, plan.lng], { icon }).bindPopup(popupHtml).addTo(markersLayer);
+      if (rouletteMapPickerActive) {
+        marker.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          togglePlanInRouletteFromMap(plan.id);
+        });
+      } else {
+        const linksCount = (plan.links || []).length;
+        const doneCount = (plan.links || []).filter(l => l.done).length;
+        const popupHtml = `
+          <div style="min-width:170px; font-family:inherit;">
+            <div style="font-weight:800; font-size:14px; margin-bottom:2px;">${escapeHtml(plan.name)}</div>
+            <div style="font-size:11.5px; color:#64748b; margin-bottom:6px;">${escapeHtml(plan.location || '')}</div>
+            <div style="font-size:11.5px; font-weight:700; margin-bottom:8px;">
+              Estado: ${doneCount}/${linksCount} rutas hechas ${plan.altitude ? `· ${plan.altitude}m` : ''}
+            </div>
+            <button onclick="openPlanInSites('${plan.id}')" style="width:100%; padding:6px; border:none; border-radius:8px; background:#064e3b; color:#fff; font-weight:700; cursor:pointer;">
+              Ver ficha y enlaces
+            </button>
+          </div>
+        `;
+        marker.bindPopup(popupHtml);
+      }
+
+      marker.addTo(markersLayer);
 
       if (showAllGpx && plan.gpx && Array.isArray(plan.gpx.points) && plan.gpx.points.length > 1) {
         L.polyline(plan.gpx.points, {
@@ -1772,12 +2373,23 @@
 
   function selectSearchedPlace(encodedJson) {
     const place = JSON.parse(decodeURIComponent(encodedJson));
-    searchedPlace = place;
     document.getElementById('map-search-results').style.display = 'none';
     document.getElementById('map-place-input').value = place.name;
     document.getElementById('map-clear-search').style.display = 'flex';
     document.getElementById('map-empty-banner').style.display = 'none';
 
+    if (rouletteMapPickerActive) {
+      rouletteRadiusCenter = { lat: place.lat, lng: place.lng, name: place.name };
+      setRoulettePickerSubMode('radius');
+      if (rmpRadiusCircle) {
+        map.fitBounds(rmpRadiusCircle.getBounds(), { padding: [35, 35] });
+      } else {
+        map.flyTo([place.lat, place.lng], 11);
+      }
+      return;
+    }
+
+    searchedPlace = place;
     drawSearchedPlaceOnMap();
     renderNearbyDrawer();
   }
@@ -1922,23 +2534,48 @@
     renderSites();
   }
 
-  function setSubgroupFilter(sub) {
-    subgroupFilter = sub;
+  function setCategoryFilter(catId) {
+    categoryFilter = catId;
     renderSites();
   }
 
-  function renderSubgroupChips() {
-    const subs = new Set();
-    state.plans.forEach(p => { if (p.subgroup && p.subgroup.trim()) subs.add(p.subgroup.trim()); });
-    const row = document.getElementById('sub-chips');
-    if (subs.size === 0) {
-      row.innerHTML = '';
-      return;
+  function setSitesColumns(cols) {
+    sitesColumns = [1, 2, 3].includes(Number(cols)) ? Number(cols) : 1;
+    localStorage.setItem('mendigo_sites_cols', String(sitesColumns));
+    applySitesColumnsUI();
+  }
+
+  function applySitesColumnsUI() {
+    const list = document.getElementById('sites-list');
+    if (list) {
+      list.classList.remove('cols-1', 'cols-2', 'cols-3');
+      list.classList.add(`cols-${sitesColumns}`);
     }
-    let html = `<button class="chip ${subgroupFilter === 'all' ? 'active' : ''}" onclick="setSubgroupFilter('all')">Todas las zonas</button>`;
-    subs.forEach(s => {
-      html += `<button class="chip ${subgroupFilter === s ? 'active' : ''}" onclick="setSubgroupFilter('${escapeHtml(s)}')">🏔️ ${escapeHtml(s)}</button>`;
+    document.querySelectorAll('.view-col-btn').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.cols) === sitesColumns);
     });
+  }
+
+  function toggleSiteCardExpand(planId) {
+    const card = document.getElementById(`card-${planId}`);
+    if (expandedSiteIds.has(planId)) {
+      expandedSiteIds.delete(planId);
+      if (card) card.classList.remove('expanded');
+    } else {
+      expandedSiteIds.add(planId);
+      if (card) card.classList.add('expanded');
+    }
+  }
+
+  function renderCategoryChips() {
+    const row = document.getElementById('cat-chips');
+    if (!row) return;
+    const allCats = getAllCategories();
+    let html = `<button class="chip ${categoryFilter === 'all' ? 'active' : ''}" onclick="setCategoryFilter('all')">Todas las categorías</button>`;
+    allCats.forEach(c => {
+      html += `<button class="chip ${categoryFilter === c.id ? 'active' : ''}" onclick="setCategoryFilter('${escapeHtml(c.id)}')">${c.emoji} ${escapeHtml(c.name)}</button>`;
+    });
+    html += `<button class="chip" style="background:var(--primary-light); color:var(--primary); border-color:#6ee7b7;" onclick="openCategoriesModal()">+ Categoría</button>`;
     row.innerHTML = html;
   }
 
@@ -1954,12 +2591,15 @@
   }
 
   function renderSites() {
-    renderSubgroupChips();
+    renderCategoryChips();
+    applySitesColumnsUI();
     const q = (document.getElementById('sites-search').value || '').toLowerCase().trim();
     const list = document.getElementById('sites-list');
+    const countBadge = document.getElementById('sites-total-count');
     const allCats = getAllCategories();
 
     if (state.plans.length === 0) {
+      if (countBadge) countBadge.textContent = '0 rutas';
       list.innerHTML = `
         <div class="empty-state">
           <h3>Aún no hay rutas cargadas</h3>
@@ -1973,13 +2613,20 @@
     const filtered = state.plans.filter(p => {
       const st = getPlanStatus(p);
       if (statusFilter !== 'all' && st !== statusFilter) return false;
-      if (subgroupFilter !== 'all' && (p.subgroup || '').trim() !== subgroupFilter) return false;
+      if (categoryFilter !== 'all' && (p.categoryId || 'montana') !== categoryFilter) return false;
       if (q) {
-        const hay = `${p.name} ${p.location || ''} ${p.description || ''} ${p.subgroup || ''}`.toLowerCase();
+        const catObj = allCats.find(c => c.id === p.categoryId);
+        const hay = `${p.name} ${p.location || ''} ${p.description || ''} ${catObj ? catObj.name : ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
+
+    if (countBadge) {
+      countBadge.textContent = filtered.length === state.plans.length
+        ? `${filtered.length} ${filtered.length === 1 ? 'ruta' : 'rutas'}`
+        : `${filtered.length} de ${state.plans.length} rutas`;
+    }
 
     if (filtered.length === 0) {
       list.innerHTML = `<div class="empty-state"><h3>Sin resultados</h3><p>No hay rutas que coincidan con ese filtro.</p></div>`;
@@ -1989,8 +2636,15 @@
     list.innerHTML = filtered.map(plan => {
       const st = getPlanStatus(plan);
       const cat = allCats.find(c => c.id === plan.categoryId) || DEFAULT_CATEGORIES[0];
+      const catColor = cat.color || '#059669';
       const links = Array.isArray(plan.links) ? plan.links : [];
       const doneCount = links.filter(l => l.done).length;
+      const isExpanded = expandedSiteIds.has(plan.id);
+
+      const compactCountText = links.length > 0
+        ? `${doneCount}/${links.length}`
+        : (st === 'done' ? '✓' : '0');
+
       const statusText = links.length > 0
         ? `${doneCount}/${links.length} ${links.length === 1 ? 'ruta hecha' : 'rutas hechas'}${st === 'done' ? ' ✓' : ''}`
         : (st === 'done' ? 'Hecho ✓' : 'Pendiente');
@@ -2021,43 +2675,52 @@
       }).join('');
 
       return `
-        <div class="card status-${st}" id="card-${plan.id}">
-          <div class="card-top">
-            <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
-              <span class="cat-pill">${cat.emoji} ${escapeHtml(cat.name)}</span>
-              ${plan.subgroup ? `<span class="sub-pill">🏔️ ${escapeHtml(plan.subgroup)}</span>` : ''}
-              ${plan.altitude ? `<span class="alt-pill">📏 ${plan.altitude} m</span>` : ''}
-            </div>
-            <span class="status-pill ${st}">${statusText}</span>
-          </div>
-
-          <div class="site-title">${escapeHtml(plan.name)}</div>
-          ${plan.location ? `<div class="site-loc">📍 ${escapeHtml(plan.location)}</div>` : ''}
-          ${plan.description ? `<div class="site-desc">${escapeHtml(plan.description)}</div>` : ''}
-
-          ${plan.gpx ? `
-            <div class="gpx-strip">
-              <span>〰️ Track GPX: ${plan.gpx.distanceKm || '?'} km · +${plan.gpx.elevationGain || 0} m</span>
-              <button class="radius-pill" onclick="viewPlanOnMap('${plan.id}')">Ver trazado</button>
-            </div>
-          ` : ''}
-
-          <div class="links-list">${linksHtml}</div>
-          <button class="add-variant-btn" onclick="openVariantModal('${plan.id}')">+ Añadir ruta / variante</button>
-
-          <div class="comments-box">
-            <div class="comments-label">💬 COMENTARIOS (${comments.length})</div>
-            ${commentsHtml}
-            <div class="comment-form">
-              <input type="text" id="comm-in-${plan.id}" placeholder="Añadir comentario..." onkeydown="if(event.key==='Enter') addComment('${plan.id}')" />
-              <button onclick="addComment('${plan.id}')">+</button>
+        <div class="card site-compact-card status-${st} ${isExpanded ? 'expanded' : ''}" id="card-${plan.id}">
+          <div class="site-compact-head" onclick="toggleSiteCardExpand('${plan.id}')">
+            <span class="site-compact-cat" style="background:${escapeHtml(catColor)}20; border:1px solid ${escapeHtml(catColor)}55;" title="${escapeHtml(cat.name)}">${cat.emoji}</span>
+            <span class="site-compact-name">${escapeHtml(plan.name)}</span>
+            <div class="site-compact-right">
+              <span class="site-compact-count ${st}">${compactCountText}</span>
+              <span class="site-compact-chev">▾</span>
             </div>
           </div>
 
-          <div class="card-actions">
-            <button class="act-btn" onclick="viewPlanOnMap('${plan.id}')">🗺️ Mapa</button>
-            <button class="act-btn" onclick="openPlanModal('${plan.id}')">✏️ Editar</button>
-            <button class="act-btn del" onclick="deletePlan('${plan.id}')">🗑️ Borrar</button>
+          <div class="site-compact-body">
+            <div class="card-top">
+              <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+                <span class="cat-pill">${cat.emoji} ${escapeHtml(cat.name)}</span>
+                ${plan.altitude ? `<span class="alt-pill">📏 ${plan.altitude} m</span>` : ''}
+              </div>
+              <span class="status-pill ${st}">${statusText}</span>
+            </div>
+
+            ${plan.location ? `<div class="site-loc">📍 ${escapeHtml(plan.location)}</div>` : ''}
+            ${plan.description ? `<div class="site-desc">${escapeHtml(plan.description)}</div>` : ''}
+
+            ${plan.gpx ? `
+              <div class="gpx-strip">
+                <span>〰️ Track GPX: ${plan.gpx.distanceKm || '?'} km · +${plan.gpx.elevationGain || 0} m</span>
+                <button class="radius-pill" onclick="viewPlanOnMap('${plan.id}')">Ver trazado</button>
+              </div>
+            ` : ''}
+
+            <div class="links-list">${linksHtml}</div>
+            <button class="add-variant-btn" onclick="openVariantModal('${plan.id}')">+ Añadir ruta / variante</button>
+
+            <div class="comments-box">
+              <div class="comments-label">💬 COMENTARIOS (${comments.length})</div>
+              ${commentsHtml}
+              <div class="comment-form">
+                <input type="text" id="comm-in-${plan.id}" placeholder="Añadir comentario..." onkeydown="if(event.key==='Enter') addComment('${plan.id}')" />
+                <button onclick="addComment('${plan.id}')">+</button>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <button class="act-btn" onclick="viewPlanOnMap('${plan.id}')">🗺️ Mapa</button>
+              <button class="act-btn" onclick="openPlanModal('${plan.id}')">✏️ Editar</button>
+              <button class="act-btn del" onclick="deletePlan('${plan.id}')">🗑️ Borrar</button>
+            </div>
           </div>
         </div>
       `;
@@ -2105,6 +2768,7 @@
   }
 
   function openPlanInSites(planId) {
+    expandedSiteIds.add(planId);
     switchTab('sites');
     setTimeout(() => {
       const el = document.getElementById(`card-${planId}`);
@@ -2117,6 +2781,7 @@
     if (!plan) return;
     if (!confirm(`¿Borrar "${plan.name}"?`)) return;
     state.plans = state.plans.filter(p => p.id !== planId);
+    expandedSiteIds.delete(planId);
     saveState();
     renderSites();
     renderMapMarkers();
@@ -2133,17 +2798,267 @@
     if (selectedId) catSelect.value = selectedId;
   }
 
-  function promptNewCategory() {
-    const name = prompt('Nombre de la nueva categoría / tipo de plan (ej. Otro plan, Refugios, BTT):');
-    if (!name || !name.trim()) return;
-    const cleanName = name.trim();
-    const emoji = prompt('Emoji para esta categoría (opcional, ej. 📌, 🏕️, 🚴):', '📌') || '📌';
-    const id = 'cat-' + cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36).slice(-3);
-    state.categories.push({ id, name: cleanName, emoji: emoji.trim() || '📌', color: '#6366f1' });
-    saveState();
-    populateCategorySelect(id);
+  let inlineCatColor = '#059669';
+  let managerCatColor = '#059669';
+
+  function renderCategoryPickers() {
+    const icEmojiBox = document.getElementById('ic-emoji-presets');
+    const cmEmojiBox = document.getElementById('cm-emoji-presets');
+    const icColorBox = document.getElementById('ic-color-presets');
+    const cmColorBox = document.getElementById('cm-color-presets');
+
+    if (icEmojiBox) {
+      const curIcEmoji = document.getElementById('ic-emoji')?.value || '📌';
+      icEmojiBox.innerHTML = EMOJI_CHOICES.map(em =>
+        `<button type="button" class="emoji-opt ${em === curIcEmoji ? 'active' : ''}" data-emoji="${em}" onclick="pickInlineEmoji('${em}', this)">${em}</button>`
+      ).join('');
+    }
+
+    if (cmEmojiBox) {
+      const curCmEmoji = document.getElementById('cm-emoji')?.value || '📌';
+      cmEmojiBox.innerHTML = EMOJI_CHOICES.map(em =>
+        `<button type="button" class="emoji-opt ${em === curCmEmoji ? 'active' : ''}" data-emoji="${em}" onclick="pickManagerEmoji('${em}', this)">${em}</button>`
+      ).join('');
+    }
+
+    if (icColorBox) {
+      icColorBox.innerHTML = COLOR_CHOICES.map(col =>
+        `<button type="button" class="color-opt ${col === inlineCatColor ? 'active' : ''}" data-col="${col}" style="background:${col};" onclick="pickInlineColor('${col}', this)"></button>`
+      ).join('') + `
+        <label class="custom-color-wrap" title="Elegir cualquier color libre">
+          <input type="color" id="ic-custom-color" value="${inlineCatColor}" oninput="pickInlineCustomColor(this.value)" />
+        </label>
+      `;
+    }
+
+    if (cmColorBox) {
+      cmColorBox.innerHTML = COLOR_CHOICES.map(col =>
+        `<button type="button" class="color-opt ${col === managerCatColor ? 'active' : ''}" data-col="${col}" style="background:${col};" onclick="pickManagerColor('${col}', this)"></button>`
+      ).join('') + `
+        <label class="custom-color-wrap" title="Elegir cualquier color libre">
+          <input type="color" id="cm-custom-color" value="${managerCatColor}" oninput="pickManagerCustomColor(this.value)" />
+        </label>
+      `;
+    }
+  }
+
+  function refreshAllCategoryUI(selectedId = null) {
+    populateCategorySelect(selectedId || document.getElementById('f-category')?.value);
     renderMapFilterPanel();
-    showToast(`Categoría "${cleanName}" creada`);
+    renderSites();
+    renderRouletteControls();
+    populateAutoItinAnchors();
+  }
+
+  function toggleInlineCategoryCreator(forceState = null) {
+    const box = document.getElementById('inline-cat-box');
+    const shouldOpen = forceState !== null ? forceState : !box.classList.contains('open');
+    box.classList.toggle('open', shouldOpen);
+    if (shouldOpen) {
+      document.getElementById('ic-name').value = '';
+      document.getElementById('ic-emoji').value = '📌';
+      inlineCatColor = '#059669';
+      renderCategoryPickers();
+      setTimeout(() => document.getElementById('ic-name').focus(), 60);
+    }
+  }
+
+  function syncInlineEmojiHighlight(val) {
+    const trimmed = (val || '').trim();
+    document.querySelectorAll('#ic-emoji-presets .emoji-opt').forEach(b => {
+      b.classList.toggle('active', b.dataset.emoji === trimmed);
+    });
+  }
+
+  function pickInlineEmoji(emoji, btn) {
+    document.getElementById('ic-emoji').value = emoji;
+    document.querySelectorAll('#ic-emoji-presets .emoji-opt').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  function pickInlineColor(color, btn) {
+    inlineCatColor = color;
+    document.querySelectorAll('#ic-color-presets .color-opt').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const customInp = document.getElementById('ic-custom-color');
+    if (customInp) customInp.value = color;
+  }
+
+  function pickInlineCustomColor(color) {
+    inlineCatColor = color;
+    document.querySelectorAll('#ic-color-presets .color-opt').forEach(b => {
+      b.classList.toggle('active', b.dataset.col === color);
+    });
+  }
+
+  function saveInlineCategory() {
+    const cleanName = (document.getElementById('ic-name').value || '').trim();
+    if (!cleanName) {
+      showToast('Escribe un nombre para la categoría');
+      return;
+    }
+    const emoji = (document.getElementById('ic-emoji').value || '').trim() || '📌';
+    const id = 'cat-' + cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36).slice(-3);
+    state.categories.push({ id, name: cleanName, emoji, color: inlineCatColor });
+    saveState();
+    toggleInlineCategoryCreator(false);
+    refreshAllCategoryUI(id);
+    showToast(`🏷️ Categoría "${cleanName}" creada`);
+  }
+
+  /* ---- CATEGORIES MANAGER MODAL ---- */
+  function openCategoriesModal() {
+    renderCategoryPickers();
+    resetCategoryManagerForm();
+    renderCategoriesManagerList();
+    document.getElementById('categories-modal').classList.add('open');
+  }
+
+  function closeCategoriesModal() {
+    document.getElementById('categories-modal').classList.remove('open');
+  }
+
+  function syncManagerEmojiHighlight(val) {
+    const trimmed = (val || '').trim();
+    document.querySelectorAll('#cm-emoji-presets .emoji-opt').forEach(b => {
+      b.classList.toggle('active', b.dataset.emoji === trimmed);
+    });
+  }
+
+  function pickManagerEmoji(emoji, btn) {
+    document.getElementById('cm-emoji').value = emoji;
+    document.querySelectorAll('#cm-emoji-presets .emoji-opt').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  function pickManagerColor(color, btn) {
+    managerCatColor = color;
+    document.querySelectorAll('#cm-color-presets .color-opt').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const customInp = document.getElementById('cm-custom-color');
+    if (customInp) customInp.value = color;
+  }
+
+  function pickManagerCustomColor(color) {
+    managerCatColor = color;
+    document.querySelectorAll('#cm-color-presets .color-opt').forEach(b => {
+      b.classList.toggle('active', b.dataset.col === color);
+    });
+  }
+
+  function resetCategoryManagerForm() {
+    document.getElementById('cm-edit-id').value = '';
+    document.getElementById('cm-form-title').textContent = '➕ Crear nueva categoría';
+    document.getElementById('cm-name').value = '';
+    document.getElementById('cm-emoji').value = '📌';
+    document.getElementById('cm-save-btn').textContent = '+ Añadir';
+    document.getElementById('cm-cancel-edit').style.display = 'none';
+    managerCatColor = '#059669';
+    syncManagerEmojiHighlight('📌');
+    document.querySelectorAll('#cm-color-presets .color-opt').forEach(b => {
+      b.classList.toggle('active', b.dataset.col === managerCatColor);
+    });
+    const customInp = document.getElementById('cm-custom-color');
+    if (customInp) customInp.value = managerCatColor;
+  }
+
+  function editCategoryInManager(catId) {
+    const cat = state.categories.find(c => c.id === catId);
+    if (!cat) return;
+    document.getElementById('cm-edit-id').value = cat.id;
+    document.getElementById('cm-form-title').textContent = `✏️ Editando: ${cat.name}`;
+    document.getElementById('cm-name').value = cat.name;
+    document.getElementById('cm-emoji').value = cat.emoji || '📌';
+    document.getElementById('cm-save-btn').textContent = '💾 Guardar';
+    document.getElementById('cm-cancel-edit').style.display = 'inline-block';
+    managerCatColor = cat.color || '#059669';
+    syncManagerEmojiHighlight(cat.emoji || '📌');
+    document.querySelectorAll('#cm-color-presets .color-opt').forEach(b => {
+      b.classList.toggle('active', b.dataset.col === managerCatColor);
+    });
+    const customInp = document.getElementById('cm-custom-color');
+    if (customInp) customInp.value = managerCatColor;
+  }
+
+  function saveCategoryFromManager() {
+    const editId = document.getElementById('cm-edit-id').value;
+    const cleanName = (document.getElementById('cm-name').value || '').trim();
+    const emoji = (document.getElementById('cm-emoji').value || '').trim() || '📌';
+
+    if (!cleanName) {
+      showToast('Escribe el nombre de la categoría');
+      return;
+    }
+
+    if (editId) {
+      const idx = state.categories.findIndex(c => c.id === editId);
+      if (idx !== -1) {
+        state.categories[idx] = { ...state.categories[idx], name: cleanName, emoji, color: managerCatColor };
+        showToast('✅ Categoría actualizada');
+      }
+    } else {
+      const id = 'cat-' + cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36).slice(-3);
+      state.categories.push({ id, name: cleanName, emoji, color: managerCatColor });
+      showToast(`🏷️ Categoría "${cleanName}" creada`);
+    }
+
+    saveState();
+    resetCategoryManagerForm();
+    renderCategoriesManagerList();
+    renderMapMarkers();
+    refreshAllCategoryUI();
+  }
+
+  function deleteCategoryFromManager(catId) {
+    if (state.categories.length <= 1) {
+      showToast('Debe quedar al menos una categoría');
+      return;
+    }
+    const cat = state.categories.find(c => c.id === catId);
+    if (!cat) return;
+    const usageCount = state.plans.filter(p => p.categoryId === catId).length;
+    const msg = usageCount > 0
+      ? `¿Borrar "${cat.name}"? Sus ${usageCount} sitio(s) pasarán a "${state.categories.find(c => c.id !== catId).name}".`
+      : `¿Borrar la categoría "${cat.name}"?`;
+    if (!confirm(msg)) return;
+
+    state.categories = state.categories.filter(c => c.id !== catId);
+    const fallbackId = state.categories[0].id;
+    state.plans.forEach(p => {
+      if (p.categoryId === catId) p.categoryId = fallbackId;
+    });
+    if (categoryFilter === catId) categoryFilter = 'all';
+
+    saveState();
+    renderCategoriesManagerList();
+    renderMapMarkers();
+    refreshAllCategoryUI();
+    showToast('Categoría eliminada');
+  }
+
+  function renderCategoriesManagerList() {
+    const listEl = document.getElementById('cm-list');
+    if (!listEl) return;
+    const allCats = getAllCategories();
+
+    listEl.innerHTML = allCats.map(c => {
+      const count = state.plans.filter(p => (p.categoryId || 'montana') === c.id).length;
+      return `
+        <div class="cat-manage-item">
+          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+            <span style="width:30px; height:30px; border-radius:9px; background:${escapeHtml(c.color || '#059669')}22; border:1.5px solid ${escapeHtml(c.color || '#059669')}; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;">${c.emoji}</span>
+            <div style="min-width:0;">
+              <div style="font-weight:800; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(c.name)}</div>
+              <div style="font-size:11px; color:var(--muted);">${count} ${count === 1 ? 'sitio guardado' : 'sitios guardados'}</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button type="button" class="radius-pill" onclick="editCategoryInManager('${escapeHtml(c.id)}')">✏️ Editar</button>
+            ${state.categories.length > 1 ? `<button type="button" class="radius-pill" style="color:#b91c1c; border-color:#fecaca; background:#fef2f2;" onclick="deleteCategoryFromManager('${escapeHtml(c.id)}')">🗑️</button>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
   function openPlanModal(planId = null, preLat = null, preLng = null, preLoc = '') {
@@ -2151,6 +3066,8 @@
     const linksCont = document.getElementById('f-links-container');
     linksCont.innerHTML = '';
     document.getElementById('f-gpx').value = '';
+    renderCategoryPickers();
+    toggleInlineCategoryCreator(false);
 
     if (planId) {
       const p = state.plans.find(x => x.id === planId);
@@ -2162,19 +3079,17 @@
       document.getElementById('f-lat').value = p.lat ?? '';
       document.getElementById('f-lng').value = p.lng ?? '';
       populateCategorySelect(p.categoryId || state.categories[0].id);
-      document.getElementById('f-subgroup').value = p.subgroup || '';
       document.getElementById('f-altitude').value = p.altitude || '';
       document.getElementById('f-desc').value = p.description || '';
       (p.links || []).forEach(l => addFormLinkRow(l.url, l.label, l.done));
     } else {
-      document.getElementById('plan-modal-title').textContent = '➕ Nuevo Monte / Ruta';
+      document.getElementById('plan-modal-title').textContent = '➕ Nuevo Sitio / Plan';
       document.getElementById('edit-plan-id').value = '';
       document.getElementById('f-name').value = '';
       document.getElementById('f-location').value = preLoc || '';
       document.getElementById('f-lat').value = preLat !== null ? preLat.toFixed(5) : '';
       document.getElementById('f-lng').value = preLng !== null ? preLng.toFixed(5) : '';
       populateCategorySelect(state.categories[0].id);
-      document.getElementById('f-subgroup').value = '';
       document.getElementById('f-altitude').value = '';
       document.getElementById('f-desc').value = '';
       addFormLinkRow();
@@ -2288,7 +3203,6 @@
     const payload = {
       name,
       categoryId: document.getElementById('f-category').value,
-      subgroup: document.getElementById('f-subgroup').value.trim(),
       altitude: altVal ? Number(altVal) : null,
       description: document.getElementById('f-desc').value.trim(),
       location: document.getElementById('f-location').value.trim(),
@@ -2435,7 +3349,6 @@
         id: p.id || ('mp-' + Math.random().toString(36).slice(2, 10)),
         name: p.name || 'Sin nombre',
         categoryId: p.categoryId || 'montana',
-        subgroup: p.subgroup || '',
         altitude: p.altitude ?? null,
         description: p.description || '',
         location: p.location || '',
@@ -2530,14 +3443,10 @@
   }
 
   function getRouletteFilteredCandidates() {
-    const subSel = document.getElementById('r-subgroup-select');
-    const subVal = subSel ? subSel.value : 'all';
-
     return state.plans.filter(p => {
       const st = getPlanStatus(p);
       if (!rouletteStatuses.has(st)) return false;
       if (rouletteCategories !== null && !rouletteCategories.has(p.categoryId || 'montana')) return false;
-      if (subVal !== 'all' && (p.subgroup || '').trim() !== subVal) return false;
       return true;
     });
   }
@@ -2558,19 +3467,6 @@
       catBox.innerHTML = html;
     }
 
-    const subSel = document.getElementById('r-subgroup-select');
-    if (subSel) {
-      const prev = subSel.value || 'all';
-      const subs = new Set();
-      state.plans.forEach(p => { if (p.subgroup && p.subgroup.trim()) subs.add(p.subgroup.trim()); });
-      let opts = `<option value="all">🏔️ Todas las zonas / subgrupos</option>`;
-      subs.forEach(s => {
-        opts += `<option value="${escapeHtml(s)}">🏔️ ${escapeHtml(s)}</option>`;
-      });
-      subSel.innerHTML = opts;
-      if (Array.from(subSel.options).some(o => o.value === prev)) subSel.value = prev;
-    }
-
     renderRouletteChecklist();
   }
 
@@ -2584,7 +3480,7 @@
 
     const visibleList = candidates.filter(p => {
       if (!searchVal) return true;
-      return `${p.name} ${p.location || ''} ${p.subgroup || ''}`.toLowerCase().includes(searchVal);
+      return `${p.name} ${p.location || ''}`.toLowerCase().includes(searchVal);
     });
 
     const activeCount = candidates.filter(p => !rouletteExcludedManual.has(p.id) && !eliminatedIds.has(p.id)).length;
@@ -2612,7 +3508,7 @@
               ${dot} ${escapeHtml(p.name)}${elimNote}
             </div>
             <div style="font-size:11px; color:var(--muted);">
-              ${cat ? cat.emoji + ' ' : ''}${escapeHtml(p.location || p.subgroup || '')}${p.altitude ? ` · ${p.altitude}m` : ''}
+              ${cat ? cat.emoji + ' ' + escapeHtml(cat.name) + ' · ' : ''}${escapeHtml(p.location || '')}${p.altitude ? ` · ${p.altitude}m` : ''}
             </div>
           </div>
         </label>
@@ -2634,7 +3530,7 @@
     const candidates = getRouletteFilteredCandidates();
     const searchVal = (document.getElementById('r-checklist-search')?.value || '').toLowerCase().trim();
     candidates.forEach(p => {
-      if (searchVal && !`${p.name} ${p.location || ''} ${p.subgroup || ''}`.toLowerCase().includes(searchVal)) return;
+      if (searchVal && !`${p.name} ${p.location || ''}`.toLowerCase().includes(searchVal)) return;
       if (selectAll) {
         rouletteExcludedManual.delete(p.id);
       } else {
@@ -2643,6 +3539,227 @@
     });
     renderRouletteChecklist();
     drawWheel();
+  }
+
+  /* ---- ROULETTE MAP PICKER (TAP & RADIUS KM) ---- */
+  function isPlanSelectedForRoulette(plan) {
+    if (!plan || eliminatedIds.has(plan.id) || rouletteExcludedManual.has(plan.id)) return false;
+    const st = getPlanStatus(plan);
+    if (!rouletteStatuses.has(st)) return false;
+    if (rouletteCategories !== null && !rouletteCategories.has(plan.categoryId || 'montana')) return false;
+    return true;
+  }
+
+  function includePlanInRoulette(plan) {
+    if (!plan) return;
+    rouletteExcludedManual.delete(plan.id);
+    eliminatedIds.delete(plan.id);
+    rouletteStatuses.add(getPlanStatus(plan));
+    if (rouletteCategories !== null) {
+      rouletteCategories.add(plan.categoryId || 'montana');
+    }
+  }
+
+  function openRouletteMapPicker(mode = 'tap') {
+    rouletteMapPickerActive = true;
+    roulettePickerSubMode = mode;
+    switchTab('map');
+
+    document.getElementById('nearby-sheet').classList.remove('open');
+    document.getElementById('map-empty-banner').style.display = 'none';
+    document.getElementById('roulette-map-picker-sheet').classList.add('open');
+
+    if (mode === 'radius' && !rouletteRadiusCenter && searchedPlace) {
+      rouletteRadiusCenter = { lat: searchedPlace.lat, lng: searchedPlace.lng, name: searchedPlace.name };
+    }
+
+    setRoulettePickerSubMode(mode);
+    if (!rouletteRadiusCenter && state.plans.length > 0) {
+      fitAllPins();
+    }
+  }
+
+  function closeRouletteMapPicker(returnToRoulette = false) {
+    rouletteMapPickerActive = false;
+    document.getElementById('roulette-map-picker-sheet').classList.remove('open');
+    if (rmpCenterMarker) { map.removeLayer(rmpCenterMarker); rmpCenterMarker = null; }
+    if (rmpRadiusCircle) { map.removeLayer(rmpRadiusCircle); rmpRadiusCircle = null; }
+
+    renderMapMarkers();
+    updateHeaderStats();
+    if (searchedPlace) renderNearbyDrawer();
+
+    if (returnToRoulette) {
+      switchTab('roulette');
+      showToast(`🎲 ${getRoulettePool().length} rutas listas en la ruleta`);
+    }
+  }
+
+  function setRoulettePickerSubMode(mode) {
+    roulettePickerSubMode = mode;
+    document.getElementById('rmp-tab-tap').classList.toggle('active', mode === 'tap');
+    document.getElementById('rmp-tab-radius').classList.toggle('active', mode === 'radius');
+    document.getElementById('rmp-panel-tap').style.display = mode === 'tap' ? 'flex' : 'none';
+    document.getElementById('rmp-panel-radius').style.display = mode === 'radius' ? 'flex' : 'none';
+
+    if (mode === 'radius') {
+      drawRouletteRadiusOverlay();
+    } else {
+      if (rmpCenterMarker) { map.removeLayer(rmpCenterMarker); rmpCenterMarker = null; }
+      if (rmpRadiusCircle) { map.removeLayer(rmpRadiusCircle); rmpRadiusCircle = null; }
+    }
+
+    renderMapMarkers();
+    updateRouletteMapPickerUI();
+  }
+
+  function togglePlanInRouletteFromMap(planId) {
+    const plan = state.plans.find(p => p.id === planId);
+    if (!plan) return;
+
+    if (isPlanSelectedForRoulette(plan)) {
+      rouletteExcludedManual.add(plan.id);
+      showToast(`➖ Quitada: ${plan.name}`);
+    } else {
+      includePlanInRoulette(plan);
+      showToast(`✅ Añadida: ${plan.name}`);
+    }
+
+    renderMapMarkers();
+    updateRouletteMapPickerUI();
+  }
+
+  function setAllVisibleMapRoutesInRoulette(selectAll) {
+    const visiblePlans = state.plans.filter(p => typeof p.lat === 'number' && typeof p.lng === 'number' && doesPlanPassMapFilter(p));
+    visiblePlans.forEach(p => {
+      if (selectAll) {
+        includePlanInRoulette(p);
+      } else {
+        rouletteExcludedManual.add(p.id);
+      }
+    });
+    renderMapMarkers();
+    updateRouletteMapPickerUI();
+    showToast(selectAll ? `✅ ${visiblePlans.length} rutas marcadas` : '⬜ Rutas desmarcadas');
+  }
+
+  function setRouletteRadiusKm(val) {
+    const parsed = parseFloat(val);
+    if (isNaN(parsed) || parsed <= 0) return;
+    rouletteRadiusKm = Math.min(500, parsed);
+
+    const inp = document.getElementById('rmp-radius-input');
+    if (inp && Number(inp.value) !== rouletteRadiusKm) {
+      inp.value = rouletteRadiusKm;
+    }
+    document.querySelectorAll('#rmp-panel-radius .radius-pill[data-rmp-rad]').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.rmpRad) === rouletteRadiusKm);
+    });
+
+    drawRouletteRadiusOverlay();
+    renderMapMarkers();
+    updateRouletteMapPickerUI();
+  }
+
+  function drawRouletteRadiusOverlay() {
+    if (rmpCenterMarker) { map.removeLayer(rmpCenterMarker); rmpCenterMarker = null; }
+    if (rmpRadiusCircle) { map.removeLayer(rmpRadiusCircle); rmpRadiusCircle = null; }
+    if (!rouletteRadiusCenter || !map) return;
+
+    const icon = L.divIcon({
+      html: `<div class="rmp-center-pin">🎯</div>`,
+      className: '',
+      iconSize: [34, 34],
+      iconAnchor: [17, 17]
+    });
+
+    rmpCenterMarker = L.marker([rouletteRadiusCenter.lat, rouletteRadiusCenter.lng], { icon }).addTo(map);
+    rmpRadiusCircle = L.circle([rouletteRadiusCenter.lat, rouletteRadiusCenter.lng], {
+      radius: rouletteRadiusKm * 1000,
+      color: '#2563eb',
+      fillColor: '#3b82f6',
+      fillOpacity: 0.1,
+      weight: 2.5,
+      dashArray: '6, 6'
+    }).addTo(map);
+  }
+
+  function getRoutesInsideRouletteRadius() {
+    if (!rouletteRadiusCenter) return [];
+    return state.plans
+      .filter(p => typeof p.lat === 'number' && typeof p.lng === 'number' && doesPlanPassMapFilter(p))
+      .map(p => ({
+        plan: p,
+        dist: haversineKm(rouletteRadiusCenter.lat, rouletteRadiusCenter.lng, p.lat, p.lng)
+      }))
+      .filter(item => item.dist <= rouletteRadiusKm)
+      .sort((a, b) => a.dist - b.dist);
+  }
+
+  function applyRouletteRadiusSelection(mode) {
+    if (!rouletteRadiusCenter) {
+      showToast('Toca primero un punto en el mapa');
+      return;
+    }
+    const matches = getRoutesInsideRouletteRadius().map(x => x.plan);
+    if (matches.length === 0) {
+      showToast(`No hay rutas a menos de ${rouletteRadiusKm} km`);
+      return;
+    }
+
+    if (mode === 'replace') {
+      rouletteExcludedManual = new Set(state.plans.map(p => p.id));
+      matches.forEach(p => includePlanInRoulette(p));
+      showToast(`🎯 ${matches.length} rutas cargadas para la ruleta`);
+    } else {
+      matches.forEach(p => includePlanInRoulette(p));
+      showToast(`➕ ${matches.length} rutas sumadas a la ruleta`);
+    }
+
+    renderMapMarkers();
+    updateRouletteMapPickerUI();
+  }
+
+  function updateRouletteMapPickerUI() {
+    const poolCount = getRoulettePool().length;
+    document.getElementById('rmp-selected-count').textContent = `${poolCount} activas`;
+    document.getElementById('rmp-done-btn').textContent = `🎲 Ir a la Ruleta (${poolCount} rutas)`;
+
+    if (roulettePickerSubMode === 'radius') {
+      const centerLbl = document.getElementById('rmp-center-label');
+      const previewEl = document.getElementById('rmp-radius-preview');
+      const btnReplace = document.getElementById('rmp-btn-replace');
+      const btnAdd = document.getElementById('rmp-btn-add');
+
+      if (!rouletteRadiusCenter) {
+        centerLbl.innerHTML = '👆 <b>Toca cualquier punto del mapa</b> (o busca un pueblo arriba) para fijar el centro.';
+        previewEl.innerHTML = '';
+        btnReplace.textContent = '🎯 Usar SOLO estas (0)';
+        btnAdd.textContent = '➕ Sumar a ruleta (+0)';
+        return;
+      }
+
+      const inside = getRoutesInsideRouletteRadius();
+      centerLbl.innerHTML = `📍 Centro: <b>${escapeHtml(rouletteRadiusCenter.name)}</b> · <b>${inside.length}</b> ruta(s) a ≤ ${rouletteRadiusKm} km`;
+      btnReplace.textContent = `🎯 Usar SOLO estas (${inside.length})`;
+      btnAdd.textContent = `➕ Sumar a ruleta (+${inside.length})`;
+
+      if (inside.length === 0) {
+        previewEl.innerHTML = `<div style="font-size:11.5px; color:var(--muted); text-align:center; padding:6px;">Ninguna ruta visible en este radio. Amplía los km o toca otro punto.</div>`;
+      } else {
+        previewEl.innerHTML = inside.map(({ plan, dist }) => {
+          const st = getPlanStatus(plan);
+          const dot = st === 'done' ? '🟢' : st === 'partial' ? '🟡' : '🔴';
+          const already = isPlanSelectedForRoulette(plan);
+          return `
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; padding:4px 8px; background:#f8fafc; border:1px solid var(--border); border-radius:8px; font-size:12px;">
+              <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${dot} <b>${escapeHtml(plan.name)}</b> ${already ? '✓' : ''}</span>
+              <span class="dist-badge" style="font-size:10.5px; padding:2px 6px;">${dist.toFixed(1)} km</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
   }
 
   function getRoulettePool() {
@@ -2784,14 +3901,13 @@
     const sel = document.getElementById('auto-itin-anchor');
     if (!sel) return;
     const prev = sel.value || 'any';
-    let html = `<option value="any">🌍 Cualquier zona (mejores grupos)</option>`;
+    let html = `<option value="any">🌍 Todas las categorías</option>`;
 
-    const subs = new Set();
-    state.plans.forEach(p => { if (p.subgroup && p.subgroup.trim()) subs.add(p.subgroup.trim()); });
-    if (subs.size > 0) {
-      html += `<optgroup label="Por zona / subgrupo">`;
-      subs.forEach(s => {
-        html += `<option value="sub:${escapeHtml(s)}">🏔️ Zona: ${escapeHtml(s)}</option>`;
+    const allCats = getAllCategories();
+    if (allCats.length > 0) {
+      html += `<optgroup label="Por categoría / tipo de plan">`;
+      allCats.forEach(c => {
+        html += `<option value="cat:${escapeHtml(c.id)}">${c.emoji} ${escapeHtml(c.name)}</option>`;
       });
       html += `</optgroup>`;
     }
@@ -2845,9 +3961,9 @@
       return true;
     });
 
-    if (anchorVal.startsWith('sub:')) {
-      const subName = anchorVal.slice(4);
-      pool = pool.filter(p => (p.subgroup || '').trim() === subName);
+    if (anchorVal.startsWith('cat:')) {
+      const catId = anchorVal.slice(4);
+      pool = pool.filter(p => (p.categoryId || 'montana') === catId);
     }
 
     if (pool.length < 2) {
@@ -2881,7 +3997,6 @@
       }
     });
 
-    // If anchored to a single start peak, also generate 2 alternative nearby combinations by skipping 1st/2nd neighbor
     if (seeds.length === 1 && pool.length > targetCount) {
       const baseFirst = allChains[0]?.stops[1];
       if (baseFirst) {
@@ -2901,7 +4016,6 @@
 
     allChains.sort((a, b) => a.totalKm - b.totalKm);
 
-    // Select up to 4 diverse options
     const chosenOptions = [];
     for (const cand of allChains) {
       if (chosenOptions.length >= 4) break;
@@ -2914,7 +4028,6 @@
         chosenOptions.push(cand);
       }
     }
-    // Fill up to 4 if diversity filter was too strict
     for (const cand of allChains) {
       if (chosenOptions.length >= 4) break;
       if (!chosenOptions.includes(cand)) chosenOptions.push(cand);
@@ -3019,7 +4132,6 @@
         name: p.name,
         status: getPlanStatus(p),
         category: p.categoryId,
-        subgroup: p.subgroup || '',
         location: p.location || '',
         altitude: p.altitude || null,
         hasGpx: Boolean(p.gpx),
@@ -3032,7 +4144,7 @@
       }));
 
     const sysPrompt = `Eres el asistente de planificación de rutas de montaña de MendiGo.
-El usuario te pide un itinerario con condiciones detalladas. Analiza sus rutas guardadas (con sus coordenadas lat/lng, estado pending/partial/done, altitud, categoría, subgrupo, enlaces y comentarios) y devuelve ÚNICAMENTE un JSON válido con este formato:
+El usuario te pide un itinerario con condiciones detalladas. Analiza sus rutas guardadas (con sus coordenadas lat/lng, estado pending/partial/done, altitud, categoría, enlaces y comentarios) y devuelve ÚNICAMENTE un JSON válido con este formato:
 {
   "explanation": "Breve explicación en español de por qué elegiste estas rutas y cómo cumplen las condiciones",
   "options": [
@@ -3077,7 +4189,6 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
   async function runLocalSmartAiItinerary(promptRaw, resultsBox) {
     const norm = normalizeText(promptRaw);
 
-    // 1. Detect desired count (2 to 8)
     let count = 3;
     const numMatch = norm.match(/([2-8])\s*(?:rutas|montes|cimas|sitios|paradas|picos|ibones|cascadas|planes)?/);
     if (numMatch) {
@@ -3089,7 +4200,6 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
       }
     }
 
-    // 2. Detect status filters
     const reqStatuses = new Set();
     if (/(pendiente|pendientes|roja|rojas|rojo|sin hacer|no hecha|no hechas|por hacer|nuevas)/.test(norm)) {
       reqStatuses.add('pending');
@@ -3101,11 +4211,10 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
       reqStatuses.add('done');
     }
     if (/(sin hacer|no hecha|no hechas)/.test(norm) && reqStatuses.size === 1 && reqStatuses.has('pending')) {
-      reqStatuses.add('partial'); // "sin hacer" includes pending + partial unless "solo pendientes"
+      reqStatuses.add('partial');
       if (/solo\s+pendientes?/.test(norm)) reqStatuses.delete('partial');
     }
 
-    // 3. Detect category filters
     const reqCategories = new Set();
     if (/(cima|cimas|pico|picos|monte|montes|montana|montanas|cumbre|cumbres|dosmil|tresmil)/.test(norm)) {
       reqCategories.add('montana');
@@ -3120,7 +4229,6 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
       if (norm.includes(normalizeText(c.name))) reqCategories.add(c.id);
     });
 
-    // 4. Detect altitude constraints
     let minAlt = null;
     let maxAlt = null;
     if (/tresmil(es)?/.test(norm)) minAlt = 3000;
@@ -3132,7 +4240,6 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
     const maxAltMatch = norm.match(/(?:menos de|menor(?:es)? de|inferior(?:es)? a|por debajo de|<|<=)\s*(\d{3,4})\s*m?/);
     if (maxAltMatch) maxAlt = Number(maxAltMatch[1]);
 
-    // 5. Detect GPX & Platform constraints
     const requireGpx = /(gpx|track|tracks)/.test(norm);
     const reqPlatforms = [];
     if (/wikiloc/.test(norm)) reqPlatforms.push('wikiloc');
@@ -3141,25 +4248,15 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
     if (/youtube/.test(norm)) reqPlatforms.push('youtube');
     if (/maps/.test(norm)) reqPlatforms.push('maps');
 
-    // 6. Detect max track distance if mentioned (e.g. "rutas de menos de 12 km")
     let maxTrackKm = null;
     const trackKmMatch = norm.match(/(?:rutas?\s+de\s+)?(?:menos de|maximo|max|<)\s*(\d+(?:[.,]\d+)?)\s*km/);
     if (trackKmMatch && !/radio|cerca de/.test(norm)) {
       maxTrackKm = parseFloat(trackKmMatch[1].replace(',', '.'));
     }
 
-    // 7. Detect geographic anchor ("cerca de X", "en X", "por X", "zona de X")
     let anchorCoords = null;
     let anchorLabel = null;
     const geoPlans = state.plans.filter(p => typeof p.lat === 'number' && typeof p.lng === 'number');
-
-    // Check if any saved subgroup or location is mentioned directly
-    for (const p of geoPlans) {
-      if (p.subgroup && norm.includes(normalizeText(p.subgroup))) {
-        anchorLabel = p.subgroup;
-        break;
-      }
-    }
 
     const placePhraseMatch = promptRaw.match(/(?:cerca de|alrededor de|zona de|por|en)\s+([A-ZÁÉÍÓÚÑa-záéíóúñ0-9\s-]{3,28})/i);
     if (placePhraseMatch) {
@@ -3170,8 +4267,7 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
       if (normPlace.length >= 3 && !['si', 'entre si', 'pirineos', 'rutas', 'montes', 'cascadas', 'ibones'].includes(normPlace)) {
         const localMatch = geoPlans.find(p =>
           normalizeText(p.name).includes(normPlace) ||
-          normalizeText(p.location).includes(normPlace) ||
-          normalizeText(p.subgroup).includes(normPlace)
+          normalizeText(p.location).includes(normPlace)
         );
         if (localMatch) {
           anchorCoords = { lat: localMatch.lat, lng: localMatch.lng };
@@ -3189,7 +4285,6 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
       }
     }
 
-    // 8. Extract free descriptive keywords (e.g. circular, refugio, invernal, nieve, amanecer, facil...)
     const stopWords = new Set([
       'quiero', 'dame', 'busca', 'buscar', 'crea', 'crear', 'haz', 'hazme', 'un', 'una', 'unos', 'unas',
       'itinerario', 'escapada', 'ruta', 'rutas', 'monte', 'montes', 'cima', 'cimas', 'plan', 'planes',
@@ -3203,7 +4298,6 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
       .split(/\s+/)
       .filter(w => w.length >= 3 && !stopWords.has(w) && !/^\d+$/.test(w) && (!anchorLabel || !normalizeText(anchorLabel).includes(w)));
 
-    // 9. Score every route against all conditions
     const scored = geoPlans.map(p => {
       let score = 0;
       let hardFail = false;
@@ -3276,7 +4370,7 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
         }
       }
 
-      const fullBlob = normalizeText(`${p.name} ${p.location} ${p.subgroup} ${p.description} ${(p.comments || []).join(' ')} ${(p.links || []).map(l => l.label).join(' ')}`);
+      const fullBlob = normalizeText(`${p.name} ${p.location} ${p.description} ${(p.comments || []).join(' ')} ${(p.links || []).map(l => l.label).join(' ')}`);
       freeKeywords.forEach(kw => {
         if (fullBlob.includes(kw)) {
           score += 12;
@@ -3297,7 +4391,6 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
     let usedFallback = false;
 
     if (strictMatches.length < 2) {
-      // Relax hard filters and pick top scoring closest routes
       usedFallback = true;
       strictMatches = scored.sort((a, b) => b.score - a.score).slice(0, Math.max(count + 3, 6));
     } else if (anchorCoords) {
@@ -3326,7 +4419,6 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
     chains.sort((a, b) => a.totalKm - b.totalKm);
     const topOptions = chains.slice(0, 3);
 
-    // Build human-like explanation summary
     const detectedParts = [];
     detectedParts.push(`<b>${count} rutas</b>`);
     if (reqStatuses.size > 0) {
@@ -3487,6 +4579,7 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
   function resetAllToZero() {
     if (!confirm('¿Seguro que quieres borrar todas las rutas y dejar la app a 0?')) return;
     state.plans = [];
+    expandedSiteIds.clear();
     saveState();
     renderMapMarkers();
     renderSites();
@@ -3496,6 +4589,7 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
 
   /* ---------------- INIT & PWA SERVICE WORKER ---------------- */
   window.addEventListener('DOMContentLoaded', () => {
+    renderCategoryPickers();
     updateHeaderStats();
     initMap();
     renderSites();
