@@ -1,5 +1,5 @@
-const CACHE_NAME = 'mendigo-cache-v2';
-const ASSETS_TO_CACHE = [
+const CACHE_NAME = 'mendigo-v11-cache';
+const ASSETS = [
   './',
   './index.html',
   './manifest.json',
@@ -7,52 +7,40 @@ const ASSETS_TO_CACHE = [
 ];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE).catch(() => {});
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
   );
+  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-
-  // No cachear llamadas a APIs externas (Gemini, Nominatim, oEmbed)
   const url = event.request.url;
   if (
-    url.includes('generativelanguage.googleapis.com') ||
+    event.request.method !== 'GET' ||
     url.includes('nominatim.openstreetmap.org') ||
-    url.includes('oembed')
+    url.includes('generativelanguage.googleapis.com') ||
+    url.includes('tile.opentopomap.org') ||
+    url.includes('tile.openstreetmap.org') ||
+    url.includes('arcgisonline.com')
   ) {
     return;
   }
 
-  // Estrategia Network-First para que las actualizaciones de GitHub lleguen al instante
   event.respondWith(
     fetch(event.request)
-      .then((response) => {
-        if (response && response.status === 200) {
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
-        }
-        return response;
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return res;
       })
       .catch(() => caches.match(event.request))
   );
