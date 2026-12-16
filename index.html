@@ -510,6 +510,8 @@
       background: #f8fafc;
     }
     .site-compact-cat {
+      position: relative;
+      overflow: visible;
       width: 30px;
       height: 30px;
       border-radius: 9px;
@@ -578,7 +580,7 @@
     .sites-grid.cols-3 .site-compact-head {
       flex-direction: column;
       text-align: center;
-      padding: 8px 5px;
+      padding: 10px 6px 8px;
       gap: 4px;
     }
     .sites-grid.cols-3 .site-compact-cat {
@@ -650,6 +652,129 @@
       margin-top: 6px;
     }
     .inline-cat-box.open { display: flex; }
+    .multi-cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .mcat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+    .mcat-chip.active {
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      transform: translateY(-1px);
+    }
+    .route-color-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .site-compact-cat.multi {
+      width: auto;
+      min-width: 30px;
+      padding: 0 6px;
+      font-size: 14px;
+      letter-spacing: -1px;
+    }
+    .pin-multi-badge {
+      position: absolute;
+      bottom: -4px;
+      left: -5px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1;
+      padding: 2px 3.5px;
+      border-radius: 999px;
+      border: 1.5px solid #fff;
+      pointer-events: none;
+    }
+
+    /* MARCAS DE FAVORITA (✨) Y QUIERO IR (💥) */
+    .pin-flag-badge {
+      position: absolute;
+      line-height: 1;
+      pointer-events: none;
+      z-index: 3;
+      filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.72));
+    }
+    .pin-flag-fav { top: -6px; left: -6px; }
+    .pin-flag-want { top: -6px; right: -6px; }
+
+    .site-compact-cat .pin-flag-badge { font-size: 10.5px; }
+    .site-compact-cat .pin-flag-fav { top: -5px; left: -6px; }
+    .site-compact-cat .pin-flag-want { top: -5px; right: -6px; }
+
+    .mfp-chip.flag-fav.active { background: #fef9c3; border-color: #eab308; color: #854d0e; }
+    .mfp-chip.flag-want.active { background: #ffedd5; border-color: #f97316; color: #9a3412; }
+
+    .chip.flag-fav.active { background: #fef9c3; border-color: #eab308; color: #854d0e; }
+    .chip.flag-want.active { background: #ffedd5; border-color: #f97316; color: #9a3412; }
+
+    .card-flags-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .flag-toggle-btn {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+    .flag-toggle-btn.fav.active { background: #fef9c3; border-color: #eab308; color: #854d0e; }
+    .flag-toggle-btn.want.active { background: #ffedd5; border-color: #f97316; color: #9a3412; }
+
+    .modal-flag-check { cursor: pointer; user-select: none; }
+    .modal-flag-check input { display: none; }
+    .modal-flag-check span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 800;
+      transition: all 0.14s ease;
+    }
+    .modal-flag-check input:checked + span.fav {
+      background: #fef9c3; border-color: #eab308; color: #854d0e;
+    }
+    .modal-flag-check input:checked + span.want {
+      background: #ffedd5; border-color: #f97316; color: #9a3412;
+    }
     .emoji-picker-row {
       display: flex;
       flex-wrap: wrap;
@@ -1106,7 +1231,7 @@
     }
     .rmp-pin-check {
       position: absolute;
-      top: -5px;
+      bottom: -5px;
       right: -5px;
       width: 15px;
       height: 15px;
@@ -1136,10 +1261,11 @@
 
     /* CUSTOM MAP PINS */
     .custom-pin {
+      box-sizing: content-box;
       display: flex; align-items: center; justify-content: center;
-      border-radius: 50%; border: 2.5px solid #fff;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+      border-radius: 50%;
       color: #fff; font-weight: 800; font-size: 12px;
+      transition: transform 0.15s ease;
     }
     .pin-label-tag {
       background: rgba(15, 23, 42, 0.85); color: #fff;
@@ -1233,6 +1359,16 @@
             <button class="mfp-chip st-pending active" data-st="pending" onclick="toggleMapStatus('pending')">🔴 Pendientes</button>
             <button class="mfp-chip st-partial active" data-st="partial" onclick="toggleMapStatus('partial')">🟡 Parciales</button>
             <button class="mfp-chip st-done active" data-st="done" onclick="toggleMapStatus('done')">🟢 Hechos</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="mfp-section-title">
+            <span>Destacados (si no marcas ninguno, salen todos)</span>
+          </div>
+          <div class="mfp-chips" id="mfp-flag-chips">
+            <button type="button" class="mfp-chip flag-fav" data-flag="favorite" onclick="toggleMapFlag('favorite')">✨ Favoritas</button>
+            <button type="button" class="mfp-chip flag-want" data-flag="wantToGo" onclick="toggleMapFlag('wantToGo')">💥 Quiero ir</button>
           </div>
         </div>
 
@@ -1362,6 +1498,10 @@
             <button class="chip" data-status="partial" onclick="setStatusFilter('partial')">🟡 Parciales</button>
             <button class="chip" data-status="done" onclick="setStatusFilter('done')">🟢 Hechos</button>
           </div>
+          <div class="chips-row" id="flag-chips">
+            <button type="button" class="chip flag-fav" data-flag="favorite" onclick="toggleSitesFlagFilter('favorite')">✨ Favoritas</button>
+            <button type="button" class="chip flag-want" data-flag="wantToGo" onclick="toggleSitesFlagFilter('wantToGo')">💥 Quiero ir</button>
+          </div>
           <div class="chips-row" id="cat-chips"></div>
         </div>
 
@@ -1433,6 +1573,13 @@
             <button class="chip active" data-rst="pending" onclick="toggleRouletteStatus('pending')">🔴 Pendientes</button>
             <button class="chip active" data-rst="partial" onclick="toggleRouletteStatus('partial')">🟡 Parciales</button>
             <button class="chip" data-rst="done" onclick="toggleRouletteStatus('done')">🟢 Hechos</button>
+          </div>
+
+          <!-- Special flags filter for Roulette -->
+          <div style="font-size:11px; font-weight:800; color:var(--muted); margin-bottom:4px;">DESTACADOS (OPCIONAL):</div>
+          <div class="chips-row" style="margin-bottom:8px;" id="r-flag-chips">
+            <button type="button" class="chip flag-fav" data-rflag="favorite" onclick="toggleRouletteFlag('favorite')">✨ Favoritas</button>
+            <button type="button" class="chip flag-want" data-rflag="wantToGo" onclick="toggleRouletteFlag('wantToGo')">💥 Quiero ir</button>
           </div>
 
           <!-- Category filter for Roulette -->
@@ -1508,6 +1655,8 @@
               <select id="auto-itin-status">
                 <option value="uncompleted">🔴+🟡 Sin hacer</option>
                 <option value="pending">🔴 Solo pendientes</option>
+                <option value="want">💥 Solo quiero ir</option>
+                <option value="fav">✨ Solo favoritas</option>
                 <option value="all">Todas (incl. hechas)</option>
               </select>
             </div>
@@ -1621,11 +1770,11 @@
       </div>
 
       <div class="field">
-        <label>Categoría / Tipo de plan</label>
-        <div style="display:flex; gap:6px;">
-          <select id="f-category" style="flex:1; min-width:0;"></select>
-          <button type="button" class="btn-secondary" style="padding:0 12px; background:var(--primary-light); color:var(--primary); border-color:#6ee7b7; white-space:nowrap;" onclick="toggleInlineCategoryCreator()">+ Nueva</button>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px;">
+          <label style="margin:0;">Categorías / Tipos de plan <span style="font-weight:500; color:var(--muted);">(puedes elegir varias)</span></label>
+          <button type="button" class="btn-secondary" style="padding:4px 10px; font-size:12px; background:var(--primary-light); color:var(--primary); border-color:#6ee7b7; white-space:nowrap;" onclick="toggleInlineCategoryCreator()">+ Nueva</button>
         </div>
+        <div class="multi-cat-chips" id="f-categories-chips"></div>
 
         <!-- Inline Quick Category Creator -->
         <div class="inline-cat-box" id="inline-cat-box">
@@ -1634,8 +1783,8 @@
             <button type="button" class="radius-pill" onclick="toggleInlineCategoryCreator(false)">✕</button>
           </div>
           <div style="display:flex; gap:6px;">
-            <input type="text" id="ic-emoji" value="📌" maxlength="4" style="width:48px; text-align:center; font-size:17px; padding:6px; border-radius:9px; border:1px solid var(--border); background:#fff;" title="Emoji" oninput="syncInlineEmojiHighlight(this.value)" />
-            <input type="text" id="ic-name" placeholder="Nombre (ej. Cascadas, Cuevas, Vivac, Fauna...)" style="flex:1; padding:7px 10px; border-radius:9px; border:1px solid var(--border); font-size:13px; background:#fff;" />
+            <input type="text" id="ic-emoji" value="📌" maxlength="8" style="width:48px; text-align:center; font-size:17px; padding:6px; border-radius:9px; border:1px solid var(--border); background:#fff;" title="Emoji" oninput="syncInlineEmojiHighlight(this.value)" />
+            <input type="text" id="ic-name" placeholder="Nombre (ej. Mirador, Ibón, Pájaros, Vivac...)" style="flex:1; padding:7px 10px; border-radius:9px; border:1px solid var(--border); font-size:13px; background:#fff;" />
           </div>
           <div class="emoji-picker-row" id="ic-emoji-presets"></div>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
@@ -1653,6 +1802,20 @@
         <div class="field">
           <label>Track GPX (opcional)</label>
           <input type="file" id="f-gpx" accept=".gpx" style="font-size:12px; padding:6px;" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Marcas rápidas (salen en el icono del mapa)</label>
+        <div class="grid-2">
+          <label class="modal-flag-check">
+            <input type="checkbox" id="f-favorite" />
+            <span class="fav">✨ Favorita</span>
+          </label>
+          <label class="modal-flag-check">
+            <input type="checkbox" id="f-want-to-go" />
+            <span class="want">💥 Quiero ir</span>
+          </label>
         </div>
       </div>
 
@@ -1730,6 +1893,22 @@
         </select>
       </div>
       <div class="field">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+          <label style="margin:0;">Rutas con varias categorías (+1)</label>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="radius-pill" onclick="resetMultiCategoryIcon()" title="Usar emoticono creado por defecto">↺ Emoticono</button>
+            <button type="button" class="radius-pill" onclick="resetMultiCategoryColor()" title="Volver al morado por defecto">↺ Morado</button>
+          </div>
+        </div>
+        <div class="route-color-box">
+          <div id="s-multicat-preview" style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; font-weight:700;"></div>
+          <div style="font-size:11px; font-weight:800; color:var(--muted);">Color:</div>
+          <div class="color-picker-row" id="s-multicat-presets"></div>
+          <div style="font-size:11px; font-weight:800; color:var(--muted); margin-top:2px;">Emoticono (por defecto: creado MendiGo):</div>
+          <div class="emoji-picker-row" id="s-multicat-emoji-presets" style="max-height:84px;"></div>
+        </div>
+      </div>
+      <div class="field">
         <label>API Key de Gemini (opcional, para potenciar IA de itinerarios)</label>
         <input type="password" id="s-apikey" placeholder="Dejar vacío para usar motor inteligente integrado" onchange="updateSettings()" />
       </div>
@@ -1749,11 +1928,24 @@
       </div>
       <p style="font-size:12.5px; color:var(--muted);">Crea categorías para organizar distintos planes (montaña, cascadas, cuevas, vivac, fauna, gastronomía, ferratas...).</p>
 
+      <div style="background:#f5f3ff; border:1.5px solid #ddd6fe; border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:7px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+          <span style="font-size:12px; font-weight:800; color:#5b21b6;">🎨 Emoticono y color si tiene +1 categoría</span>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="radius-pill" onclick="resetMultiCategoryIcon()" title="Usar emoticono creado por defecto">↺ Emoticono</button>
+            <button type="button" class="radius-pill" onclick="resetMultiCategoryColor()" title="Volver al morado por defecto">↺ Morado</button>
+          </div>
+        </div>
+        <div id="cm-multicat-preview" style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; font-weight:700; color:#4c1d95;"></div>
+        <div class="color-picker-row" id="cm-multicat-presets"></div>
+        <div class="emoji-picker-row" id="cm-multicat-emoji-presets" style="max-height:78px;"></div>
+      </div>
+
       <div style="background:#f8fafc; border:1.5px solid var(--border); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px;">
         <div style="font-size:12px; font-weight:800; color:var(--primary);" id="cm-form-title">➕ Crear nueva categoría</div>
         <input type="hidden" id="cm-edit-id" />
         <div style="display:flex; gap:6px;">
-          <input type="text" id="cm-emoji" value="📌" maxlength="4" style="width:50px; text-align:center; font-size:18px; padding:7px; border-radius:10px; border:1px solid var(--border); background:#fff;" oninput="syncManagerEmojiHighlight(this.value)" />
+          <input type="text" id="cm-emoji" value="📌" maxlength="8" style="width:50px; text-align:center; font-size:18px; padding:7px; border-radius:10px; border:1px solid var(--border); background:#fff;" oninput="syncManagerEmojiHighlight(this.value)" />
           <input type="text" id="cm-name" placeholder="Nombre de la categoría..." style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid var(--border); font-size:13.5px; background:#fff;" />
         </div>
         <div class="emoji-picker-row" id="cm-emoji-presets"></div>
@@ -1777,14 +1969,16 @@
   const STORAGE_KEY = 'mendigo_v11_state';
 
   const EMOJI_CHOICES = [
+    // Destacados: águila, miradores y aves
+    '🦅', '👁️', '👀', '🏞️', '🐦', '🪶', '🪺', '🕊️', '🦆',
     // Montaña, cuevas y naturaleza
     '⛰️', '🏔️', '🌋', '🪨', '🕳️', '🌲', '🌳', '🍂', '🌿', '🌸', '🍄', '🌅', '🌌', '🌙',
-    // Cascadas, agua y nieve
-    '💦', '💧', '🌊', '🏞️', '🏖️', '🏝️', '❄️', '⛷️', '🏂', '🧊', '🛶',
+    // Cascadas, lagos, agua y nieve
+    '💦', '💧', '🌊', '🪷', '🫧', '🏖️', '🏝️', '❄️', '⛷️', '🏂', '🧊', '🛶',
     // Vivac, refugio y acampada
     '🛌', '⛺', '🏕️', '🛖', '🏡', '🔥', '🔦', '🍳', '☕', '🍻', '🍽️',
     // Animales y fauna
-    '🦅', '🦉', '🦇', '🦌', '🐗', '🦊', '🐺', '🐻', '🐐', '🐑', '🐎', '🐿️', '🦎', '🦋',
+    '🦉', '🦇', '🦌', '🐗', '🦊', '🐺', '🐻', '🐐', '🐑', '🐎', '🐿️', '🦎', '🦋',
     // Ruta, deporte, transporte y lugares
     '🥾', '🏃', '🧗', '🚴', '🚵', '🧭', '🗺️', '📍', '📌', '🚩', '🔭', '📸', '🎒', '🏛️', '🚐', '🚗', '🚂', '🚠', '⭐', '❤️'
   ];
@@ -1816,6 +2010,9 @@
     { id: 'mirador', name: 'Miradores / Paseos', emoji: '🥾', color: '#d97706' }
   ];
 
+  const DEFAULT_MULTI_CAT_COLOR = '#8b5cf6';
+  const DEFAULT_MULTI_CAT_ICON = 'custom_combo';
+
   const DEFAULT_STATE = {
     app: 'MendiGo',
     version: 11,
@@ -1826,11 +2023,51 @@
       startTab: 'map',
       startCenter: 'fit_all',
       rouletteSound: true,
+      multiCategoryColor: DEFAULT_MULTI_CAT_COLOR,
+      multiCategoryIcon: DEFAULT_MULTI_CAT_ICON,
       geminiApiKey: ''
     },
     categories: [...DEFAULT_CATEGORIES],
     plans: []
   };
+
+  function getMultiCategoryColor() {
+    return (state.settings && state.settings.multiCategoryColor) || DEFAULT_MULTI_CAT_COLOR;
+  }
+
+  function getMultiCategoryIconSetting() {
+    return (state.settings && state.settings.multiCategoryIcon) || DEFAULT_MULTI_CAT_ICON;
+  }
+
+  function renderCustomMultiCatSvg(px = 16) {
+    return `<svg width="${px}" height="${px}" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block; flex-shrink:0; filter:drop-shadow(0 1px 1px rgba(0,0,0,0.28));" aria-label="Ruta multi-categoría">
+      <!-- Estrella / brújula dorada superior derecha -->
+      <path d="M26.5 4.2L27.9 8.1L31.8 9.5L27.9 10.9L26.5 14.8L25.1 10.9L21.2 9.5L25.1 8.1L26.5 4.2Z" fill="#FDE047" stroke="#713F12" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- Pico secundario izquierdo (ámbar/tierra) -->
+      <path d="M3.5 26.5L11.2 13.2C11.7 12.3 13 12.3 13.5 13.2L19.5 23.5H3.5V26.5Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.3" stroke-linejoin="round"/>
+      <!-- Pico principal derecho (esmeralda con cumbre nevada) -->
+      <path d="M10.5 26.5L19.4 10.8C20 9.8 21.4 9.8 22 10.8L31.5 26.5H10.5Z" fill="#10B981" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M17.2 14.7L19.4 10.8C20 9.8 21.4 9.8 22 10.8L24.2 14.7L22.2 13.7L20.7 15.3L19.2 13.7L17.2 14.7Z" fill="#FFFFFF"/>
+      <!-- Ola / cascada turquesa en la base -->
+      <path d="M4.5 27.2C8.5 24.4 12.5 24.4 16.5 27.2C20.5 30 24.5 30 31.5 26.6" stroke="#38BDF8" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M6.5 27.2C9.8 25.1 13.2 25.1 16.5 27.2C19.8 29.3 23.5 29.3 29.5 26.9" stroke="#E0F2FE" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function getMultiCategoryIconHtml(px = 16) {
+    const setting = getMultiCategoryIconSetting();
+    if (!setting || setting === DEFAULT_MULTI_CAT_ICON) {
+      return renderCustomMultiCatSvg(px);
+    }
+    return `<span style="line-height:1;">${escapeHtml(setting)}</span>`;
+  }
+
+  function getEffectiveRouteColor(plan, resolvedCats = null) {
+    const allCats = getAllCategories();
+    const cats = resolvedCats || getPlanCategoryIds(plan).map(cid => allCats.find(c => c.id === cid)).filter(Boolean);
+    if (cats.length > 1) return getMultiCategoryColor();
+    return (cats[0] && cats[0].color) || '#059669';
+  }
 
   let state = loadState();
   let map = null;
@@ -1841,8 +2078,10 @@
   let showAllGpx = true;
 
   // Map multi-select filters
+  let mapMarkersById = {};
   let mapFilterStatuses = new Set(['pending', 'partial', 'done']);
   let mapFilterCategories = null; // null = todas las categorías activas; Set = selección explícita
+  let mapFilterFlags = new Set(); // 'favorite' | 'wantToGo'
 
   // Map place search state
   let searchedPlace = null;
@@ -1854,12 +2093,53 @@
   // Mis Sitios filters & layout
   let statusFilter = 'all';
   let categoryFilter = 'all';
+  let sitesFlagFilters = new Set(); // 'favorite' | 'wantToGo'
   let sitesColumns = Number(localStorage.getItem('mendigo_sites_cols')) || 1;
   let expandedSiteIds = new Set();
 
   // Roulette state
   let rouletteStatuses = new Set(['pending', 'partial']);
   let rouletteCategories = null; // null = todas; Set = selección explícita
+  let rouletteFlags = new Set(); // 'favorite' | 'wantToGo'
+
+  function isPlanFavorite(plan) {
+    return Boolean(plan && plan.favorite);
+  }
+
+  function isPlanWantToGo(plan) {
+    return Boolean(plan && plan.wantToGo);
+  }
+
+  function doesPlanPassFlags(plan, flagSet) {
+    if (!flagSet || flagSet.size === 0) return true;
+    return (flagSet.has('favorite') && isPlanFavorite(plan)) ||
+           (flagSet.has('wantToGo') && isPlanWantToGo(plan));
+  }
+
+  function getPlanFlagMarksHtml(plan) {
+    return `${isPlanFavorite(plan) ? '✨' : ''}${isPlanWantToGo(plan) ? '💥' : ''}`;
+  }
+
+  function togglePlanFlag(planId, flagKey, reopenPopup = false) {
+    const plan = state.plans.find(p => p.id === planId);
+    if (!plan || (flagKey !== 'favorite' && flagKey !== 'wantToGo')) return;
+    plan[flagKey] = !Boolean(plan[flagKey]);
+    saveState();
+    renderMapMarkers();
+    renderSites();
+    renderRouletteControls();
+    if (typeof drawWheel === 'function') drawWheel();
+    if (searchedPlace && !rouletteMapPickerActive) renderNearbyDrawer();
+    if (rouletteMapPickerActive) updateRouletteMapPickerUI();
+    if (reopenPopup && mapMarkersById[planId]) {
+      mapMarkersById[planId].openPopup();
+    }
+    if (flagKey === 'favorite') {
+      showToast(plan.favorite ? '✨ Añadida a favoritas' : 'Quitada de favoritas');
+    } else {
+      showToast(plan.wantToGo ? '💥 Añadida a "Quiero ir"' : 'Quitada de "Quiero ir"');
+    }
+  }
   let rouletteExcludedManual = new Set();
   let eliminationMode = false;
   let eliminatedIds = new Set();
@@ -1878,6 +2158,20 @@
   let itineraryIds = [];
   let autoItinCount = 3;
 
+  function normalizeCategoriesWithColors(cats) {
+    if (!Array.isArray(cats) || !cats.length) {
+      return JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+    }
+    const fallbackPalette = ['#059669', '#0284c7', '#d97706', '#dc2626', '#7c3aed', '#0d9488'];
+    return cats.map((c, idx) => {
+      const def = DEFAULT_CATEGORIES.find(d => d.id === c.id);
+      return {
+        ...c,
+        color: c.color || (def && def.color) || fallbackPalette[idx % fallbackPalette.length]
+      };
+    });
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -1887,7 +2181,7 @@
           ...DEFAULT_STATE,
           ...parsed,
           settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
-          categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : [...DEFAULT_CATEGORIES],
+          categories: normalizeCategoriesWithColors(parsed.categories),
           plans: Array.isArray(parsed.plans) ? parsed.plans : []
         };
       }
@@ -1926,18 +2220,31 @@
     t._timer = setTimeout(() => t.classList.remove('show'), 2600);
   }
 
+  function getPlanCategoryIds(plan) {
+    if (!plan) return [state.categories[0]?.id || 'montana'];
+    if (Array.isArray(plan.categoryIds) && plan.categoryIds.length > 0) {
+      return plan.categoryIds.filter(Boolean);
+    }
+    if (plan.categoryId) {
+      return [plan.categoryId];
+    }
+    return [state.categories[0]?.id || 'montana'];
+  }
+
   function getAllCategories() {
     const mapCats = new Map();
     state.categories.forEach(c => mapCats.set(c.id, c));
     state.plans.forEach(p => {
-      if (p.categoryId && !mapCats.has(p.categoryId)) {
-        mapCats.set(p.categoryId, {
-          id: p.categoryId,
-          name: p.categoryId.charAt(0).toUpperCase() + p.categoryId.slice(1),
-          emoji: '📌',
-          color: '#6366f1'
-        });
-      }
+      getPlanCategoryIds(p).forEach(cid => {
+        if (cid && !mapCats.has(cid)) {
+          mapCats.set(cid, {
+            id: cid,
+            name: cid.charAt(0).toUpperCase() + cid.slice(1),
+            emoji: '📌',
+            color: '#6366f1'
+          });
+        }
+      });
     });
     return Array.from(mapCats.values());
   }
@@ -2008,8 +2315,24 @@
   function doesPlanPassMapFilter(plan) {
     const st = getPlanStatus(plan);
     if (!mapFilterStatuses.has(st)) return false;
-    if (!isCategoryVisibleOnMap(plan.categoryId)) return false;
+    if (mapFilterCategories !== null) {
+      const catIds = getPlanCategoryIds(plan);
+      if (!catIds.some(cid => mapFilterCategories.has(cid))) return false;
+    }
+    if (!doesPlanPassFlags(plan, mapFilterFlags)) return false;
     return true;
+  }
+
+  function toggleMapFlag(flagKey) {
+    if (mapFilterFlags.has(flagKey)) {
+      mapFilterFlags.delete(flagKey);
+    } else {
+      mapFilterFlags.add(flagKey);
+    }
+    renderMapFilterPanel();
+    renderMapMarkers();
+    if (searchedPlace && !rouletteMapPickerActive) renderNearbyDrawer();
+    if (rouletteMapPickerActive) updateRouletteMapPickerUI();
   }
 
   function toggleMapStatus(st) {
@@ -2066,6 +2389,7 @@
   function resetMapFilters() {
     mapFilterStatuses = new Set(['pending', 'partial', 'done']);
     mapFilterCategories = null;
+    mapFilterFlags.clear();
     renderMapFilterPanel();
     renderMapMarkers();
     if (searchedPlace && !rouletteMapPickerActive) renderNearbyDrawer();
@@ -2077,14 +2401,19 @@
     document.querySelectorAll('#mfp-status-chips .mfp-chip').forEach(btn => {
       btn.classList.toggle('active', mapFilterStatuses.has(btn.dataset.st));
     });
+    document.querySelectorAll('#mfp-flag-chips .mfp-chip').forEach(btn => {
+      btn.classList.toggle('active', mapFilterFlags.has(btn.dataset.flag));
+    });
 
     const allCats = getAllCategories();
     const catBox = document.getElementById('mfp-cat-chips');
     if (catBox) {
       catBox.innerHTML = allCats.map(c => {
         const active = isCategoryVisibleOnMap(c.id);
+        const col = c.color || '#059669';
         return `
           <button class="mfp-chip ${active ? 'active' : ''}" onclick="toggleMapCategory('${escapeHtml(c.id)}')">
+            <span style="width:10px; height:10px; border-radius:50%; background:${escapeHtml(col)}; flex-shrink:0; display:inline-block;"></span>
             ${c.emoji} ${escapeHtml(c.name)}
           </button>
         `;
@@ -2096,7 +2425,7 @@
     const countLbl = document.getElementById('mfp-count-label');
     if (countLbl) countLbl.textContent = `Mostrando ${visible} de ${total} rutas`;
 
-    const isFiltered = mapFilterStatuses.size < 3 || mapFilterCategories !== null;
+    const isFiltered = mapFilterStatuses.size < 3 || mapFilterCategories !== null || mapFilterFlags.size > 0;
     const filterBtn = document.getElementById('map-filter-btn');
     if (filterBtn) {
       filterBtn.classList.toggle('filtered-active', isFiltered);
@@ -2197,6 +2526,7 @@
     if (!markersLayer) return;
     markersLayer.clearLayers();
     gpxLayer.clearLayers();
+    mapMarkersById = {};
 
     const size = Number(state.settings.pinSize) || 24;
     const showLabels = Boolean(state.settings.showPinLabels);
@@ -2207,9 +2537,16 @@
       if (!doesPlanPassMapFilter(plan)) return;
 
       const status = getPlanStatus(plan);
-      const color = status === 'done' ? '#10b981' : status === 'partial' ? '#f59e0b' : '#ef4444';
-      const cat = allCats.find(c => c.id === plan.categoryId);
-      const emoji = cat ? cat.emoji : '⛰️';
+      const statusColor = status === 'done' ? '#10b981' : status === 'partial' ? '#f59e0b' : '#ef4444';
+      const catIds = getPlanCategoryIds(plan);
+      const planCats = catIds.map(cid => allCats.find(c => c.id === cid)).filter(Boolean);
+      const mainCat = planCats[0] || DEFAULT_CATEGORIES[0];
+      const routeFillColor = getEffectiveRouteColor(plan, planCats);
+      const isMultiCat = planCats.length > 1;
+      const emoji = isMultiCat
+        ? getMultiCategoryIconHtml(Math.round(size * 0.56))
+        : (mainCat ? mainCat.emoji : '⛰️');
+      const extraCatsCount = isMultiCat ? planCats.length - 1 : 0;
 
       const inRoulette = rouletteMapPickerActive && isPlanSelectedForRoulette(plan);
       const inRadiusPreview = rouletteMapPickerActive && roulettePickerSubMode === 'radius' && rouletteRadiusCenter &&
@@ -2222,21 +2559,35 @@
         else extraPinClass = 'rmp-unselected';
       }
 
+      const borderWidth = Math.max(3, Math.round(size * 0.14));
+      const totalOuterSize = size + borderWidth * 2;
+      const pinShadowStyle = !rouletteMapPickerActive
+        ? `box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.88), 0 0 0 1.5px rgba(15,23,42,0.35), 0 3px 8px rgba(0,0,0,0.42);`
+        : `box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.88);`;
+      const labelStatusStyle = `style="border: 1.5px solid ${statusColor};"`;
+
+      const isFav = isPlanFavorite(plan);
+      const isWant = isPlanWantToGo(plan);
+      const flagFontPx = Math.max(10, Math.min(14, Math.round(size * 0.42)));
+
       const html = `
         <div style="display:flex; flex-direction:column; align-items:center; position:relative;">
-          <div class="custom-pin ${extraPinClass}" style="position:relative; width:${size}px; height:${size}px; background:${color}; font-size:${Math.round(size*0.52)}px;">
+          <div class="custom-pin ${extraPinClass}" style="position:relative; width:${size}px; height:${size}px; background:${escapeHtml(routeFillColor)}; border:${borderWidth}px solid ${statusColor}; font-size:${Math.round(size * 0.46)}px; ${pinShadowStyle}">
             ${emoji}
+            ${isFav ? `<span class="pin-flag-badge pin-flag-fav" style="font-size:${flagFontPx}px;" title="Favorita">✨</span>` : ''}
+            ${isWant ? `<span class="pin-flag-badge pin-flag-want" style="font-size:${flagFontPx}px;" title="Quiero ir">💥</span>` : ''}
+            ${extraCatsCount > 0 ? `<span class="pin-multi-badge">+${extraCatsCount}</span>` : ''}
             ${inRoulette ? `<span class="rmp-pin-check">✓</span>` : ''}
           </div>
-          ${showLabels ? `<div class="pin-label-tag">${escapeHtml(plan.name)}</div>` : ''}
+          ${showLabels ? `<div class="pin-label-tag" ${labelStatusStyle}>${escapeHtml(plan.name)}</div>` : ''}
         </div>
       `;
 
       const icon = L.divIcon({
         html,
         className: '',
-        iconSize: [size, size],
-        iconAnchor: [size / 2, size / 2]
+        iconSize: [totalOuterSize, totalOuterSize],
+        iconAnchor: [totalOuterSize / 2, totalOuterSize / 2]
       });
 
       const marker = L.marker([plan.lat, plan.lng], { icon });
@@ -2249,12 +2600,19 @@
       } else {
         const linksCount = (plan.links || []).length;
         const doneCount = (plan.links || []).filter(l => l.done).length;
+        const catsText = planCats.map(c => `${c.emoji} ${escapeHtml(c.name)}`).join(' · ');
+        const flagMarks = getPlanFlagMarksHtml(plan);
         const popupHtml = `
-          <div style="min-width:170px; font-family:inherit;">
-            <div style="font-weight:800; font-size:14px; margin-bottom:2px;">${escapeHtml(plan.name)}</div>
+          <div style="min-width:185px; font-family:inherit;">
+            <div style="font-weight:800; font-size:14px; margin-bottom:2px;">${escapeHtml(plan.name)}${flagMarks ? ` ${flagMarks}` : ''}</div>
+            ${catsText ? `<div style="font-size:11px; font-weight:700; color:#065f46; margin-bottom:3px;">${catsText}</div>` : ''}
             <div style="font-size:11.5px; color:#64748b; margin-bottom:6px;">${escapeHtml(plan.location || '')}</div>
-            <div style="font-size:11.5px; font-weight:700; margin-bottom:8px;">
+            <div style="font-size:11.5px; font-weight:700; margin-bottom:7px;">
               Estado: ${doneCount}/${linksCount} rutas hechas ${plan.altitude ? `· ${plan.altitude}m` : ''}
+            </div>
+            <div style="display:flex; gap:5px; margin-bottom:7px;">
+              <button onclick="togglePlanFlag('${plan.id}', 'favorite', true)" style="flex:1; padding:5px 4px; border-radius:7px; border:1px solid ${isFav ? '#eab308' : '#cbd5e1'}; background:${isFav ? '#fef9c3' : '#f8fafc'}; color:${isFav ? '#854d0e' : '#475569'}; font-size:11px; font-weight:800; cursor:pointer;">✨ ${isFav ? 'Favorita ✓' : 'Favorita'}</button>
+              <button onclick="togglePlanFlag('${plan.id}', 'wantToGo', true)" style="flex:1; padding:5px 4px; border-radius:7px; border:1px solid ${isWant ? '#f97316' : '#cbd5e1'}; background:${isWant ? '#ffedd5' : '#f8fafc'}; color:${isWant ? '#9a3412' : '#475569'}; font-size:11px; font-weight:800; cursor:pointer;">💥 ${isWant ? 'Quiero ir ✓' : 'Quiero ir'}</button>
             </div>
             <button onclick="openPlanInSites('${plan.id}')" style="width:100%; padding:6px; border:none; border-radius:8px; background:#064e3b; color:#fff; font-weight:700; cursor:pointer;">
               Ver ficha y enlaces
@@ -2265,13 +2623,22 @@
       }
 
       marker.addTo(markersLayer);
+      mapMarkersById[plan.id] = marker;
 
       if (showAllGpx && plan.gpx && Array.isArray(plan.gpx.points) && plan.gpx.points.length > 1) {
+        const gpxPopup = `<b>Track GPX:</b> ${escapeHtml(plan.name)} (${plan.gpx.distanceKm || '?'} km)`;
         L.polyline(plan.gpx.points, {
-          color: color,
-          weight: 4,
-          opacity: 0.85
-        }).bindPopup(`<b>Track GPX:</b> ${escapeHtml(plan.name)} (${plan.gpx.distanceKm || '?'} km)`).addTo(gpxLayer);
+          color: statusColor,
+          weight: 7,
+          opacity: 0.9,
+          lineJoin: 'round'
+        }).bindPopup(gpxPopup).addTo(gpxLayer);
+        L.polyline(plan.gpx.points, {
+          color: routeFillColor,
+          weight: 3.5,
+          opacity: 1,
+          lineJoin: 'round'
+        }).bindPopup(gpxPopup).addTo(gpxLayer);
       }
     });
 
@@ -2474,7 +2841,7 @@
       return `
         <div class="nearby-item">
           <div class="nearby-item-left" onclick="focusPairOnMap('${plan.id}')">
-            <div class="nearby-item-name">${dot} ${escapeHtml(plan.name)}</div>
+            <div class="nearby-item-name">${dot} ${escapeHtml(plan.name)} ${getPlanFlagMarksHtml(plan)}</div>
             <div class="nearby-item-meta">${escapeHtml(plan.location || '')}</div>
           </div>
           <span class="dist-badge">${dist.toFixed(1)} km</span>
@@ -2536,6 +2903,18 @@
 
   function setCategoryFilter(catId) {
     categoryFilter = catId;
+    renderSites();
+  }
+
+  function toggleSitesFlagFilter(flagKey) {
+    if (sitesFlagFilters.has(flagKey)) {
+      sitesFlagFilters.delete(flagKey);
+    } else {
+      sitesFlagFilters.add(flagKey);
+    }
+    document.querySelectorAll('#flag-chips .chip').forEach(c => {
+      c.classList.toggle('active', sitesFlagFilters.has(c.dataset.flag));
+    });
     renderSites();
   }
 
@@ -2612,11 +2991,13 @@
 
     const filtered = state.plans.filter(p => {
       const st = getPlanStatus(p);
+      const pCatIds = getPlanCategoryIds(p);
       if (statusFilter !== 'all' && st !== statusFilter) return false;
-      if (categoryFilter !== 'all' && (p.categoryId || 'montana') !== categoryFilter) return false;
+      if (categoryFilter !== 'all' && !pCatIds.includes(categoryFilter)) return false;
+      if (!doesPlanPassFlags(p, sitesFlagFilters)) return false;
       if (q) {
-        const catObj = allCats.find(c => c.id === p.categoryId);
-        const hay = `${p.name} ${p.location || ''} ${p.description || ''} ${catObj ? catObj.name : ''}`.toLowerCase();
+        const catNames = pCatIds.map(cid => allCats.find(c => c.id === cid)?.name || '').join(' ');
+        const hay = `${p.name} ${p.location || ''} ${p.description || ''} ${catNames}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -2635,8 +3016,15 @@
 
     list.innerHTML = filtered.map(plan => {
       const st = getPlanStatus(plan);
-      const cat = allCats.find(c => c.id === plan.categoryId) || DEFAULT_CATEGORIES[0];
-      const catColor = cat.color || '#059669';
+      const pCatIds = getPlanCategoryIds(plan);
+      const planCats = pCatIds.map(cid => allCats.find(c => c.id === cid)).filter(Boolean);
+      const cat = planCats[0] || DEFAULT_CATEGORIES[0];
+      const allResolvedCats = planCats.length > 0 ? planCats : [cat];
+      const routeColor = getEffectiveRouteColor(plan, allResolvedCats);
+      const compactEmojiDisplay = allResolvedCats.length === 1
+        ? allResolvedCats[0].emoji
+        : getMultiCategoryIconHtml(19);
+      const compactCatsTitle = allResolvedCats.map(c => c.name).join(' · ');
       const links = Array.isArray(plan.links) ? plan.links : [];
       const doneCount = links.filter(l => l.done).length;
       const isExpanded = expandedSiteIds.has(plan.id);
@@ -2674,10 +3062,22 @@
         `;
       }).join('');
 
+      const catPillsHtml = allResolvedCats.map(c => {
+        const cCol = c.color || '#059669';
+        return `<span class="cat-pill" style="background:${escapeHtml(cCol)}18; color:${escapeHtml(cCol)}; border:1px solid ${escapeHtml(cCol)}44;">${c.emoji} ${escapeHtml(c.name)}</span>`;
+      }).join('');
+      const isFav = isPlanFavorite(plan);
+      const isWant = isPlanWantToGo(plan);
+      const customCardBorderStyle = allResolvedCats.length > 1 ? `style="border-left: 4px solid ${escapeHtml(routeColor)};"` : '';
+
       return `
-        <div class="card site-compact-card status-${st} ${isExpanded ? 'expanded' : ''}" id="card-${plan.id}">
+        <div class="card site-compact-card status-${st} ${isExpanded ? 'expanded' : ''}" id="card-${plan.id}" ${customCardBorderStyle}>
           <div class="site-compact-head" onclick="toggleSiteCardExpand('${plan.id}')">
-            <span class="site-compact-cat" style="background:${escapeHtml(catColor)}20; border:1px solid ${escapeHtml(catColor)}55;" title="${escapeHtml(cat.name)}">${cat.emoji}</span>
+            <span class="site-compact-cat" style="background:${escapeHtml(routeColor)}22; border:1.5px solid ${escapeHtml(routeColor)};" title="${escapeHtml(compactCatsTitle)}">
+              ${compactEmojiDisplay}
+              ${isFav ? `<span class="pin-flag-badge pin-flag-fav" title="Favorita">✨</span>` : ''}
+              ${isWant ? `<span class="pin-flag-badge pin-flag-want" title="Quiero ir">💥</span>` : ''}
+            </span>
             <span class="site-compact-name">${escapeHtml(plan.name)}</span>
             <div class="site-compact-right">
               <span class="site-compact-count ${st}">${compactCountText}</span>
@@ -2688,7 +3088,7 @@
           <div class="site-compact-body">
             <div class="card-top">
               <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
-                <span class="cat-pill">${cat.emoji} ${escapeHtml(cat.name)}</span>
+                ${catPillsHtml}
                 ${plan.altitude ? `<span class="alt-pill">📏 ${plan.altitude} m</span>` : ''}
               </div>
               <span class="status-pill ${st}">${statusText}</span>
@@ -2714,6 +3114,11 @@
                 <input type="text" id="comm-in-${plan.id}" placeholder="Añadir comentario..." onkeydown="if(event.key==='Enter') addComment('${plan.id}')" />
                 <button onclick="addComment('${plan.id}')">+</button>
               </div>
+            </div>
+
+            <div class="card-flags-row">
+              <button type="button" class="flag-toggle-btn fav ${isFav ? 'active' : ''}" onclick="togglePlanFlag('${plan.id}', 'favorite')">✨ ${isFav ? 'Favorita ✓' : 'Favorita'}</button>
+              <button type="button" class="flag-toggle-btn want ${isWant ? 'active' : ''}" onclick="togglePlanFlag('${plan.id}', 'wantToGo')">💥 ${isWant ? 'Quiero ir ✓' : 'Quiero ir'}</button>
             </div>
 
             <div class="card-actions">
@@ -2789,13 +3194,55 @@
   }
 
   /* ---------------- ADD / EDIT MODAL ---------------- */
-  function populateCategorySelect(selectedId) {
-    const catSelect = document.getElementById('f-category');
+  let selectedFormCategoryIds = [];
+
+  function renderFormCategoryChips() {
+    const box = document.getElementById('f-categories-chips');
+    if (!box) return;
     const allCats = getAllCategories();
-    catSelect.innerHTML = allCats.map(c =>
-      `<option value="${escapeHtml(c.id)}">${c.emoji} ${escapeHtml(c.name)}</option>`
-    ).join('');
-    if (selectedId) catSelect.value = selectedId;
+    if (selectedFormCategoryIds.length === 0 && allCats.length > 0) {
+      selectedFormCategoryIds = [allCats[0].id];
+    }
+    box.innerHTML = allCats.map(c => {
+      const isSelected = selectedFormCategoryIds.includes(c.id);
+      const col = c.color || '#059669';
+      const activeStyle = isSelected
+        ? `background:${escapeHtml(col)}20; border-color:${escapeHtml(col)}; color:${escapeHtml(col)};`
+        : '';
+      return `
+        <button type="button" class="mcat-chip ${isSelected ? 'active' : ''}" style="${activeStyle}" onclick="toggleFormCategoryChip('${escapeHtml(c.id)}')">
+          <span>${c.emoji}</span>
+          <span>${escapeHtml(c.name)}</span>
+          ${isSelected ? '<span style="font-weight:900;">✓</span>' : ''}
+        </button>
+      `;
+    }).join('');
+  }
+
+  function toggleFormCategoryChip(catId) {
+    const idx = selectedFormCategoryIds.indexOf(catId);
+    if (idx !== -1) {
+      if (selectedFormCategoryIds.length <= 1) {
+        showToast('Deja al menos una categoría marcada');
+        return;
+      }
+      selectedFormCategoryIds.splice(idx, 1);
+    } else {
+      selectedFormCategoryIds.push(catId);
+    }
+    renderFormCategoryChips();
+  }
+
+  function populateCategorySelect(selectedIds) {
+    const allCats = getAllCategories();
+    if (Array.isArray(selectedIds) && selectedIds.length > 0) {
+      selectedFormCategoryIds = selectedIds.filter(Boolean);
+    } else if (typeof selectedIds === 'string' && selectedIds) {
+      selectedFormCategoryIds = [selectedIds];
+    } else if (allCats.length > 0) {
+      selectedFormCategoryIds = [allCats[0].id];
+    }
+    renderFormCategoryChips();
   }
 
   let inlineCatColor = '#059669';
@@ -2842,8 +3289,11 @@
     }
   }
 
-  function refreshAllCategoryUI(selectedId = null) {
-    populateCategorySelect(selectedId || document.getElementById('f-category')?.value);
+  function refreshAllCategoryUI(newlyAddedId = null) {
+    if (newlyAddedId && !selectedFormCategoryIds.includes(newlyAddedId)) {
+      selectedFormCategoryIds.push(newlyAddedId);
+    }
+    renderFormCategoryChips();
     renderMapFilterPanel();
     renderSites();
     renderRouletteControls();
@@ -2907,7 +3357,81 @@
   }
 
   /* ---- CATEGORIES MANAGER MODAL ---- */
+  function renderMultiCategoryColorPickers() {
+    const curCol = getMultiCategoryColor();
+    const curIcon = getMultiCategoryIconSetting();
+    const multiCount = state.plans.filter(p => getPlanCategoryIds(p).length > 1).length;
+    const isDefaultPurple = curCol.toLowerCase() === DEFAULT_MULTI_CAT_COLOR;
+    const isCustomDefaultIcon = curIcon === DEFAULT_MULTI_CAT_ICON;
+
+    const previewHtml = `
+      <span style="display:inline-flex; align-items:center; gap:7px;">
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:${escapeHtml(curCol)}; border:2.5px solid #ef4444; box-shadow:0 1px 4px rgba(0,0,0,0.25); font-size:14px;">${getMultiCategoryIconHtml(18)}</span>
+        <span>${isCustomDefaultIcon ? 'Emoticono MendiGo' : escapeHtml(curIcon)} · ${isDefaultPurple ? 'Morado' : escapeHtml(curCol)}</span>
+      </span>
+      <span style="font-size:11px; color:var(--muted);">${multiCount} ${multiCount === 1 ? 'ruta' : 'rutas'}</span>
+    `;
+
+    const presetsHtml = COLOR_CHOICES.map(col =>
+      `<button type="button" class="color-opt ${col.toLowerCase() === curCol.toLowerCase() ? 'active' : ''}" data-col="${col}" style="background:${col};" onclick="setMultiCategoryColor('${col}')"></button>`
+    ).join('') + `
+      <label class="custom-color-wrap" title="Elegir cualquier color libre">
+        <input type="color" value="${escapeHtml(curCol)}" oninput="setMultiCategoryColor(this.value)" />
+      </label>
+    `;
+
+    const emojiPresetsHtml = `
+      <button type="button" class="emoji-opt ${isCustomDefaultIcon ? 'active' : ''}" style="width:auto; padding:0 8px; gap:4px; font-size:11.5px; font-weight:800;" onclick="setMultiCategoryIcon('${DEFAULT_MULTI_CAT_ICON}')" title="Emoticono creado para rutas multi-categoría">
+        ${renderCustomMultiCatSvg(16)}
+        <span>MendiGo</span>
+      </button>
+    ` + EMOJI_CHOICES.map(em =>
+      `<button type="button" class="emoji-opt ${curIcon === em ? 'active' : ''}" onclick="setMultiCategoryIcon('${em}')">${em}</button>`
+    ).join('');
+
+    ['s-multicat-preview', 'cm-multicat-preview'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = previewHtml;
+    });
+    ['s-multicat-presets', 'cm-multicat-presets'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = presetsHtml;
+    });
+    ['s-multicat-emoji-presets', 'cm-multicat-emoji-presets'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = emojiPresetsHtml;
+    });
+  }
+
+  function setMultiCategoryColor(color) {
+    if (!color) return;
+    state.settings = { ...state.settings, multiCategoryColor: color };
+    saveState();
+    renderMultiCategoryColorPickers();
+    renderMapMarkers();
+    renderSites();
+  }
+
+  function resetMultiCategoryColor() {
+    setMultiCategoryColor(DEFAULT_MULTI_CAT_COLOR);
+    showToast('🟣 Color de varias categorías restablecido a morado');
+  }
+
+  function setMultiCategoryIcon(iconVal) {
+    state.settings = { ...state.settings, multiCategoryIcon: iconVal || DEFAULT_MULTI_CAT_ICON };
+    saveState();
+    renderMultiCategoryColorPickers();
+    renderMapMarkers();
+    renderSites();
+  }
+
+  function resetMultiCategoryIcon() {
+    setMultiCategoryIcon(DEFAULT_MULTI_CAT_ICON);
+    showToast('✨ Emoticono MendiGo multi-categoría activado');
+  }
+
   function openCategoriesModal() {
+    renderMultiCategoryColorPickers();
     renderCategoryPickers();
     resetCategoryManagerForm();
     renderCategoriesManagerList();
@@ -3016,17 +3540,21 @@
     }
     const cat = state.categories.find(c => c.id === catId);
     if (!cat) return;
-    const usageCount = state.plans.filter(p => p.categoryId === catId).length;
+    const usageCount = state.plans.filter(p => getPlanCategoryIds(p).includes(catId)).length;
     const msg = usageCount > 0
-      ? `¿Borrar "${cat.name}"? Sus ${usageCount} sitio(s) pasarán a "${state.categories.find(c => c.id !== catId).name}".`
+      ? `¿Borrar "${cat.name}"? Se quitará de ${usageCount} sitio(s) (si alguno se queda sin categoría pasará a "${state.categories.find(c => c.id !== catId).name}").`
       : `¿Borrar la categoría "${cat.name}"?`;
     if (!confirm(msg)) return;
 
     state.categories = state.categories.filter(c => c.id !== catId);
     const fallbackId = state.categories[0].id;
     state.plans.forEach(p => {
-      if (p.categoryId === catId) p.categoryId = fallbackId;
+      let cids = getPlanCategoryIds(p).filter(id => id !== catId);
+      if (cids.length === 0) cids = [fallbackId];
+      p.categoryIds = cids;
+      p.categoryId = cids[0];
     });
+    selectedFormCategoryIds = selectedFormCategoryIds.filter(id => id !== catId);
     if (categoryFilter === catId) categoryFilter = 'all';
 
     saveState();
@@ -3042,7 +3570,7 @@
     const allCats = getAllCategories();
 
     listEl.innerHTML = allCats.map(c => {
-      const count = state.plans.filter(p => (p.categoryId || 'montana') === c.id).length;
+      const count = state.plans.filter(p => getPlanCategoryIds(p).includes(c.id)).length;
       return `
         <div class="cat-manage-item">
           <div style="display:flex; align-items:center; gap:8px; min-width:0;">
@@ -3078,8 +3606,10 @@
       document.getElementById('f-location').value = p.location || '';
       document.getElementById('f-lat').value = p.lat ?? '';
       document.getElementById('f-lng').value = p.lng ?? '';
-      populateCategorySelect(p.categoryId || state.categories[0].id);
+      populateCategorySelect(getPlanCategoryIds(p));
       document.getElementById('f-altitude').value = p.altitude || '';
+      document.getElementById('f-favorite').checked = isPlanFavorite(p);
+      document.getElementById('f-want-to-go').checked = isPlanWantToGo(p);
       document.getElementById('f-desc').value = p.description || '';
       (p.links || []).forEach(l => addFormLinkRow(l.url, l.label, l.done));
     } else {
@@ -3089,8 +3619,10 @@
       document.getElementById('f-location').value = preLoc || '';
       document.getElementById('f-lat').value = preLat !== null ? preLat.toFixed(5) : '';
       document.getElementById('f-lng').value = preLng !== null ? preLng.toFixed(5) : '';
-      populateCategorySelect(state.categories[0].id);
+      populateCategorySelect([state.categories[0].id]);
       document.getElementById('f-altitude').value = '';
+      document.getElementById('f-favorite').checked = false;
+      document.getElementById('f-want-to-go').checked = false;
       document.getElementById('f-desc').value = '';
       addFormLinkRow();
     }
@@ -3200,10 +3732,16 @@
     }
 
     const altVal = document.getElementById('f-altitude').value;
+    const finalCatIds = selectedFormCategoryIds.length > 0
+      ? [...selectedFormCategoryIds]
+      : [state.categories[0]?.id || 'montana'];
     const payload = {
       name,
-      categoryId: document.getElementById('f-category').value,
+      categoryIds: finalCatIds,
+      categoryId: finalCatIds[0],
       altitude: altVal ? Number(altVal) : null,
+      favorite: Boolean(document.getElementById('f-favorite').checked),
+      wantToGo: Boolean(document.getElementById('f-want-to-go').checked),
       description: document.getElementById('f-desc').value.trim(),
       location: document.getElementById('f-location').value.trim(),
       lat,
@@ -3345,10 +3883,13 @@
         return;
       }
 
-      const normalizedPlans = incomingPlans.map(p => ({
+      const normalizedPlans = incomingPlans.map(p => {
+        const cids = getPlanCategoryIds(p);
+        return {
         id: p.id || ('mp-' + Math.random().toString(36).slice(2, 10)),
         name: p.name || 'Sin nombre',
-        categoryId: p.categoryId || 'montana',
+        categoryIds: cids,
+        categoryId: cids[0],
         altitude: p.altitude ?? null,
         description: p.description || '',
         location: p.location || '',
@@ -3362,13 +3903,16 @@
         })) : [],
         comments: Array.isArray(p.comments) ? p.comments : [],
         gpx: p.gpx || null,
+        favorite: Boolean(p.favorite),
+        wantToGo: Boolean(p.wantToGo),
         done: Boolean(p.done)
-      }));
+      };
+      });
 
       if (mode === 'replace') {
         state.plans = normalizedPlans;
         if (Array.isArray(data.categories) && data.categories.length > 0) {
-          state.categories = data.categories;
+          state.categories = normalizeCategoriesWithColors(data.categories);
         }
         if (data.settings) {
           state.settings = { ...state.settings, ...data.settings };
@@ -3422,6 +3966,15 @@
     onRouletteFilterChange();
   }
 
+  function toggleRouletteFlag(flagKey) {
+    if (rouletteFlags.has(flagKey)) {
+      rouletteFlags.delete(flagKey);
+    } else {
+      rouletteFlags.add(flagKey);
+    }
+    onRouletteFilterChange();
+  }
+
   function toggleEliminationMode() {
     eliminationMode = !eliminationMode;
     const btn = document.getElementById('r-mode-elim');
@@ -3446,7 +3999,8 @@
     return state.plans.filter(p => {
       const st = getPlanStatus(p);
       if (!rouletteStatuses.has(st)) return false;
-      if (rouletteCategories !== null && !rouletteCategories.has(p.categoryId || 'montana')) return false;
+      if (rouletteCategories !== null && !getPlanCategoryIds(p).some(cid => rouletteCategories.has(cid))) return false;
+      if (!doesPlanPassFlags(p, rouletteFlags)) return false;
       return true;
     });
   }
@@ -3454,6 +4008,9 @@
   function renderRouletteControls() {
     document.querySelectorAll('#r-status-chips .chip').forEach(btn => {
       btn.classList.toggle('active', rouletteStatuses.has(btn.dataset.rst));
+    });
+    document.querySelectorAll('#r-flag-chips .chip').forEach(btn => {
+      btn.classList.toggle('active', rouletteFlags.has(btn.dataset.rflag));
     });
 
     const allCats = getAllCategories();
@@ -3497,7 +4054,8 @@
     listEl.innerHTML = visibleList.map(p => {
       const st = getPlanStatus(p);
       const dot = st === 'done' ? '🟢' : st === 'partial' ? '🟡' : '🔴';
-      const cat = allCats.find(c => c.id === p.categoryId);
+      const pCats = getPlanCategoryIds(p).map(cid => allCats.find(c => c.id === cid)).filter(Boolean);
+      const catsLabel = pCats.map(c => `${c.emoji} ${escapeHtml(c.name)}`).join(', ');
       const checked = !rouletteExcludedManual.has(p.id);
       const elimNote = eliminatedIds.has(p.id) ? ' <span style="color:#ef4444;font-weight:700;">(eliminado)</span>' : '';
       return `
@@ -3505,10 +4063,10 @@
           <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleManualRoulettePlan('${p.id}')" />
           <div style="flex:1; min-width:0;">
             <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-              ${dot} ${escapeHtml(p.name)}${elimNote}
+              ${dot} ${escapeHtml(p.name)} ${getPlanFlagMarksHtml(p)}${elimNote}
             </div>
             <div style="font-size:11px; color:var(--muted);">
-              ${cat ? cat.emoji + ' ' + escapeHtml(cat.name) + ' · ' : ''}${escapeHtml(p.location || '')}${p.altitude ? ` · ${p.altitude}m` : ''}
+              ${catsLabel ? catsLabel + ' · ' : ''}${escapeHtml(p.location || '')}${p.altitude ? ` · ${p.altitude}m` : ''}
             </div>
           </div>
         </label>
@@ -3546,7 +4104,8 @@
     if (!plan || eliminatedIds.has(plan.id) || rouletteExcludedManual.has(plan.id)) return false;
     const st = getPlanStatus(plan);
     if (!rouletteStatuses.has(st)) return false;
-    if (rouletteCategories !== null && !rouletteCategories.has(plan.categoryId || 'montana')) return false;
+    if (rouletteCategories !== null && !getPlanCategoryIds(plan).some(cid => rouletteCategories.has(cid))) return false;
+    if (!doesPlanPassFlags(plan, rouletteFlags)) return false;
     return true;
   }
 
@@ -3556,7 +4115,10 @@
     eliminatedIds.delete(plan.id);
     rouletteStatuses.add(getPlanStatus(plan));
     if (rouletteCategories !== null) {
-      rouletteCategories.add(plan.categoryId || 'montana');
+      getPlanCategoryIds(plan).forEach(cid => rouletteCategories.add(cid));
+    }
+    if (!doesPlanPassFlags(plan, rouletteFlags)) {
+      rouletteFlags.clear();
     }
   }
 
@@ -3958,12 +4520,14 @@
       const st = getPlanStatus(p);
       if (statusMode === 'pending' && st !== 'pending') return false;
       if (statusMode === 'uncompleted' && st === 'done') return false;
+      if (statusMode === 'want' && !isPlanWantToGo(p)) return false;
+      if (statusMode === 'fav' && !isPlanFavorite(p)) return false;
       return true;
     });
 
     if (anchorVal.startsWith('cat:')) {
       const catId = anchorVal.slice(4);
-      pool = pool.filter(p => (p.categoryId || 'montana') === catId);
+      pool = pool.filter(p => getPlanCategoryIds(p).includes(catId));
     }
 
     if (pool.length < 2) {
@@ -4050,7 +4614,7 @@
       return `
         <div style="font-size:12.5px; display:flex; align-items:center; gap:6px;">
           <span style="font-weight:800; color:var(--primary); min-width:16px;">${i + 1}.</span>
-          <span>${dot} <b>${escapeHtml(s.name)}</b>${s.altitude ? ` (${s.altitude}m)` : ''}<span style="color:var(--muted); font-size:11px;">${leg}</span></span>
+          <span>${dot} <b>${escapeHtml(s.name)}</b> ${getPlanFlagMarksHtml(s)}${s.altitude ? ` (${s.altitude}m)` : ''}<span style="color:var(--muted); font-size:11px;">${leg}</span></span>
         </div>
       `;
     }).join('');
@@ -4131,9 +4695,11 @@
         id: p.id,
         name: p.name,
         status: getPlanStatus(p),
-        category: p.categoryId,
+        categories: getPlanCategoryIds(p),
         location: p.location || '',
         altitude: p.altitude || null,
+        favorite: isPlanFavorite(p),
+        wantToGo: isPlanWantToGo(p),
         hasGpx: Boolean(p.gpx),
         gpxKm: p.gpx?.distanceKm || null,
         platforms: (p.links || []).map(l => l.platform),
@@ -4314,10 +4880,13 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
       }
 
       if (reqCategories.size > 0) {
-        if (reqCategories.has(p.categoryId || 'montana')) {
+        const matchedCatIds = getPlanCategoryIds(p).filter(cid => reqCategories.has(cid));
+        if (matchedCatIds.length > 0) {
           score += 25;
-          const catObj = getAllCategories().find(c => c.id === p.categoryId);
-          if (catObj) matchedReasons.push(catObj.name);
+          matchedCatIds.forEach(cid => {
+            const catObj = getAllCategories().find(c => c.id === cid);
+            if (catObj) matchedReasons.push(catObj.name);
+          });
         } else {
           hardFail = true;
         }
@@ -4549,6 +5118,7 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
     document.getElementById('s-labels').value = String(Boolean(state.settings.showPinLabels));
     document.getElementById('s-sound').value = String(state.settings.rouletteSound !== false);
     document.getElementById('s-apikey').value = state.settings.geminiApiKey || '';
+    renderMultiCategoryColorPickers();
     document.getElementById('settings-modal').classList.add('open');
   }
 
