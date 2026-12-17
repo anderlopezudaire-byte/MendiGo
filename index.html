@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#064e3b" />
+  <meta name="theme-color" content="#f6f8f6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MendiGo" />
   <title>MendiGo — Planificador de Rutas</title>
   <link rel="manifest" href="manifest.json" />
@@ -15,23 +15,23 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f6f8f6;
       --card: #ffffff;
-      --primary: #064e3b;
-      --primary-mid: #047857;
-      --primary-light: #d1fae5;
-      --accent: #f59e0b;
-      --accent-dark: #d97706;
-      --danger: #ef4444;
-      --danger-light: #fee2e2;
-      --warn: #f59e0b;
-      --warn-light: #fef3c7;
-      --success: #10b981;
-      --success-light: #d1fae5;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 16px;
+      --primary: #0b3b2b;
+      --primary-mid: #14533e;
+      --primary-light: #e8f0ec;
+      --accent: #0b3b2b;
+      --accent-dark: #07281d;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --warn: #d97706;
+      --warn-light: #fffbeb;
+      --success: #0f766e;
+      --success-light: #f0fdfa;
+      --text: #111815;
+      --muted: #64706a;
+      --border: #e3e8e5;
+      --radius: 18px;
       --nav-h: 66px;
       --header-h: 64px;
     }
@@ -50,54 +50,66 @@
     /* HEADER */
     header {
       height: var(--header-h);
-      background: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #065f46 100%);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      color: var(--text);
       padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(11, 59, 43, 0.04);
       z-index: 1000;
       flex-shrink: 0;
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: rgba(255,255,255,0.12);
+      width: 40px; height: 40px; border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--primary);
       display: flex; align-items: center; justify-content: center;
       font-size: 20px; flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(11, 59, 43, 0.06);
+    }
+    .brand-logo svg {
+      width: 24px; height: 24px;
     }
     .brand-info { min-width: 0; }
     .brand-title-row { display: flex; align-items: center; gap: 6px; }
-    .brand-title { font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
+    .brand-title { font-weight: 800; font-size: 18px; letter-spacing: -0.35px; color: var(--primary); }
     .saved-badge {
-      font-size: 11px; font-weight: 600;
-      background: rgba(16, 185, 129, 0.25);
-      color: #a7f3d0;
+      font-size: 10.5px; font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid rgba(11, 59, 43, 0.14);
       padding: 2px 8px; border-radius: 999px;
       white-space: nowrap;
     }
     .brand-stats {
-      font-size: 11.5px; color: #a7f3d0;
+      font-size: 11.5px; color: var(--muted);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       margin-top: 1px;
+      font-weight: 500;
     }
     .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .icon-btn {
-      width: 36px; height: 36px; border-radius: 10px; border: none;
-      background: rgba(255,255,255,0.14); color: #fff;
+      width: 36px; height: 36px; border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #ffffff; color: var(--primary);
       font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
-    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn:active { background: var(--primary-light); transform: scale(0.95); }
     .add-btn {
-      height: 36px; padding: 0 13px; border-radius: 10px; border: none;
-      background: var(--accent); color: #1e1b18;
-      font-weight: 800; font-size: 13.5px; cursor: pointer;
+      height: 36px; padding: 0 14px; border-radius: 11px; border: none;
+      background: var(--primary); color: #ffffff;
+      font-weight: 700; font-size: 13.5px; cursor: pointer;
       display: flex; align-items: center; gap: 4px;
-      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4);
+      box-shadow: 0 3px 10px rgba(11, 59, 43, 0.18);
     }
-    .add-btn:active { transform: scale(0.96); }
+    .add-btn:active { transform: scale(0.96); background: var(--accent-dark); }
 
     /* MAIN VIEWS */
     main {
@@ -472,9 +484,9 @@
       transition: all 0.15s ease;
     }
     .view-col-btn.active {
-      background: #0f172a;
+      background: var(--primary);
       color: #ffffff;
-      border-color: #0f172a;
+      border-color: var(--primary);
     }
     .sites-grid {
       display: grid;
@@ -1342,14 +1354,681 @@
     }
     .empty-state h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
     .empty-state p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    /* =====================================================================
+       REDISEÑO ESTÉTICO MENDIGO — IDENTIDAD VISUAL NUEVO LOGO (#0F452B)
+       Solo capa visual: cero cambios en lógica, IDs, datos ni reglas.
+       ===================================================================== */
+    :root {
+      --bg: #f4f6f4;
+      --surface: #fafbf9;
+      --card: #ffffff;
+      --primary: #0f452b;
+      --primary-deep: #0a311e;
+      --primary-mid: #1b5e3d;
+      --primary-light: #e7f0eb;
+      --primary-border: #bfd1c7;
+      --accent: #b9732f;
+      --accent-dark: #965920;
+      --danger: #c8433d;
+      --danger-light: #fceceb;
+      --warn: #c78324;
+      --warn-light: #faf1e1;
+      --success: #1b7a4c;
+      --success-light: #e4f2eb;
+      --lake: #245774;
+      --lake-light: #edf4f7;
+      --lake-border: #c5d6e0;
+      --text: #121c16;
+      --muted: #5b6960;
+      --border: #dde4df;
+      --radius: 18px;
+      --nav-h: 68px;
+      --header-h: 66px;
+      --shadow-xs: 0 1px 2px rgba(15, 69, 43, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 69, 43, 0.04), 0 4px 12px rgba(18, 28, 22, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 69, 43, 0.09), 0 2px 6px rgba(18, 28, 22, 0.04);
+      --shadow-lg: 0 14px 36px rgba(15, 69, 43, 0.14), 0 4px 12px rgba(18, 28, 22, 0.06);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Cortina de apertura solo CSS — se desvanece sola y no bloquea toques */
+    .launch-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      pointer-events: none;
+      animation: splashFadeOut 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+    }
+    .launch-splash-logo {
+      width: 118px;
+      height: 118px;
+      border-radius: 30px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 12px 32px rgba(15, 69, 43, 0.10), 0 2px 6px rgba(18, 28, 22, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      color: var(--primary);
+      animation: splashLogoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .launch-splash-logo svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .launch-splash-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      text-transform: uppercase;
+      animation: splashTextIn 0.5s ease 0.12s both;
+    }
+    .launch-splash-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: -10px;
+      animation: splashTextIn 0.5s ease 0.2s both;
+    }
+    .launch-splash-bar {
+      width: 88px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      overflow: hidden;
+      position: relative;
+      margin-top: 2px;
+    }
+    .launch-splash-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--primary);
+      transform-origin: left center;
+      animation: splashProgress 0.78s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+    @keyframes splashLogoIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes splashTextIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes splashProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes splashFadeOut {
+      from { opacity: 1; visibility: visible; transform: translateY(0); }
+      to { opacity: 0; visibility: hidden; transform: translateY(-6px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .launch-splash { display: none !important; }
+    }
+
+    /* CABECERA BLANCA EDITORIAL CON TRAZO #0F452B */
+    header {
+      height: var(--header-h);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text);
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 rgba(15, 69, 43, 0.03), 0 4px 14px rgba(18, 28, 22, 0.03);
+    }
+    .brand { gap: 11px; }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: #ffffff;
+      border: 1.5px solid var(--primary-border);
+      box-shadow: var(--shadow-xs);
+      color: var(--primary);
+      padding: 6px 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .brand-logo svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+    }
+    .saved-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+    }
+    .brand-stats {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .icon-btn:active { background: var(--primary-light); border-color: var(--primary-border); transform: scale(0.95); }
+    .add-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.1px;
+      box-shadow: 0 3px 10px rgba(15, 69, 43, 0.22);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .add-btn:active { background: var(--primary-deep); transform: scale(0.96); }
+
+    /* BARRA INFERIOR MINIMALISTA CON ICONOS DE LÍNEA */
+    nav.bottom-nav {
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 16px rgba(18, 28, 22, 0.04);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+    .nav-item {
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      gap: 3px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-item .nav-ico {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 22px;
+    }
+    .nav-item .nav-ico svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+    }
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* BUSCADOR, PÍLDORAS FLOTANTES Y CONTROLES DEL MAPA */
+    .map-search-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 69, 43, 0.12);
+      border-radius: 15px;
+      box-shadow: var(--shadow-md);
+    }
+    .map-search-bar input { color: var(--text); }
+    .map-search-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+    .map-search-btn:active { background: var(--primary-deep); }
+    .map-clear-btn {
+      background: var(--bg);
+      color: var(--muted);
+    }
+    .map-search-results {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      box-shadow: var(--shadow-lg);
+    }
+    .search-result-group {
+      background: var(--surface);
+      color: var(--muted);
+      border-bottom-color: var(--border);
+    }
+    .search-result-item { border-bottom-color: #eef2ef; }
+    .search-result-item:active { background: var(--primary-light); }
+
+    .map-pill-btn {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(15, 69, 43, 0.12);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .map-pill-btn.filtered-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .map-filter-panel,
+    .nearby-sheet,
+    .rmp-sheet {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+    .rmp-sheet { border: 1.5px solid var(--primary-border); }
+    .rmp-tabs { background: var(--bg); }
+    .rmp-tab.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: var(--shadow-xs);
+    }
+    .rmp-km-input {
+      background: var(--surface);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* LEAFLET: zoom y popups limpios estilo cartográfico */
+    .leaflet-control-zoom {
+      border: 1px solid rgba(15, 69, 43, 0.14) !important;
+      border-radius: 13px !important;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm) !important;
+    }
+    .leaflet-control-zoom a {
+      background: rgba(255, 255, 255, 0.96) !important;
+      color: var(--primary) !important;
+      border-bottom-color: var(--border) !important;
+      font-weight: 700;
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 16px !important;
+      box-shadow: var(--shadow-md) !important;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .leaflet-popup-tip {
+      box-shadow: none !important;
+    }
+
+    /* TARJETAS, FILTROS Y LISTAS */
+    .container { gap: 11px; padding: 12px 12px 18px; }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .card.status-done {
+      border-color: #9ec6b0;
+      background: linear-gradient(to bottom, #ffffff 0%, #f3f9f6 100%);
+    }
+    .card.status-partial {
+      border-color: #e4c28b;
+      background: linear-gradient(to bottom, #ffffff 0%, #fdf8f0 100%);
+    }
+    .card.status-pending {
+      border-color: #e4b1ad;
+      background: #ffffff;
+    }
+    .card.site-compact-card.expanded {
+      box-shadow: var(--shadow-md);
+    }
+    .sites-count-badge { color: var(--muted); }
+    .view-switcher { background: #e8ede9; border-radius: 11px; }
+    .view-col-btn { color: var(--muted); }
+    .view-col-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 69, 43, 0.22);
+    }
+    .site-compact-cat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .site-compact-count {
+      background: var(--bg);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .site-compact-chev { color: var(--muted); }
+
+    .filter-box {
+      background: #ffffff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .search-input,
+    .field input,
+    .field select,
+    .field textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .search-input:focus,
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus,
+    .ai-prompt-box:focus {
+      outline: none;
+      border-color: var(--primary-mid);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(15, 69, 43, 0.10);
+    }
+    .ai-prompt-box {
+      border-color: var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      color: var(--text);
+    }
+
+    /* CHIPS, PÍLDORAS Y BOTONES */
+    .chip,
+    .mfp-chip,
+    .radius-pill,
+    .count-pill {
+      background: var(--surface);
+      border-color: var(--border);
+      color: #2f3c34;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .chip.active,
+    .radius-pill.active,
+    .count-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .mfp-chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary-mid);
+      color: var(--primary);
+    }
+    .mfp-chip.st-pending.active { background: var(--danger-light); border-color: var(--danger); color: #8b2824; }
+    .mfp-chip.st-partial.active { background: var(--warn-light); border-color: var(--warn); color: #825210; }
+    .mfp-chip.st-done.active { background: var(--success-light); border-color: var(--success); color: var(--primary); }
+    .mfp-chip.fl-fav.active { background: #fdf6dc; border-color: #c9971d; color: #755309; }
+    .mfp-chip.fl-want.active { background: #faede2; border-color: #c96f32; color: #843d12; }
+    .mfp-section-title { color: var(--muted); }
+    .mfp-clear-btn { color: var(--primary); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(15, 69, 43, 0.18);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .btn-primary:active { background: var(--primary-deep); transform: scale(0.98); }
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      font-weight: 700;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-secondary:active { background: var(--primary-light); border-color: var(--primary-border); }
+
+    .act-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #2f3c34;
+      border-radius: 10px;
+    }
+    .act-btn:active { background: var(--primary-light); border-color: var(--primary-border); }
+    .act-btn.danger { background: var(--danger-light); color: #a7332e; border-color: #ecc1be; }
+
+    /* DETALLES DE FICHA, ENLACES, GPX, COMENTARIOS */
+    .cat-pill {
+      background: var(--bg);
+      color: #2f3c34;
+    }
+    .alt-pill {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .status-pill.done { background: var(--success-light); color: var(--primary); }
+    .status-pill.partial { background: var(--warn-light); color: #825210; }
+    .status-pill.pending { background: var(--danger-light); color: #8b2824; }
+    .site-desc {
+      background: var(--surface);
+      color: #2e3a33;
+      border-left: 3px solid var(--primary-mid);
+    }
+    .inline-cat-box {
+      background: #f2f7f4;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 13px;
+    }
+    .mcat-chip { background: var(--surface); border-color: var(--border); }
+    .mcat-chip.active { background: var(--primary-light); border-color: var(--primary-mid); color: var(--primary); }
+    .route-color-box { background: var(--surface); border-color: var(--border); }
+    .cat-manage-item { background: var(--surface); border-color: var(--border); }
+
+    .link-row {
+      background: var(--surface);
+      border-color: var(--border);
+      border-radius: 12px;
+    }
+    .link-row.done {
+      background: #eef6f1;
+      border-color: var(--primary-border);
+    }
+    .link-gpx-bar {
+      background: #f1f4f2;
+      border-color: #d2dcd5;
+      color: var(--text);
+    }
+    .link-row.done .link-gpx-bar,
+    .gpx-strip {
+      background: var(--lake-light);
+      border-color: var(--lake-border);
+      color: var(--lake);
+    }
+    .link-gpx-btn {
+      border-color: #ccd6cf;
+      color: #2f3c34;
+    }
+    .link-gpx-btn.del {
+      background: var(--danger-light);
+      border-color: #ecc1be;
+      color: #a7332e;
+    }
+    .link-check { border-color: #bcc9c0; }
+    .link-row.done .link-check {
+      background: var(--success);
+      border-color: var(--success);
+    }
+    .plat-badge { border-color: var(--border); color: var(--text); }
+    .add-variant-btn {
+      border-color: var(--primary-border);
+      color: var(--primary-mid);
+      border-radius: 12px;
+    }
+    .add-variant-btn:active { background: var(--primary-light); }
+    .dist-badge { background: var(--lake-light); color: var(--lake); }
+    .nearby-item { background: var(--surface); border-color: var(--border); border-radius: 13px; }
+    .comment-item { background: var(--surface); border-color: var(--border); }
+    .comment-form button { background: var(--primary); }
+    .comment-form input { background: var(--surface); border-color: var(--border); }
+
+    /* RULETA, PUNTERO Y BANNER GANADOR */
+    .roulette-selector-box {
+      background: var(--surface);
+      border-color: var(--border);
+      border-radius: 14px;
+    }
+    .roulette-selector-box summary { color: var(--primary); }
+    .r-check-item { border-color: var(--border); }
+    .r-check-item input[type="checkbox"] { accent-color: var(--primary); }
+    .wheel-pointer {
+      top: -11px;
+      width: 0;
+      height: 0;
+      font-size: 0;
+      line-height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 24px solid var(--accent);
+      filter: drop-shadow(0 3px 5px rgba(15, 69, 43, 0.28));
+    }
+    .wheel-pointer::after {
+      content: "";
+      position: absolute;
+      top: -26px;
+      left: -15px;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 28px solid #ffffff;
+      z-index: -1;
+    }
+    #wheel-canvas {
+      box-shadow: 0 10px 26px rgba(15, 69, 43, 0.16), 0 0 0 5px #ffffff, 0 0 0 6.5px var(--border);
+    }
+    .winner-banner {
+      background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary) 60%, var(--primary-mid) 100%);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ITINERARIO E IA */
+    .itin-stop {
+      background: var(--surface);
+      border-color: var(--border);
+      border-radius: 13px;
+    }
+    .itin-num { background: var(--primary); }
+    .proposal-card {
+      background: #ffffff;
+      border-color: var(--border);
+      border-radius: 15px;
+      box-shadow: var(--shadow-xs);
+    }
+    .proposal-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .ai-card {
+      border-color: var(--primary-border);
+      background: linear-gradient(to bottom, #ffffff 0%, #f2f7f4 100%);
+    }
+    .ai-summary-box {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* PIN DE BÚSQUEDA EN MAPA */
+    .search-target-pin {
+      background: var(--lake);
+      box-shadow: 0 0 0 4px rgba(36, 87, 116, 0.25), 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    /* MODALES, TOAST Y ESTADOS VACÍOS */
+    .modal-backdrop {
+      background: rgba(18, 28, 22, 0.44);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .modal-sheet {
+      background: #ffffff;
+      border-radius: 24px 24px 0 0;
+      box-shadow: var(--shadow-lg);
+      padding: 14px 16px 20px;
+    }
+    .modal-sheet::before {
+      content: "";
+      display: block;
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: -2px auto 6px;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .modal-sheet { border-radius: 22px; }
+      .modal-sheet::before { display: none; }
+    }
+    .modal-head h2 { color: var(--primary); letter-spacing: -0.3px; }
+    .field label { color: #2f3c34; }
+    .import-area textarea { background: var(--surface); border-color: var(--border); }
+    details.import-details summary { color: var(--primary); }
+
+    .toast {
+      background: var(--text);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .empty-state {
+      background: #ffffff;
+      border: 1.5px dashed var(--primary-border);
+      border-radius: var(--radius);
+    }
   </style>
 </head>
 <body>
 
+  <!-- PANTALLA DE APERTURA (ESTILO LOGO #0F452B, SOLO CSS) -->
+  <div class="launch-splash" aria-hidden="true">
+    <div class="launch-splash-logo"><svg role="img" aria-label="MendiGo" viewBox="0 0 704 367" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M149.5,212.0Q148.0,211.0 144.5,212.0Q141.0,213.0 136.5,217.5Q132.0,222.0 126.5,230.0Q121.0,238.0 114.5,242.0Q108.0,246.0 102.0,251.5Q96.0,257.0 87.5,261.5Q79.0,266.0 79.0,262.5Q79.0,259.0 82.5,254.0Q86.0,249.0 85.5,246.0Q85.0,243.0 82.0,243.0Q79.0,243.0 76.0,246.0Q73.0,249.0 70.0,258.5Q67.0,268.0 65.0,270.0Q63.0,272.0 54.0,276.0Q45.0,280.0 30.5,290.5Q16.0,301.0 13.5,303.5Q11.0,306.0 11.0,308.0Q11.0,310.0 13.5,311.5Q16.0,313.0 33.5,300.5Q51.0,288.0 68.0,281.0Q85.0,274.0 94.0,269.0Q103.0,264.0 117.0,253.0Q131.0,242.0 135.0,235.5Q139.0,229.0 144.5,224.5Q150.0,220.0 150.5,216.5Q151.0,213.0 149.5,212.0Z M689.5,109.0Q687.0,107.0 676.0,108.0Q665.0,109.0 651.5,114.0Q638.0,119.0 617.0,128.5Q596.0,138.0 590.5,136.0Q585.0,134.0 577.5,135.0Q570.0,136.0 563.0,135.5Q556.0,135.0 541.5,131.0Q527.0,127.0 519.5,128.0Q512.0,129.0 505.0,123.5Q498.0,118.0 486.0,110.5Q474.0,103.0 446.0,90.5Q418.0,78.0 412.0,72.0Q406.0,66.0 394.0,57.0Q382.0,48.0 379.5,42.0Q377.0,36.0 372.0,32.0Q367.0,28.0 360.5,20.5Q354.0,13.0 349.0,12.5Q344.0,12.0 340.5,14.0Q337.0,16.0 331.5,16.0Q326.0,16.0 322.0,19.0Q318.0,22.0 311.5,33.5Q305.0,45.0 300.5,49.5Q296.0,54.0 285.0,59.0Q274.0,64.0 257.5,74.5Q241.0,85.0 226.5,92.0Q212.0,99.0 208.5,101.5Q205.0,104.0 199.5,110.5Q194.0,117.0 189.0,118.5Q184.0,120.0 170.0,127.5Q156.0,135.0 147.0,144.5Q138.0,154.0 133.5,161.5Q129.0,169.0 120.0,177.0Q111.0,185.0 108.5,189.5Q106.0,194.0 98.5,194.0Q91.0,194.0 83.0,197.5Q75.0,201.0 67.0,200.5Q59.0,200.0 42.0,212.0Q25.0,224.0 18.5,227.0Q12.0,230.0 11.5,233.0Q11.0,236.0 12.0,237.0Q13.0,238.0 16.0,238.0Q19.0,238.0 28.0,233.0Q37.0,228.0 50.0,218.5Q63.0,209.0 69.5,210.0Q76.0,211.0 82.0,208.0Q88.0,205.0 89.5,205.5Q91.0,206.0 86.0,209.0Q81.0,212.0 68.5,226.5Q56.0,241.0 43.5,249.5Q31.0,258.0 21.0,267.5Q11.0,277.0 11.0,279.5Q11.0,282.0 12.0,283.0Q13.0,284.0 15.5,284.0Q18.0,284.0 28.0,274.5Q38.0,265.0 52.5,255.0Q67.0,245.0 77.5,232.0Q88.0,219.0 97.0,214.0Q106.0,209.0 126.5,194.5Q147.0,180.0 151.0,174.5Q155.0,169.0 158.0,158.5Q161.0,148.0 164.0,143.5Q167.0,139.0 183.5,132.0Q200.0,125.0 207.5,117.0Q215.0,109.0 229.0,102.0Q243.0,95.0 250.0,90.5Q257.0,86.0 258.5,86.0Q260.0,86.0 260.0,89.5Q260.0,93.0 263.0,93.5Q266.0,94.0 279.0,85.0Q292.0,76.0 293.0,77.0Q294.0,78.0 292.0,82.0Q290.0,86.0 283.5,95.5Q277.0,105.0 278.5,107.5Q280.0,110.0 282.0,110.0Q284.0,110.0 291.5,100.0Q299.0,90.0 303.5,76.5Q308.0,63.0 311.5,65.0Q315.0,67.0 314.5,77.0Q314.0,87.0 310.5,97.5Q307.0,108.0 306.5,116.5Q306.0,125.0 308.5,131.0Q311.0,137.0 313.5,139.5Q316.0,142.0 305.0,148.5Q294.0,155.0 291.0,160.0Q288.0,165.0 285.0,168.0Q282.0,171.0 272.0,177.0Q262.0,183.0 258.5,188.5Q255.0,194.0 251.0,197.5Q247.0,201.0 246.0,204.0Q245.0,207.0 238.0,209.5Q231.0,212.0 223.5,216.5Q216.0,221.0 205.0,223.5Q194.0,226.0 191.5,228.0Q189.0,230.0 186.5,236.0Q184.0,242.0 182.0,244.0Q180.0,246.0 176.0,248.0Q172.0,250.0 165.5,256.5Q159.0,263.0 154.5,265.0Q150.0,267.0 145.0,272.0Q140.0,277.0 133.5,281.0Q127.0,285.0 118.5,288.5Q110.0,292.0 103.0,301.0Q96.0,310.0 93.0,311.5Q90.0,313.0 83.5,313.5Q77.0,314.0 66.0,318.5Q55.0,323.0 40.0,332.0Q25.0,341.0 19.0,343.5Q13.0,346.0 12.0,347.0Q11.0,348.0 11.0,350.5Q11.0,353.0 12.0,354.0Q13.0,355.0 15.5,355.0Q18.0,355.0 21.5,353.5Q25.0,352.0 41.0,342.5Q57.0,333.0 67.0,328.5Q77.0,324.0 87.5,322.5Q98.0,321.0 109.0,317.0Q120.0,313.0 130.5,313.0Q141.0,313.0 145.5,312.0Q150.0,311.0 167.5,302.5Q185.0,294.0 197.5,293.5Q210.0,293.0 217.5,290.0Q225.0,287.0 235.5,287.0Q246.0,287.0 258.5,282.5Q271.0,278.0 282.0,276.5Q293.0,275.0 297.0,273.5Q301.0,272.0 302.0,270.5Q303.0,269.0 303.5,260.0Q304.0,251.0 303.0,249.0Q302.0,247.0 296.0,243.5Q290.0,240.0 289.0,237.5Q288.0,235.0 284.5,232.0Q281.0,229.0 280.5,223.5Q280.0,218.0 271.0,212.0Q262.0,206.0 261.0,204.0Q260.0,202.0 266.5,194.5Q273.0,187.0 283.5,180.5Q294.0,174.0 298.5,167.5Q303.0,161.0 313.5,155.5Q324.0,150.0 326.5,147.0Q329.0,144.0 328.0,140.5Q327.0,137.0 322.5,133.5Q318.0,130.0 317.0,127.5Q316.0,125.0 316.0,119.0Q316.0,113.0 320.0,100.5Q324.0,88.0 324.0,76.0Q324.0,64.0 323.0,62.0Q322.0,60.0 317.5,56.5Q313.0,53.0 323.0,48.0Q333.0,43.0 335.5,39.5Q338.0,36.0 338.0,34.0Q338.0,32.0 336.5,29.5Q335.0,27.0 342.0,24.5Q349.0,22.0 351.5,25.5Q354.0,29.0 361.5,35.5Q369.0,42.0 371.0,47.5Q373.0,53.0 375.0,55.0Q377.0,57.0 384.0,61.5Q391.0,66.0 401.5,76.0Q412.0,86.0 424.5,91.0Q437.0,96.0 457.0,106.0Q477.0,116.0 490.5,126.0Q504.0,136.0 521.0,147.0Q538.0,158.0 558.5,174.5Q579.0,191.0 604.5,203.5Q630.0,216.0 643.5,229.5Q657.0,243.0 672.0,253.5Q687.0,264.0 689.5,262.5Q692.0,261.0 692.0,259.0Q692.0,257.0 677.0,245.5Q662.0,234.0 649.5,221.5Q637.0,209.0 628.5,204.0Q620.0,199.0 605.0,192.5Q590.0,186.0 558.0,162.0Q526.0,138.0 527.0,137.5Q528.0,137.0 542.5,141.0Q557.0,145.0 571.0,144.5Q585.0,144.0 588.5,145.5Q592.0,147.0 596.5,147.0Q601.0,147.0 631.5,133.5Q662.0,120.0 668.0,118.5Q674.0,117.0 681.5,117.0Q689.0,117.0 690.5,115.5Q692.0,114.0 692.0,112.5Q692.0,111.0 689.5,109.0Z M293.5,259.0Q293.0,264.0 291.5,265.0Q290.0,266.0 281.0,267.0Q272.0,268.0 258.5,272.5Q245.0,277.0 235.0,277.0Q225.0,277.0 216.0,280.5Q207.0,284.0 194.5,284.5Q182.0,285.0 162.5,294.0Q143.0,303.0 128.5,303.0Q114.0,303.0 116.5,300.5Q119.0,298.0 124.0,296.5Q129.0,295.0 139.0,289.0Q149.0,283.0 152.5,279.0Q156.0,275.0 161.0,272.5Q166.0,270.0 172.0,264.0Q178.0,258.0 183.0,255.5Q188.0,253.0 193.5,244.0Q199.0,235.0 209.5,232.5Q220.0,230.0 236.5,221.5Q253.0,213.0 254.5,213.0Q256.0,213.0 263.5,218.0Q271.0,223.0 271.0,227.5Q271.0,232.0 275.5,236.5Q280.0,241.0 281.5,245.0Q283.0,249.0 288.5,251.5Q294.0,254.0 293.5,259.0Z M146.5,161.5Q147.0,163.0 143.5,167.5Q140.0,172.0 139.5,171.5Q139.0,171.0 142.5,165.5Q146.0,160.0 146.5,161.5Z M326.5,32.0Q328.0,34.0 325.0,35.5Q322.0,37.0 321.5,36.0Q321.0,35.0 323.0,32.5Q325.0,30.0 326.5,32.0Z"/></svg></div>
+    <div class="launch-splash-title">MendiGo</div>
+    <div class="launch-splash-sub">Planificador de rutas</div>
+    <div class="launch-splash-bar"></div>
+  </div>
+
   <!-- TOP HEADER -->
   <header>
     <div class="brand">
-      <div class="brand-logo">⛰️</div>
+      <div class="brand-logo"><svg aria-hidden="true" viewBox="0 0 704 367" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M149.5,212.0Q148.0,211.0 144.5,212.0Q141.0,213.0 136.5,217.5Q132.0,222.0 126.5,230.0Q121.0,238.0 114.5,242.0Q108.0,246.0 102.0,251.5Q96.0,257.0 87.5,261.5Q79.0,266.0 79.0,262.5Q79.0,259.0 82.5,254.0Q86.0,249.0 85.5,246.0Q85.0,243.0 82.0,243.0Q79.0,243.0 76.0,246.0Q73.0,249.0 70.0,258.5Q67.0,268.0 65.0,270.0Q63.0,272.0 54.0,276.0Q45.0,280.0 30.5,290.5Q16.0,301.0 13.5,303.5Q11.0,306.0 11.0,308.0Q11.0,310.0 13.5,311.5Q16.0,313.0 33.5,300.5Q51.0,288.0 68.0,281.0Q85.0,274.0 94.0,269.0Q103.0,264.0 117.0,253.0Q131.0,242.0 135.0,235.5Q139.0,229.0 144.5,224.5Q150.0,220.0 150.5,216.5Q151.0,213.0 149.5,212.0Z M689.5,109.0Q687.0,107.0 676.0,108.0Q665.0,109.0 651.5,114.0Q638.0,119.0 617.0,128.5Q596.0,138.0 590.5,136.0Q585.0,134.0 577.5,135.0Q570.0,136.0 563.0,135.5Q556.0,135.0 541.5,131.0Q527.0,127.0 519.5,128.0Q512.0,129.0 505.0,123.5Q498.0,118.0 486.0,110.5Q474.0,103.0 446.0,90.5Q418.0,78.0 412.0,72.0Q406.0,66.0 394.0,57.0Q382.0,48.0 379.5,42.0Q377.0,36.0 372.0,32.0Q367.0,28.0 360.5,20.5Q354.0,13.0 349.0,12.5Q344.0,12.0 340.5,14.0Q337.0,16.0 331.5,16.0Q326.0,16.0 322.0,19.0Q318.0,22.0 311.5,33.5Q305.0,45.0 300.5,49.5Q296.0,54.0 285.0,59.0Q274.0,64.0 257.5,74.5Q241.0,85.0 226.5,92.0Q212.0,99.0 208.5,101.5Q205.0,104.0 199.5,110.5Q194.0,117.0 189.0,118.5Q184.0,120.0 170.0,127.5Q156.0,135.0 147.0,144.5Q138.0,154.0 133.5,161.5Q129.0,169.0 120.0,177.0Q111.0,185.0 108.5,189.5Q106.0,194.0 98.5,194.0Q91.0,194.0 83.0,197.5Q75.0,201.0 67.0,200.5Q59.0,200.0 42.0,212.0Q25.0,224.0 18.5,227.0Q12.0,230.0 11.5,233.0Q11.0,236.0 12.0,237.0Q13.0,238.0 16.0,238.0Q19.0,238.0 28.0,233.0Q37.0,228.0 50.0,218.5Q63.0,209.0 69.5,210.0Q76.0,211.0 82.0,208.0Q88.0,205.0 89.5,205.5Q91.0,206.0 86.0,209.0Q81.0,212.0 68.5,226.5Q56.0,241.0 43.5,249.5Q31.0,258.0 21.0,267.5Q11.0,277.0 11.0,279.5Q11.0,282.0 12.0,283.0Q13.0,284.0 15.5,284.0Q18.0,284.0 28.0,274.5Q38.0,265.0 52.5,255.0Q67.0,245.0 77.5,232.0Q88.0,219.0 97.0,214.0Q106.0,209.0 126.5,194.5Q147.0,180.0 151.0,174.5Q155.0,169.0 158.0,158.5Q161.0,148.0 164.0,143.5Q167.0,139.0 183.5,132.0Q200.0,125.0 207.5,117.0Q215.0,109.0 229.0,102.0Q243.0,95.0 250.0,90.5Q257.0,86.0 258.5,86.0Q260.0,86.0 260.0,89.5Q260.0,93.0 263.0,93.5Q266.0,94.0 279.0,85.0Q292.0,76.0 293.0,77.0Q294.0,78.0 292.0,82.0Q290.0,86.0 283.5,95.5Q277.0,105.0 278.5,107.5Q280.0,110.0 282.0,110.0Q284.0,110.0 291.5,100.0Q299.0,90.0 303.5,76.5Q308.0,63.0 311.5,65.0Q315.0,67.0 314.5,77.0Q314.0,87.0 310.5,97.5Q307.0,108.0 306.5,116.5Q306.0,125.0 308.5,131.0Q311.0,137.0 313.5,139.5Q316.0,142.0 305.0,148.5Q294.0,155.0 291.0,160.0Q288.0,165.0 285.0,168.0Q282.0,171.0 272.0,177.0Q262.0,183.0 258.5,188.5Q255.0,194.0 251.0,197.5Q247.0,201.0 246.0,204.0Q245.0,207.0 238.0,209.5Q231.0,212.0 223.5,216.5Q216.0,221.0 205.0,223.5Q194.0,226.0 191.5,228.0Q189.0,230.0 186.5,236.0Q184.0,242.0 182.0,244.0Q180.0,246.0 176.0,248.0Q172.0,250.0 165.5,256.5Q159.0,263.0 154.5,265.0Q150.0,267.0 145.0,272.0Q140.0,277.0 133.5,281.0Q127.0,285.0 118.5,288.5Q110.0,292.0 103.0,301.0Q96.0,310.0 93.0,311.5Q90.0,313.0 83.5,313.5Q77.0,314.0 66.0,318.5Q55.0,323.0 40.0,332.0Q25.0,341.0 19.0,343.5Q13.0,346.0 12.0,347.0Q11.0,348.0 11.0,350.5Q11.0,353.0 12.0,354.0Q13.0,355.0 15.5,355.0Q18.0,355.0 21.5,353.5Q25.0,352.0 41.0,342.5Q57.0,333.0 67.0,328.5Q77.0,324.0 87.5,322.5Q98.0,321.0 109.0,317.0Q120.0,313.0 130.5,313.0Q141.0,313.0 145.5,312.0Q150.0,311.0 167.5,302.5Q185.0,294.0 197.5,293.5Q210.0,293.0 217.5,290.0Q225.0,287.0 235.5,287.0Q246.0,287.0 258.5,282.5Q271.0,278.0 282.0,276.5Q293.0,275.0 297.0,273.5Q301.0,272.0 302.0,270.5Q303.0,269.0 303.5,260.0Q304.0,251.0 303.0,249.0Q302.0,247.0 296.0,243.5Q290.0,240.0 289.0,237.5Q288.0,235.0 284.5,232.0Q281.0,229.0 280.5,223.5Q280.0,218.0 271.0,212.0Q262.0,206.0 261.0,204.0Q260.0,202.0 266.5,194.5Q273.0,187.0 283.5,180.5Q294.0,174.0 298.5,167.5Q303.0,161.0 313.5,155.5Q324.0,150.0 326.5,147.0Q329.0,144.0 328.0,140.5Q327.0,137.0 322.5,133.5Q318.0,130.0 317.0,127.5Q316.0,125.0 316.0,119.0Q316.0,113.0 320.0,100.5Q324.0,88.0 324.0,76.0Q324.0,64.0 323.0,62.0Q322.0,60.0 317.5,56.5Q313.0,53.0 323.0,48.0Q333.0,43.0 335.5,39.5Q338.0,36.0 338.0,34.0Q338.0,32.0 336.5,29.5Q335.0,27.0 342.0,24.5Q349.0,22.0 351.5,25.5Q354.0,29.0 361.5,35.5Q369.0,42.0 371.0,47.5Q373.0,53.0 375.0,55.0Q377.0,57.0 384.0,61.5Q391.0,66.0 401.5,76.0Q412.0,86.0 424.5,91.0Q437.0,96.0 457.0,106.0Q477.0,116.0 490.5,126.0Q504.0,136.0 521.0,147.0Q538.0,158.0 558.5,174.5Q579.0,191.0 604.5,203.5Q630.0,216.0 643.5,229.5Q657.0,243.0 672.0,253.5Q687.0,264.0 689.5,262.5Q692.0,261.0 692.0,259.0Q692.0,257.0 677.0,245.5Q662.0,234.0 649.5,221.5Q637.0,209.0 628.5,204.0Q620.0,199.0 605.0,192.5Q590.0,186.0 558.0,162.0Q526.0,138.0 527.0,137.5Q528.0,137.0 542.5,141.0Q557.0,145.0 571.0,144.5Q585.0,144.0 588.5,145.5Q592.0,147.0 596.5,147.0Q601.0,147.0 631.5,133.5Q662.0,120.0 668.0,118.5Q674.0,117.0 681.5,117.0Q689.0,117.0 690.5,115.5Q692.0,114.0 692.0,112.5Q692.0,111.0 689.5,109.0Z M293.5,259.0Q293.0,264.0 291.5,265.0Q290.0,266.0 281.0,267.0Q272.0,268.0 258.5,272.5Q245.0,277.0 235.0,277.0Q225.0,277.0 216.0,280.5Q207.0,284.0 194.5,284.5Q182.0,285.0 162.5,294.0Q143.0,303.0 128.5,303.0Q114.0,303.0 116.5,300.5Q119.0,298.0 124.0,296.5Q129.0,295.0 139.0,289.0Q149.0,283.0 152.5,279.0Q156.0,275.0 161.0,272.5Q166.0,270.0 172.0,264.0Q178.0,258.0 183.0,255.5Q188.0,253.0 193.5,244.0Q199.0,235.0 209.5,232.5Q220.0,230.0 236.5,221.5Q253.0,213.0 254.5,213.0Q256.0,213.0 263.5,218.0Q271.0,223.0 271.0,227.5Q271.0,232.0 275.5,236.5Q280.0,241.0 281.5,245.0Q283.0,249.0 288.5,251.5Q294.0,254.0 293.5,259.0Z M146.5,161.5Q147.0,163.0 143.5,167.5Q140.0,172.0 139.5,171.5Q139.0,171.0 142.5,165.5Q146.0,160.0 146.5,161.5Z M326.5,32.0Q328.0,34.0 325.0,35.5Q322.0,37.0 321.5,36.0Q321.0,35.0 323.0,32.5Q325.0,30.0 326.5,32.0Z"/></svg></div>
       <div class="brand-info">
         <div class="brand-title-row">
           <span class="brand-title">MendiGo</span>
@@ -1359,7 +2038,9 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="openSettingsModal()" title="Ajustes y Backup">⚙️</button>
+      <button class="icon-btn" onclick="openSettingsModal()" title="Ajustes y Backup" aria-label="Ajustes y Backup">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+      </button>
       <button class="add-btn" onclick="openPlanModal()">+ Añadir</button>
     </div>
   </header>
@@ -1420,7 +2101,7 @@
           <div class="mfp-section-title">
             <span>Categorías / Planes (marca uno o varios)</span>
             <div style="display:flex; gap:4px;">
-              <button class="radius-pill" style="font-size:10.5px; background:var(--primary-light); color:var(--primary); border-color:#6ee7b7;" onclick="openCategoriesModal()">+ Nueva</button>
+              <button class="radius-pill" style="font-size:10.5px; background:var(--primary-light); color:var(--primary); border-color:var(--primary-border);" onclick="openCategoriesModal()">+ Nueva</button>
               <button class="radius-pill" style="font-size:10.5px;" onclick="setMapAllCategories(true)">Todas</button>
               <button class="radius-pill" style="font-size:10.5px;" onclick="setMapAllCategories(false)">Ninguna</button>
             </div>
@@ -1430,7 +2111,7 @@
 
         <div style="display:flex; align-items:center; justify-content:space-between; padding-top:6px; border-top:1px solid var(--border);">
           <span id="mfp-count-label" style="font-size:12px; font-weight:700; color:var(--muted);">Mostrando 0 de 0</span>
-          <button class="radius-pill" style="background:var(--primary-light); color:var(--primary); border-color:#6ee7b7;" onclick="resetMapFilters()">↺ Mostrar todo</button>
+          <button class="radius-pill" style="background:var(--primary-light); color:var(--primary); border-color:var(--primary-border);" onclick="resetMapFilters()">↺ Mostrar todo</button>
         </div>
       </div>
 
@@ -1439,7 +2120,7 @@
 
       <!-- Empty Map Quick Banner -->
       <div id="map-empty-banner" style="display:none; position:absolute; bottom:16px; left:12px; right:12px; z-index:780;">
-        <div class="card" style="text-align:center; box-shadow:0 8px 24px rgba(0,0,0,0.18);">
+        <div class="card" style="text-align:center; box-shadow:var(--shadow-lg);">
           <div style="font-weight:800; font-size:15px; margin-bottom:4px;">Tu mapa empieza limpio (0 rutas)</div>
           <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Importa tu archivo <b>.json</b> anterior para recuperar tus montes o añade uno nuevo.</div>
           <div style="display:flex; gap:8px; justify-content:center;">
@@ -1457,7 +2138,7 @@
             <div class="nearby-sub" id="nearby-place-sub">Rutas guardadas ordenadas por cercanía</div>
           </div>
           <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button class="radius-pill" style="background:#d1fae5; color:#065f46; border-color:#6ee7b7;" onclick="addRouteAtSearchedPlace()">+ Ruta aquí</button>
+            <button class="radius-pill" style="background:var(--primary-light); color:var(--primary); border-color:var(--primary-border);" onclick="addRouteAtSearchedPlace()">+ Ruta aquí</button>
             <button class="radius-pill" onclick="clearMapPlaceSearch()">✕</button>
           </div>
         </div>
@@ -1518,8 +2199,8 @@
           <div class="rmp-preview-list" id="rmp-radius-preview"></div>
 
           <div class="backup-grid">
-            <button type="button" class="btn-secondary" style="padding:7px; font-size:12px; border-color:#2563eb; color:#1e40af; background:#eff6ff;" onclick="applyRouletteRadiusSelection('replace')" id="rmp-btn-replace">🎯 Usar SOLO estas (0)</button>
-            <button type="button" class="btn-secondary" style="padding:7px; font-size:12px; border-color:#6ee7b7; color:#065f46; background:#ecfdf5;" onclick="applyRouletteRadiusSelection('add')" id="rmp-btn-add">➕ Sumar a ruleta (+0)</button>
+            <button type="button" class="btn-secondary" style="padding:7px; font-size:12px; border-color:var(--lake-border); color:var(--lake); background:var(--lake-light);" onclick="applyRouletteRadiusSelection('replace')" id="rmp-btn-replace">🎯 Usar SOLO estas (0)</button>
+            <button type="button" class="btn-secondary" style="padding:7px; font-size:12px; border-color:var(--primary-border); color:var(--primary); background:var(--primary-light);" onclick="applyRouletteRadiusSelection('add')" id="rmp-btn-add">➕ Sumar a ruleta (+0)</button>
           </div>
         </div>
 
@@ -1632,10 +2313,10 @@
 
           <!-- Map Selection Shortcuts for Roulette -->
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
-            <button type="button" class="btn-secondary" style="padding:8px 6px; font-size:12px; border-color:#6ee7b7; background:#ecfdf5; color:#064e3b;" onclick="openRouletteMapPicker('tap')">
+            <button type="button" class="btn-secondary" style="padding:8px 6px; font-size:12px; border-color:var(--primary-border); background:var(--primary-light); color:var(--primary);" onclick="openRouletteMapPicker('tap')">
               👆 Tocar rutas en mapa
             </button>
-            <button type="button" class="btn-secondary" style="padding:8px 6px; font-size:12px; border-color:#93c5fd; background:#eff6ff; color:#1e40af;" onclick="openRouletteMapPicker('radius')">
+            <button type="button" class="btn-secondary" style="padding:8px 6px; font-size:12px; border-color:var(--lake-border); background:var(--lake-light); color:var(--lake);" onclick="openRouletteMapPicker('radius')">
               📍 Punto + radio (km)
             </button>
           </div>
@@ -1660,7 +2341,7 @@
 
           <div class="wheel-wrap">
             <div class="wheel-container">
-              <div class="wheel-pointer">🔻</div>
+              <div class="wheel-pointer" aria-hidden="true"></div>
               <canvas id="wheel-canvas" width="290" height="290"></canvas>
             </div>
             <div style="display:flex; gap:8px; width:100%;">
@@ -1682,7 +2363,7 @@
           <h3 style="font-size:16px; font-weight:800; margin-bottom:4px;">✨ Generador Automático (2 a 8 rutas)</h3>
           <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Elige cuántas rutas quieres encadenar y te propongo varias combinaciones cercanas entre sí.</p>
 
-          <div style="font-size:11.5px; font-weight:800; color:#334155; margin-bottom:5px;">Número de rutas:</div>
+          <div style="font-size:11.5px; font-weight:800; color:#2f3c34; margin-bottom:5px;">Número de rutas:</div>
           <div class="count-pills" id="auto-count-pills">
             <button type="button" class="count-pill" data-cnt="2" onclick="setAutoItinCount(2)">2</button>
             <button type="button" class="count-pill active" data-cnt="3" onclick="setAutoItinCount(3)">3</button>
@@ -1729,7 +2410,7 @@
           </div>
 
           <textarea id="ai-itin-prompt" class="ai-prompt-box" rows="2" placeholder="Ej: Quiero 4 rutas pendientes cerca entre sí en Pirineos, de más de 1800m y con enlace de Wikiloc..."></textarea>
-          <button class="btn-primary" style="width:100%; margin-top:8px; background:#0f766e;" onclick="runAiItinerarySearch()">🤖 Crear itinerario con IA</button>
+          <button class="btn-primary" style="width:100%; margin-top:8px; background:var(--primary-mid);" onclick="runAiItinerarySearch()">🤖 Crear itinerario con IA</button>
 
           <div id="ai-itin-results" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;"></div>
         </div>
@@ -1738,7 +2419,7 @@
         <div class="card">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
             <h3 style="font-size:16px; font-weight:800;">🧭 Tu Itinerario Activo</h3>
-            <button class="radius-pill" onclick="clearItinerary()" style="color:#b91c1c; border-color:#fecaca; background:#fef2f2;">Vaciar</button>
+            <button class="radius-pill" onclick="clearItinerary()" style="color:#a7332e; border-color:#ecc1be; background:var(--danger-light);">Vaciar</button>
           </div>
           <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Carga una opción de arriba o añade paradas manualmente para ordenarlas y abrir en Google Maps.</p>
 
@@ -1763,19 +2444,19 @@
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <button class="nav-item active" data-tab="map" onclick="switchTab('map')">
-      <span class="nav-ico">🗺️</span>
+      <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span>
       <span>Mapa</span>
     </button>
     <button class="nav-item" data-tab="sites" onclick="switchTab('sites')">
-      <span class="nav-ico">📋</span>
+      <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></span>
       <span>Mis Sitios</span>
     </button>
     <button class="nav-item" data-tab="roulette" onclick="switchTab('roulette')">
-      <span class="nav-ico">🎲</span>
+      <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/></svg></span>
       <span>Ruleta</span>
     </button>
     <button class="nav-item" data-tab="itinerary" onclick="switchTab('itinerary')">
-      <span class="nav-ico">🧭</span>
+      <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
       <span>Itinerario</span>
     </button>
   </nav>
@@ -1816,7 +2497,7 @@
       <div class="field">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px;">
           <label style="margin:0;">Categorías / Tipos de plan <span style="font-weight:500; color:var(--muted);">(puedes elegir varias)</span></label>
-          <button type="button" class="btn-secondary" style="padding:4px 10px; font-size:12px; background:var(--primary-light); color:var(--primary); border-color:#6ee7b7; white-space:nowrap;" onclick="toggleInlineCategoryCreator()">+ Nueva</button>
+          <button type="button" class="btn-secondary" style="padding:4px 10px; font-size:12px; background:var(--primary-light); color:var(--primary); border-color:var(--primary-border); white-space:nowrap;" onclick="toggleInlineCategoryCreator()">+ Nueva</button>
         </div>
         <div class="multi-cat-chips" id="f-categories-chips"></div>
 
@@ -1959,7 +2640,7 @@
         <input type="password" id="s-apikey" placeholder="Dejar vacío para usar motor inteligente integrado" onchange="updateSettings()" />
       </div>
       <hr style="border:none; border-top:1px solid var(--border);" />
-      <button class="btn-secondary" style="background:var(--primary-light); color:var(--primary); border-color:#6ee7b7;" onclick="closeSettingsModal(); openCategoriesModal();">🏷️ Gestionar categorías / tipos de plan</button>
+      <button class="btn-secondary" style="background:var(--primary-light); color:var(--primary); border-color:var(--primary-border);" onclick="closeSettingsModal(); openCategoriesModal();">🏷️ Gestionar categorías / tipos de plan</button>
       <button class="btn-primary" onclick="closeSettingsModal(); switchTab('sites'); document.getElementById('import-details').open=true;">📥 Ir a Importar / Exportar JSON</button>
       <button class="act-btn del" style="padding:10px;" onclick="resetAllToZero()">🗑️ Vaciar todas las rutas (volver a 0)</button>
     </div>
@@ -1974,20 +2655,20 @@
       </div>
       <p style="font-size:12.5px; color:var(--muted);">Crea categorías para organizar distintos planes (montaña, cascadas, cuevas, vivac, fauna, gastronomía, ferratas...).</p>
 
-      <div style="background:#f5f3ff; border:1.5px solid #ddd6fe; border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:7px;">
+      <div style="background:#f7f4fc; border:1.5px solid #dcd3f2; border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:7px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
-          <span style="font-size:12px; font-weight:800; color:#5b21b6;">🎨 Emoticono y color si tiene +1 categoría</span>
+          <span style="font-size:12px; font-weight:800; color:#5a3394;">🎨 Emoticono y color si tiene +1 categoría</span>
           <div style="display:flex; gap:4px;">
             <button type="button" class="radius-pill" onclick="resetMultiCategoryIcon()" title="Usar emoticono creado por defecto">↺ Emoticono</button>
             <button type="button" class="radius-pill" onclick="resetMultiCategoryColor()" title="Volver al morado por defecto">↺ Morado</button>
           </div>
         </div>
-        <div id="cm-multicat-preview" style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; font-weight:700; color:#4c1d95;"></div>
+        <div id="cm-multicat-preview" style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; font-weight:700; color:#4a2c78;"></div>
         <div class="color-picker-row" id="cm-multicat-presets"></div>
         <div class="emoji-picker-row" id="cm-multicat-emoji-presets" style="max-height:78px;"></div>
       </div>
 
-      <div style="background:#f8fafc; border:1.5px solid var(--border); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px;">
+      <div style="background:var(--surface); border:1.5px solid var(--border); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px;">
         <div style="font-size:12px; font-weight:800; color:var(--primary);" id="cm-form-title">➕ Crear nueva categoría</div>
         <input type="hidden" id="cm-edit-id" />
         <div style="display:flex; gap:6px;">
@@ -2734,8 +3415,8 @@
         const popupHtml = `
           <div style="min-width:185px; font-family:inherit;">
             <div style="font-weight:800; font-size:14px; margin-bottom:2px;">${escapeHtml(plan.name)}${flagMarks ? ` ${flagMarks}` : ''}</div>
-            ${catsText ? `<div style="font-size:11px; font-weight:700; color:#065f46; margin-bottom:3px;">${catsText}</div>` : ''}
-            <div style="font-size:11.5px; color:#64748b; margin-bottom:6px;">${escapeHtml(plan.location || '')}</div>
+            ${catsText ? `<div style="font-size:11px; font-weight:700; color:#0f452b; margin-bottom:3px;">${catsText}</div>` : ''}
+            <div style="font-size:11.5px; color:#5b6960; margin-bottom:6px;">${escapeHtml(plan.location || '')}</div>
             <div style="font-size:11.5px; font-weight:700; margin-bottom:7px;">
               Estado: ${doneCount}/${linksCount} rutas hechas ${plan.altitude ? `· ${plan.altitude}m` : ''}
             </div>
@@ -2743,7 +3424,7 @@
               <button onclick="togglePlanFlag('${plan.id}', 'favorite', true)" title="${canFav ? (isFav ? 'Quitar de favoritas' : 'Marcar como favorita') : 'Haz la ruta al menos 1 vez para marcarla favorita'}" style="flex:1; padding:5px 4px; border-radius:7px; border:1px ${canFav ? 'solid' : 'dashed'} ${isFav ? '#eab308' : '#cbd5e1'}; background:${isFav ? '#fef9c3' : (canFav ? '#f8fafc' : '#f1f5f9')}; color:${isFav ? '#854d0e' : (canFav ? '#475569' : '#94a3b8')}; opacity:${canFav ? '1' : '0.72'}; font-size:11px; font-weight:800; cursor:${canFav ? 'pointer' : 'not-allowed'};">${canFav ? `✨ ${isFav ? 'Favorita ✓' : 'Favorita'}` : '🔒 Favorita'}</button>
               <button onclick="togglePlanFlag('${plan.id}', 'wantToGo', true)" style="flex:1; padding:5px 4px; border-radius:7px; border:1px solid ${isWant ? '#f97316' : '#cbd5e1'}; background:${isWant ? '#ffedd5' : '#f8fafc'}; color:${isWant ? '#9a3412' : '#475569'}; font-size:11px; font-weight:800; cursor:pointer;">💥 ${isWant ? 'Quiero ir ✓' : 'Quiero ir'}</button>
             </div>
-            <button onclick="openPlanInSites('${plan.id}')" style="width:100%; padding:6px; border:none; border-radius:8px; background:#064e3b; color:#fff; font-weight:700; cursor:pointer;">
+            <button onclick="openPlanInSites('${plan.id}')" style="width:100%; padding:6px; border:none; border-radius:8px; background:#0f452b; color:#fff; font-weight:700; cursor:pointer;">
               Ver ficha y enlaces
             </button>
           </div>
@@ -2763,10 +3444,10 @@
             <div style="min-width:170px; font-family:inherit;">
               <div style="font-weight:800; font-size:13px; margin-bottom:2px;">〰️ ${escapeHtml(plan.name)}</div>
               <div style="font-size:11.5px; color:#334155; font-weight:700; margin-bottom:3px;">${escapeHtml(entry.linkLabel)}</div>
-              <div style="font-size:11.5px; color:#64748b; margin-bottom:6px;">
+              <div style="font-size:11.5px; color:#5b6960; margin-bottom:6px;">
                 ${entry.gpx.distanceKm ?? '?'} km · +${entry.gpx.elevationGain || 0} m · ${statusLabel}
               </div>
-              <button onclick="openPlanInSites('${plan.id}')" style="width:100%; padding:5px; border:none; border-radius:7px; background:#064e3b; color:#fff; font-weight:700; font-size:11.5px; cursor:pointer;">Ver ficha y enlace</button>
+              <button onclick="openPlanInSites('${plan.id}')" style="width:100%; padding:5px; border:none; border-radius:7px; background:#0f452b; color:#fff; font-weight:700; font-size:11.5px; cursor:pointer;">Ver ficha y enlace</button>
             </div>
           `;
           L.polyline(entry.gpx.points, {
@@ -3092,7 +3773,7 @@
     allCats.forEach(c => {
       html += `<button class="chip ${categoryFilter === c.id ? 'active' : ''}" onclick="setCategoryFilter('${escapeHtml(c.id)}')">${c.emoji} ${escapeHtml(c.name)}</button>`;
     });
-    html += `<button class="chip" style="background:var(--primary-light); color:var(--primary); border-color:#6ee7b7;" onclick="openCategoriesModal()">+ Categoría</button>`;
+    html += `<button class="chip" style="background:var(--primary-light); color:var(--primary); border-color:var(--primary-border);" onclick="openCategoriesModal()">+ Categoría</button>`;
     row.innerHTML = html;
   }
 
@@ -4805,7 +5486,7 @@
       return;
     }
 
-    const colors = ['#064e3b', '#047857', '#0d9488', '#0284c7', '#d97706', '#059669'];
+    const colors = ['#0f452b', '#1e6342', '#2d7a68', '#2c5f7d', '#b9732f', '#4b7b57'];
     const slice = (Math.PI * 2) / pool.length;
 
     pool.forEach((p, i) => {
@@ -4896,7 +5577,7 @@
             <div style="font-size:12px; opacity:0.85;">🏆 ¡Destino elegido!</div>
             <div style="font-size:19px; font-weight:800; margin:4px 0;">${escapeHtml(chosen.name)}</div>
             <div style="font-size:12px; margin-bottom:8px;">${escapeHtml(chosen.location || '')}</div>
-            <button onclick="openPlanInSites('${chosen.id}')" style="padding:7px 14px; border:none; border-radius:9px; background:#f59e0b; color:#1e1b18; font-weight:800; cursor:pointer;">Ver ruta y enlaces</button>
+            <button onclick="openPlanInSites('${chosen.id}')" style="padding:7px 14px; border:none; border-radius:9px; background:#ffffff; color:#0f452b; font-weight:800; cursor:pointer;">Ver ruta y enlaces</button>
           `;
         }
       }
