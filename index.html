@@ -751,6 +751,14 @@
       transition: all 0.14s ease;
     }
     .flag-toggle-btn.fav.active { background: #fef9c3; border-color: #eab308; color: #854d0e; }
+    .flag-toggle-btn.fav.locked {
+      background: #f1f5f9;
+      border-style: dashed;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
     .flag-toggle-btn.want.active { background: #ffedd5; border-color: #f97316; color: #9a3412; }
 
     .modal-flag-check { cursor: pointer; user-select: none; }
@@ -774,6 +782,14 @@
     }
     .modal-flag-check input:checked + span.want {
       background: #ffedd5; border-color: #f97316; color: #9a3412;
+    }
+    .modal-flag-check.locked { cursor: not-allowed; }
+    .modal-flag-check.locked span.fav {
+      background: #f1f5f9;
+      border-style: dashed;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+      opacity: 0.72;
     }
     .emoji-picker-row {
       display: flex;
@@ -880,13 +896,41 @@
     /* LINKS / VARIANTS */
     .links-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
     .link-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: flex; flex-direction: column; gap: 6px;
       padding: 8px 10px;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: #f8fafc;
     }
     .link-row.done { background: #ecfdf5; border-color: #a7f3d0; }
+    .link-row-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .link-gpx-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      flex-wrap: wrap;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      font-size: 11.5px; font-weight: 700; color: #0f172a;
+    }
+    .link-row.done .link-gpx-bar {
+      background: #eff6ff; border-color: #bfdbfe; color: #1e40af;
+    }
+    .link-gpx-dot {
+      display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+      margin-right: 5px; vertical-align: middle; flex-shrink: 0;
+    }
+    .link-gpx-actions { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+    .link-gpx-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid #cbd5e1; background: #fff; color: #334155;
+      border-radius: 7px; padding: 3px 7px; font-size: 11px; font-weight: 700;
+      cursor: pointer; line-height: 1.2;
+    }
+    .link-gpx-btn:active { background: #e2e8f0; }
+    .link-gpx-btn.del { background: #fee2e2; border-color: #fecaca; color: #b91c1c; }
     .link-check {
       width: 24px; height: 24px; border-radius: 50%;
       border: 2px solid #cbd5e1;
@@ -1794,28 +1838,25 @@
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="field">
-          <label>Altitud (m) (opcional)</label>
-          <input type="number" id="f-altitude" placeholder="Ej. 2700" />
-        </div>
-        <div class="field">
-          <label>Track GPX (opcional)</label>
-          <input type="file" id="f-gpx" accept=".gpx" style="font-size:12px; padding:6px;" />
-        </div>
+      <div class="field">
+        <label>Altitud (m) (opcional)</label>
+        <input type="number" id="f-altitude" placeholder="Ej. 2700" />
       </div>
 
       <div class="field">
         <label>Marcas rápidas (salen en el icono del mapa)</label>
         <div class="grid-2">
-          <label class="modal-flag-check">
+          <label class="modal-flag-check" id="f-favorite-label" onclick="onModalFavoriteClick(event)">
             <input type="checkbox" id="f-favorite" />
-            <span class="fav">✨ Favorita</span>
+            <span class="fav" id="f-favorite-pill">✨ Favorita</span>
           </label>
           <label class="modal-flag-check">
             <input type="checkbox" id="f-want-to-go" />
             <span class="want">💥 Quiero ir</span>
           </label>
+        </div>
+        <div id="f-fav-hint" style="display:none; font-size:11px; color:var(--muted); margin-top:5px;">
+          🔒 Para marcar <b>Favorita</b>, la ruta debe estar hecha al menos 1 vez.
         </div>
       </div>
 
@@ -1825,9 +1866,10 @@
       </div>
 
       <div class="field">
-        <label>Enlaces / Variantes (Wikiloc, TikTok, Instagram, Maps...)</label>
+        <label>Enlaces / Variantes y Track GPX (independiente por enlace)</label>
         <div id="f-links-container" style="display:flex; flex-direction:column; gap:6px;"></div>
         <button type="button" class="add-variant-btn" onclick="addFormLinkRow()">+ Añadir enlace / variante</button>
+        <div id="f-legacy-gpx-box" style="display:none; margin-top:8px;"></div>
       </div>
 
       <div style="display:flex; gap:8px; margin-top:4px;">
@@ -1852,6 +1894,10 @@
       <div class="field">
         <label>Etiqueta opcional (ej. Circular, A dormir, Invernal)</label>
         <input type="text" id="var-label" placeholder="Opcional" />
+      </div>
+      <div class="field">
+        <label>Track GPX de este enlace (opcional)</label>
+        <input type="file" id="var-gpx" accept=".gpx" style="font-size:12px; padding:6px;" />
       </div>
       <button class="btn-primary" onclick="saveQuickVariant()">Guardar enlace</button>
     </div>
@@ -2102,8 +2148,78 @@
   let rouletteCategories = null; // null = todas; Set = selección explícita
   let rouletteFlags = new Set(); // 'favorite' | 'wantToGo'
 
+  let modalLinkGpxById = new Map();
+  let modalLinkRowSeq = 0;
+  let modalLegacyGpx = null;
+
+  function isValidGpx(gpx) {
+    return Boolean(gpx && Array.isArray(gpx.points) && gpx.points.length > 1);
+  }
+
+  function normalizePlanGpxMigration(plan) {
+    if (!plan || typeof plan !== 'object') return plan;
+    const links = Array.isArray(plan.links)
+      ? plan.links.map(l => {
+          const lnkGpx = isValidGpx(l && l.gpx) ? l.gpx : null;
+          const url = (l && l.url) || '';
+          return {
+            url,
+            platform: (l && l.platform) || inferPlatform(url, Boolean(lnkGpx)),
+            label: (l && l.label) || '',
+            done: Boolean(l && l.done),
+            gpx: lnkGpx
+          };
+        })
+      : [];
+    let legacyGpx = isValidGpx(plan.gpx) ? plan.gpx : null;
+    if (legacyGpx && links.length === 1 && !links[0].gpx) {
+      links[0].gpx = legacyGpx;
+      legacyGpx = null;
+    }
+    return { ...plan, links, gpx: legacyGpx };
+  }
+
+  function getPlanGpxEntries(plan) {
+    const entries = [];
+    const links = Array.isArray(plan?.links) ? plan.links : [];
+    links.forEach((lnk, idx) => {
+      if (lnk && isValidGpx(lnk.gpx)) {
+        entries.push({
+          gpx: lnk.gpx,
+          done: Boolean(lnk.done),
+          linkIdx: idx,
+          linkLabel: (lnk.label && lnk.label.trim()) ? lnk.label.trim() : `Ruta ${idx + 1}`,
+          isLegacy: false
+        });
+      }
+    });
+    if (plan && isValidGpx(plan.gpx)) {
+      entries.push({
+        gpx: plan.gpx,
+        done: getPlanStatus(plan) === 'done',
+        linkIdx: -1,
+        linkLabel: 'Track general (sin asignar)',
+        isLegacy: true
+      });
+    }
+    return entries;
+  }
+
+  function hasPlanGpx(plan) {
+    return getPlanGpxEntries(plan).length > 0;
+  }
+
+  function hasPlanBeenDoneOnce(plan) {
+    if (!plan) return false;
+    const links = Array.isArray(plan.links) ? plan.links : [];
+    if (links.length > 0) {
+      return links.some(l => Boolean(l && l.done));
+    }
+    return Boolean(plan.done);
+  }
+
   function isPlanFavorite(plan) {
-    return Boolean(plan && plan.favorite);
+    return Boolean(plan && plan.favorite && hasPlanBeenDoneOnce(plan));
   }
 
   function isPlanWantToGo(plan) {
@@ -2123,7 +2239,12 @@
   function togglePlanFlag(planId, flagKey, reopenPopup = false) {
     const plan = state.plans.find(p => p.id === planId);
     if (!plan || (flagKey !== 'favorite' && flagKey !== 'wantToGo')) return;
-    plan[flagKey] = !Boolean(plan[flagKey]);
+    const isCurrentlyOn = flagKey === 'favorite' ? isPlanFavorite(plan) : Boolean(plan[flagKey]);
+    if (flagKey === 'favorite' && !isCurrentlyOn && !hasPlanBeenDoneOnce(plan)) {
+      showToast('⚠️ Solo puedes dar favorita a rutas hechas al menos 1 vez');
+      return;
+    }
+    plan[flagKey] = !isCurrentlyOn;
     saveState();
     renderMapMarkers();
     renderSites();
@@ -2182,7 +2303,14 @@
           ...parsed,
           settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
           categories: normalizeCategoriesWithColors(parsed.categories),
-          plans: Array.isArray(parsed.plans) ? parsed.plans : []
+          plans: Array.isArray(parsed.plans)
+            ? parsed.plans.map(p => {
+                const norm = normalizePlanGpxMigration(p);
+                return (norm && norm.favorite && !hasPlanBeenDoneOnce(norm))
+                  ? { ...norm, favorite: false }
+                  : norm;
+              })
+            : []
         };
       }
     } catch (e) {
@@ -2566,6 +2694,7 @@
         : `box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.88);`;
       const labelStatusStyle = `style="border: 1.5px solid ${statusColor};"`;
 
+      const canFav = hasPlanBeenDoneOnce(plan);
       const isFav = isPlanFavorite(plan);
       const isWant = isPlanWantToGo(plan);
       const flagFontPx = Math.max(10, Math.min(14, Math.round(size * 0.42)));
@@ -2611,7 +2740,7 @@
               Estado: ${doneCount}/${linksCount} rutas hechas ${plan.altitude ? `· ${plan.altitude}m` : ''}
             </div>
             <div style="display:flex; gap:5px; margin-bottom:7px;">
-              <button onclick="togglePlanFlag('${plan.id}', 'favorite', true)" style="flex:1; padding:5px 4px; border-radius:7px; border:1px solid ${isFav ? '#eab308' : '#cbd5e1'}; background:${isFav ? '#fef9c3' : '#f8fafc'}; color:${isFav ? '#854d0e' : '#475569'}; font-size:11px; font-weight:800; cursor:pointer;">✨ ${isFav ? 'Favorita ✓' : 'Favorita'}</button>
+              <button onclick="togglePlanFlag('${plan.id}', 'favorite', true)" title="${canFav ? (isFav ? 'Quitar de favoritas' : 'Marcar como favorita') : 'Haz la ruta al menos 1 vez para marcarla favorita'}" style="flex:1; padding:5px 4px; border-radius:7px; border:1px ${canFav ? 'solid' : 'dashed'} ${isFav ? '#eab308' : '#cbd5e1'}; background:${isFav ? '#fef9c3' : (canFav ? '#f8fafc' : '#f1f5f9')}; color:${isFav ? '#854d0e' : (canFav ? '#475569' : '#94a3b8')}; opacity:${canFav ? '1' : '0.72'}; font-size:11px; font-weight:800; cursor:${canFav ? 'pointer' : 'not-allowed'};">${canFav ? `✨ ${isFav ? 'Favorita ✓' : 'Favorita'}` : '🔒 Favorita'}</button>
               <button onclick="togglePlanFlag('${plan.id}', 'wantToGo', true)" style="flex:1; padding:5px 4px; border-radius:7px; border:1px solid ${isWant ? '#f97316' : '#cbd5e1'}; background:${isWant ? '#ffedd5' : '#f8fafc'}; color:${isWant ? '#9a3412' : '#475569'}; font-size:11px; font-weight:800; cursor:pointer;">💥 ${isWant ? 'Quiero ir ✓' : 'Quiero ir'}</button>
             </div>
             <button onclick="openPlanInSites('${plan.id}')" style="width:100%; padding:6px; border:none; border-radius:8px; background:#064e3b; color:#fff; font-weight:700; cursor:pointer;">
@@ -2625,20 +2754,29 @@
       marker.addTo(markersLayer);
       mapMarkersById[plan.id] = marker;
 
-      if (showAllGpx && plan.gpx && Array.isArray(plan.gpx.points) && plan.gpx.points.length > 1) {
-        const gpxPopup = `<b>Track GPX:</b> ${escapeHtml(plan.name)} (${plan.gpx.distanceKm || '?'} km)`;
-        L.polyline(plan.gpx.points, {
-          color: statusColor,
-          weight: 7,
-          opacity: 0.9,
-          lineJoin: 'round'
-        }).bindPopup(gpxPopup).addTo(gpxLayer);
-        L.polyline(plan.gpx.points, {
-          color: routeFillColor,
-          weight: 3.5,
-          opacity: 1,
-          lineJoin: 'round'
-        }).bindPopup(gpxPopup).addTo(gpxLayer);
+      if (showAllGpx) {
+        const gpxEntries = getPlanGpxEntries(plan);
+        gpxEntries.forEach(entry => {
+          const trackColor = entry.done ? routeFillColor : '#000000';
+          const statusLabel = entry.done ? '✓ Hecha' : 'Pendiente';
+          const gpxPopup = `
+            <div style="min-width:170px; font-family:inherit;">
+              <div style="font-weight:800; font-size:13px; margin-bottom:2px;">〰️ ${escapeHtml(plan.name)}</div>
+              <div style="font-size:11.5px; color:#334155; font-weight:700; margin-bottom:3px;">${escapeHtml(entry.linkLabel)}</div>
+              <div style="font-size:11.5px; color:#64748b; margin-bottom:6px;">
+                ${entry.gpx.distanceKm ?? '?'} km · +${entry.gpx.elevationGain || 0} m · ${statusLabel}
+              </div>
+              <button onclick="openPlanInSites('${plan.id}')" style="width:100%; padding:5px; border:none; border-radius:7px; background:#064e3b; color:#fff; font-weight:700; font-size:11.5px; cursor:pointer;">Ver ficha y enlace</button>
+            </div>
+          `;
+          L.polyline(entry.gpx.points, {
+            color: trackColor,
+            weight: 4,
+            opacity: 0.95,
+            lineJoin: 'round',
+            lineCap: 'round'
+          }).bindPopup(gpxPopup).addTo(gpxLayer);
+        });
       }
     });
 
@@ -2966,6 +3104,7 @@
     if (p === 'instagram' || u.includes('instagram')) return '📸 Instagram';
     if (p === 'youtube' || u.includes('youtu')) return '▶️ YouTube';
     if (p === 'maps' || u.includes('maps.app') || u.includes('google.com/maps')) return '📍 Maps';
+    if (p === 'gpx') return '〰️ GPX';
     return '🔗 Web';
   }
 
@@ -3039,14 +3178,32 @@
 
       const linksHtml = links.map((lnk, idx) => {
         const title = lnk.label && lnk.label.trim() ? lnk.label.trim() : `Ruta ${idx + 1}`;
+        const hasUrl = Boolean(lnk.url && lnk.url.trim());
         const badge = detectPlatformLabel(lnk.platform, lnk.url);
+        const hasGpx = isValidGpx(lnk.gpx);
+        const trackDotColor = lnk.done ? routeColor : '#000000';
         return `
           <div class="link-row ${lnk.done ? 'done' : ''}">
-            <button class="link-check" onclick="toggleLinkDone('${plan.id}', ${idx})" title="Marcar hecha">✓</button>
-            <a class="link-main" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener">
-              <span>${escapeHtml(title)}</span>
-            </a>
-            <span class="plat-badge">${badge}</span>
+            <div class="link-row-top">
+              <button class="link-check" onclick="toggleLinkDone('${plan.id}', ${idx})" title="Marcar hecha">✓</button>
+              ${hasUrl
+                ? `<a class="link-main" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener"><span>${escapeHtml(title)}</span></a>`
+                : `<div class="link-main"><span>${escapeHtml(title)}</span></div>`}
+              <span class="plat-badge">${badge}</span>
+            </div>
+            <div class="link-gpx-bar">
+              ${hasGpx
+                ? `<span><span class="link-gpx-dot" style="background:${escapeHtml(trackDotColor)};"></span>${lnk.gpx.distanceKm ?? '?'} km · +${lnk.gpx.elevationGain || 0} m</span>
+                   <div class="link-gpx-actions">
+                     <button type="button" class="link-gpx-btn" onclick="viewPlanGpxOnMap('${plan.id}', ${idx})">Ver trazado</button>
+                     <label class="link-gpx-btn">Cambiar<input type="file" accept=".gpx" hidden onchange="attachGpxToExistingLink(event, '${plan.id}', ${idx})" /></label>
+                     <button type="button" class="link-gpx-btn del" onclick="removeLinkGpx('${plan.id}', ${idx})" title="Quitar GPX">✕</button>
+                   </div>`
+                : `<span style="color:var(--muted); font-weight:600;">Sin GPX</span>
+                   <div class="link-gpx-actions">
+                     <label class="link-gpx-btn">+ GPX<input type="file" accept=".gpx" hidden onchange="attachGpxToExistingLink(event, '${plan.id}', ${idx})" /></label>
+                   </div>`}
+            </div>
           </div>
         `;
       }).join('');
@@ -3066,6 +3223,7 @@
         const cCol = c.color || '#059669';
         return `<span class="cat-pill" style="background:${escapeHtml(cCol)}18; color:${escapeHtml(cCol)}; border:1px solid ${escapeHtml(cCol)}44;">${c.emoji} ${escapeHtml(c.name)}</span>`;
       }).join('');
+      const canFav = hasPlanBeenDoneOnce(plan);
       const isFav = isPlanFavorite(plan);
       const isWant = isPlanWantToGo(plan);
       const customCardBorderStyle = allResolvedCats.length > 1 ? `style="border-left: 4px solid ${escapeHtml(routeColor)};"` : '';
@@ -3097,10 +3255,19 @@
             ${plan.location ? `<div class="site-loc">📍 ${escapeHtml(plan.location)}</div>` : ''}
             ${plan.description ? `<div class="site-desc">${escapeHtml(plan.description)}</div>` : ''}
 
-            ${plan.gpx ? `
-              <div class="gpx-strip">
-                <span>〰️ Track GPX: ${plan.gpx.distanceKm || '?'} km · +${plan.gpx.elevationGain || 0} m</span>
-                <button class="radius-pill" onclick="viewPlanOnMap('${plan.id}')">Ver trazado</button>
+            ${isValidGpx(plan.gpx) ? `
+              <div class="gpx-strip" style="flex-wrap:wrap;">
+                <span>〰️ Track general sin asignar: ${plan.gpx.distanceKm ?? '?'} km · +${plan.gpx.elevationGain || 0} m</span>
+                <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                  ${links.length > 0 ? `
+                    <select class="radius-pill" onchange="if(this.value !== '') assignLegacyGpxToLink('${plan.id}', Number(this.value))">
+                      <option value="">Asignar a enlace…</option>
+                      ${links.map((l, i) => `<option value="${i}">${escapeHtml((l.label && l.label.trim()) ? l.label.trim() : `Ruta ${i + 1}`)}</option>`).join('')}
+                    </select>` : `
+                    <button type="button" class="radius-pill" onclick="convertLegacyGpxToLink('${plan.id}')">Crear enlace con GPX</button>`}
+                  <button type="button" class="radius-pill" onclick="viewPlanGpxOnMap('${plan.id}', -1)">Ver</button>
+                  <button type="button" class="radius-pill" style="background:#fee2e2; color:#b91c1c;" onclick="removeLegacyGpx('${plan.id}')" title="Borrar GPX general">✕</button>
+                </div>
               </div>
             ` : ''}
 
@@ -3117,7 +3284,7 @@
             </div>
 
             <div class="card-flags-row">
-              <button type="button" class="flag-toggle-btn fav ${isFav ? 'active' : ''}" onclick="togglePlanFlag('${plan.id}', 'favorite')">✨ ${isFav ? 'Favorita ✓' : 'Favorita'}</button>
+              <button type="button" class="flag-toggle-btn fav ${isFav ? 'active' : ''} ${canFav ? '' : 'locked'}" title="${canFav ? (isFav ? 'Quitar de favoritas' : 'Marcar como favorita') : 'Haz la ruta al menos 1 vez para marcarla favorita'}" onclick="togglePlanFlag('${plan.id}', 'favorite')">${canFav ? `✨ ${isFav ? 'Favorita ✓' : 'Favorita'}` : '🔒 Favorita'}</button>
               <button type="button" class="flag-toggle-btn want ${isWant ? 'active' : ''}" onclick="togglePlanFlag('${plan.id}', 'wantToGo')">💥 ${isWant ? 'Quiero ir ✓' : 'Quiero ir'}</button>
             </div>
 
@@ -3135,11 +3302,24 @@
   function toggleLinkDone(planId, linkIdx) {
     const plan = state.plans.find(p => p.id === planId);
     if (!plan || !plan.links || !plan.links[linkIdx]) return;
+    const wasFav = Boolean(plan.favorite);
     plan.links[linkIdx].done = !plan.links[linkIdx].done;
     plan.done = plan.links.length > 0 && plan.links.every(l => l.done);
+    let removedFav = false;
+    if (wasFav && !hasPlanBeenDoneOnce(plan)) {
+      plan.favorite = false;
+      removedFav = true;
+    }
     saveState();
     renderSites();
     renderMapMarkers();
+    renderRouletteControls();
+    if (typeof drawWheel === 'function') drawWheel();
+    if (searchedPlace && !rouletteMapPickerActive) renderNearbyDrawer();
+    if (rouletteMapPickerActive) updateRouletteMapPickerUI();
+    if (removedFav) {
+      showToast('✨ Quitada de favoritas (aún sin rutas hechas)');
+    }
   }
 
   function addComment(planId) {
@@ -3170,6 +3350,108 @@
     setTimeout(() => {
       map.flyTo([plan.lat, plan.lng], 13);
     }, 100);
+  }
+
+  function viewPlanGpxOnMap(planId, linkIdx = -1) {
+    const plan = state.plans.find(p => p.id === planId);
+    if (!plan) return;
+    if (!showAllGpx) {
+      showAllGpx = true;
+      const btn = document.getElementById('gpx-toggle-btn');
+      if (btn) btn.style.opacity = '1';
+      renderMapMarkers();
+    }
+    const targetGpx = (linkIdx >= 0 && plan.links && plan.links[linkIdx] && isValidGpx(plan.links[linkIdx].gpx))
+      ? plan.links[linkIdx].gpx
+      : (isValidGpx(plan.gpx) ? plan.gpx : null);
+    switchTab('map');
+    setTimeout(() => {
+      if (targetGpx) {
+        map.fitBounds(L.latLngBounds(targetGpx.points), { padding: [55, 55] });
+      } else {
+        map.flyTo([plan.lat, plan.lng], 13);
+      }
+    }, 120);
+  }
+
+  async function attachGpxToExistingLink(event, planId, linkIdx) {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    const plan = state.plans.find(p => p.id === planId);
+    if (!plan || !plan.links || !plan.links[linkIdx]) return;
+    try {
+      const text = await file.text();
+      const gpxData = parseGpxText(text, file.name);
+      if (!gpxData) { showToast('⚠️ Archivo GPX no válido'); return; }
+      plan.links[linkIdx].gpx = gpxData;
+      saveState();
+      renderSites();
+      renderMapMarkers();
+      showToast('〰️ GPX unido al enlace');
+    } catch (e) {
+      console.error(e);
+      showToast('⚠️ No se pudo leer el archivo GPX');
+    }
+  }
+
+  function removeLinkGpx(planId, linkIdx) {
+    const plan = state.plans.find(p => p.id === planId);
+    if (!plan || !plan.links || !plan.links[linkIdx]) return;
+    if (!confirm('¿Quitar el track GPX de este enlace?')) return;
+    plan.links[linkIdx].gpx = null;
+    saveState();
+    renderSites();
+    renderMapMarkers();
+    showToast('GPX eliminado del enlace');
+  }
+
+  function assignLegacyGpxToLink(planId, linkIdx) {
+    const plan = state.plans.find(p => p.id === planId);
+    if (!plan || !isValidGpx(plan.gpx) || !plan.links || !plan.links[linkIdx]) return;
+    if (isValidGpx(plan.links[linkIdx].gpx) && !confirm('Ese enlace ya tiene un GPX. ¿Reemplazarlo?')) {
+      renderSites();
+      return;
+    }
+    plan.links[linkIdx].gpx = plan.gpx;
+    plan.gpx = null;
+    saveState();
+    renderSites();
+    renderMapMarkers();
+    showToast('✅ Track GPX asignado al enlace');
+  }
+
+  function convertLegacyGpxToLink(planId) {
+    const plan = state.plans.find(p => p.id === planId);
+    if (!plan || !isValidGpx(plan.gpx)) return;
+    if (!Array.isArray(plan.links)) plan.links = [];
+    const baseName = (plan.gpx.name || '').replace(/\.gpx$/i, '').trim() || 'Ruta GPX';
+    plan.links.push({
+      url: '',
+      platform: 'gpx',
+      label: baseName,
+      done: Boolean(plan.done),
+      gpx: plan.gpx
+    });
+    plan.gpx = null;
+    plan.done = plan.links.every(l => l.done);
+    saveState();
+    renderSites();
+    renderMapMarkers();
+    renderRouletteControls();
+    if (typeof drawWheel === 'function') drawWheel();
+    showToast('✅ Enlace creado con el track GPX');
+  }
+
+  function removeLegacyGpx(planId) {
+    const plan = state.plans.find(p => p.id === planId);
+    if (!plan || !isValidGpx(plan.gpx)) return;
+    if (!confirm('¿Borrar el track GPX general sin asignar?')) return;
+    plan.gpx = null;
+    saveState();
+    renderSites();
+    renderMapMarkers();
+    showToast('GPX general eliminado');
   }
 
   function openPlanInSites(planId) {
@@ -3589,11 +3871,68 @@
     }).join('');
   }
 
+  let modalEditingPlanDoneNoLinks = false;
+
+  function canModalPlanBeFavorite() {
+    const rows = Array.from(document.querySelectorAll('#f-links-container > div'));
+    const filledRows = rows.filter(r => {
+      const rowId = r.dataset.rowId;
+      const hasUrl = (r.querySelector('.fl-url')?.value.trim().length || 0) > 0;
+      const hasFile = Boolean(r.querySelector('.fl-gpx')?.files?.length);
+      const hasSavedGpx = Boolean(rowId && modalLinkGpxById.has(rowId));
+      return hasUrl || hasFile || hasSavedGpx;
+    });
+    if (filledRows.length > 0) {
+      return filledRows.some(r => r.querySelector('.fl-done')?.value === '1');
+    }
+    return modalEditingPlanDoneNoLinks;
+  }
+
+  function renderModalLegacyGpxBox() {
+    const box = document.getElementById('f-legacy-gpx-box');
+    if (!box) return;
+    if (!isValidGpx(modalLegacyGpx)) {
+      box.style.display = 'none';
+      box.innerHTML = '';
+      return;
+    }
+    box.style.display = 'block';
+    box.innerHTML = `
+      <div class="gpx-strip" style="margin-top:0; flex-wrap:wrap;">
+        <span>〰️ GPX general sin asignar: ${modalLegacyGpx.distanceKm ?? '?'} km · +${modalLegacyGpx.elevationGain || 0} m</span>
+        <button type="button" class="link-gpx-btn del" onclick="modalLegacyGpx=null; renderModalLegacyGpxBox();">Quitar</button>
+      </div>
+    `;
+  }
+
+  function updateModalFavoriteState() {
+    const input = document.getElementById('f-favorite');
+    const label = document.getElementById('f-favorite-label');
+    const pill = document.getElementById('f-favorite-pill');
+    const hint = document.getElementById('f-fav-hint');
+    if (!input || !label || !pill) return;
+    const canFav = canModalPlanBeFavorite();
+    input.disabled = !canFav;
+    if (!canFav) input.checked = false;
+    label.classList.toggle('locked', !canFav);
+    pill.textContent = canFav ? '✨ Favorita' : '🔒 Favorita';
+    if (hint) hint.style.display = canFav ? 'none' : 'block';
+  }
+
+  function onModalFavoriteClick(event) {
+    const input = document.getElementById('f-favorite');
+    if (input && input.disabled) {
+      event.preventDefault();
+      showToast('⚠️ Solo puedes dar favorita a rutas hechas al menos 1 vez');
+    }
+  }
+
   function openPlanModal(planId = null, preLat = null, preLng = null, preLoc = '') {
     const modal = document.getElementById('plan-modal');
     const linksCont = document.getElementById('f-links-container');
     linksCont.innerHTML = '';
-    document.getElementById('f-gpx').value = '';
+    modalLinkGpxById.clear();
+    modalLegacyGpx = null;
     renderCategoryPickers();
     toggleInlineCategoryCreator(false);
 
@@ -3610,9 +3949,12 @@
       document.getElementById('f-altitude').value = p.altitude || '';
       document.getElementById('f-favorite').checked = isPlanFavorite(p);
       document.getElementById('f-want-to-go').checked = isPlanWantToGo(p);
+      modalEditingPlanDoneNoLinks = Boolean(p.done) && !(Array.isArray(p.links) && p.links.length > 0);
       document.getElementById('f-desc').value = p.description || '';
-      (p.links || []).forEach(l => addFormLinkRow(l.url, l.label, l.done));
+      modalLegacyGpx = isValidGpx(p.gpx) ? p.gpx : null;
+      (p.links || []).forEach(l => addFormLinkRow(l.url, l.label, l.done, l.gpx || null));
     } else {
+      modalEditingPlanDoneNoLinks = false;
       document.getElementById('plan-modal-title').textContent = '➕ Nuevo Sitio / Plan';
       document.getElementById('edit-plan-id').value = '';
       document.getElementById('f-name').value = '';
@@ -3627,6 +3969,8 @@
       addFormLinkRow();
     }
 
+    renderModalLegacyGpxBox();
+    updateModalFavoriteState();
     modal.classList.add('open');
   }
 
@@ -3634,17 +3978,70 @@
     document.getElementById('plan-modal').classList.remove('open');
   }
 
-  function addFormLinkRow(url = '', label = '', done = false) {
+  function addFormLinkRow(url = '', label = '', done = false, gpx = null) {
     const cont = document.getElementById('f-links-container');
+    const rowId = 'lr-' + (++modalLinkRowSeq);
+    const hasGpx = isValidGpx(gpx);
+    if (hasGpx) modalLinkGpxById.set(rowId, gpx);
     const row = document.createElement('div');
-    row.style.cssText = 'display:flex; gap:5px; align-items:center;';
+    row.dataset.rowId = rowId;
+    row.style.cssText = 'display:flex; flex-direction:column; gap:5px; padding:7px; border:1px solid var(--border); border-radius:9px; background:#f8fafc;';
     row.innerHTML = `
-      <input type="url" class="fl-url" placeholder="https://..." value="${escapeHtml(url)}" style="flex:2; padding:7px; border-radius:8px; border:1px solid var(--border); font-size:13px;" />
-      <input type="text" class="fl-label" placeholder="Etiqueta" value="${escapeHtml(label)}" style="flex:1; padding:7px; border-radius:8px; border:1px solid var(--border); font-size:13px;" />
-      <input type="hidden" class="fl-done" value="${done ? '1' : '0'}" />
-      <button type="button" onclick="this.parentElement.remove()" style="border:none;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:7px 9px;cursor:pointer;">✕</button>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <input type="url" class="fl-url" placeholder="https://... (opcional si subes GPX)" value="${escapeHtml(url)}" oninput="updateModalFavoriteState()" style="flex:2; padding:7px; border-radius:8px; border:1px solid var(--border); font-size:13px; background:#fff;" />
+        <input type="text" class="fl-label" placeholder="Etiqueta" value="${escapeHtml(label)}" style="flex:1; padding:7px; border-radius:8px; border:1px solid var(--border); font-size:13px; background:#fff;" />
+        <input type="hidden" class="fl-done" value="${done ? '1' : '0'}" />
+        <button type="button" onclick="modalLinkGpxById.delete('${rowId}'); this.closest('[data-row-id]').remove(); updateModalFavoriteState();" style="border:none;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:7px 9px;cursor:pointer;">✕</button>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; font-size:11.5px;">
+        <span class="fl-gpx-status" style="color:var(--muted); font-weight:700;">
+          ${hasGpx ? `〰️ ${gpx.distanceKm ?? '?'} km · +${gpx.elevationGain || 0} m` : 'Sin GPX'}
+        </span>
+        <div style="display:flex; gap:4px; align-items:center;">
+          <label class="link-gpx-btn"><span class="fl-gpx-lbl-txt">${hasGpx ? 'Cambiar GPX' : '+ GPX'}</span><input type="file" class="fl-gpx" accept=".gpx" hidden onchange="onModalLinkGpxSelected(this, '${rowId}')" /></label>
+          <button type="button" class="link-gpx-btn del fl-gpx-clear" style="display:${hasGpx ? 'inline-flex' : 'none'};" onclick="clearFormLinkGpx(this, '${rowId}')">Quitar GPX</button>
+        </div>
+      </div>
     `;
     cont.appendChild(row);
+  }
+
+  function onModalLinkGpxSelected(input, rowId) {
+    const row = input.closest('[data-row-id]');
+    const status = row?.querySelector('.fl-gpx-status');
+    const clearBtn = row?.querySelector('.fl-gpx-clear');
+    const lblTxt = row?.querySelector('.fl-gpx-lbl-txt');
+    const file = input.files && input.files[0];
+    if (file && status) {
+      status.textContent = `📎 ${file.name} (se guardará al guardar)`;
+      if (clearBtn) clearBtn.style.display = 'inline-flex';
+      if (lblTxt) lblTxt.textContent = 'Cambiar GPX';
+    } else if (status) {
+      const saved = modalLinkGpxById.get(rowId);
+      if (isValidGpx(saved)) {
+        status.textContent = `〰️ ${saved.distanceKm ?? '?'} km · +${saved.elevationGain || 0} m`;
+        if (clearBtn) clearBtn.style.display = 'inline-flex';
+        if (lblTxt) lblTxt.textContent = 'Cambiar GPX';
+      } else {
+        status.textContent = 'Sin GPX';
+        if (clearBtn) clearBtn.style.display = 'none';
+        if (lblTxt) lblTxt.textContent = '+ GPX';
+      }
+    }
+    updateModalFavoriteState();
+  }
+
+  function clearFormLinkGpx(btn, rowId) {
+    const row = btn.closest('[data-row-id]');
+    modalLinkGpxById.delete(rowId);
+    const fileIn = row?.querySelector('.fl-gpx');
+    if (fileIn) fileIn.value = '';
+    const status = row?.querySelector('.fl-gpx-status');
+    if (status) status.textContent = 'Sin GPX';
+    const lblTxt = row?.querySelector('.fl-gpx-lbl-txt');
+    if (lblTxt) lblTxt.textContent = '+ GPX';
+    btn.style.display = 'none';
+    updateModalFavoriteState();
   }
 
   async function geocodeFormLocation() {
@@ -3665,13 +4062,14 @@
     }
   }
 
-  function inferPlatform(url) {
-    const u = url.toLowerCase();
+  function inferPlatform(url, hasGpx = false) {
+    const u = (url || '').toLowerCase();
     if (u.includes('wikiloc') || u.includes('loc.wiki')) return 'wikiloc';
     if (u.includes('tiktok')) return 'tiktok';
     if (u.includes('instagram')) return 'instagram';
     if (u.includes('youtu')) return 'youtube';
     if (u.includes('maps.app') || u.includes('google.com/maps')) return 'maps';
+    if (!u && hasGpx) return 'gpx';
     return 'web';
   }
 
@@ -3715,39 +4113,62 @@
     if (isNaN(lat) || isNaN(lng)) { showToast('Introduce coordenadas válidas'); return; }
 
     const links = [];
-    document.querySelectorAll('#f-links-container > div').forEach(row => {
+    const rows = Array.from(document.querySelectorAll('#f-links-container > div'));
+    for (let i = 0; i < rows.length; i++) {
+      const row = rows[i];
+      const rowId = row.dataset.rowId;
       const url = row.querySelector('.fl-url').value.trim();
       const label = row.querySelector('.fl-label').value.trim();
       const done = row.querySelector('.fl-done').value === '1';
-      if (url) {
-        links.push({ url, platform: inferPlatform(url), label, done });
+      const gpxIn = row.querySelector('.fl-gpx');
+      let rowGpx = modalLinkGpxById.get(rowId) || null;
+      if (gpxIn && gpxIn.files && gpxIn.files[0]) {
+        try {
+          const text = await gpxIn.files[0].text();
+          const parsedGpx = parseGpxText(text, gpxIn.files[0].name);
+          if (!parsedGpx) {
+            showToast(`⚠️ Archivo GPX no válido en "${label || 'Ruta ' + (i + 1)}"`);
+            return;
+          }
+          rowGpx = parsedGpx;
+        } catch (e) {
+          console.error(e);
+          showToast(`⚠️ No se pudo leer el GPX en "${label || 'Ruta ' + (i + 1)}"`);
+          return;
+        }
       }
-    });
-
-    let gpxData = null;
-    const gpxInput = document.getElementById('f-gpx');
-    if (gpxInput.files && gpxInput.files[0]) {
-      const text = await gpxInput.files[0].text();
-      gpxData = parseGpxText(text, gpxInput.files[0].name);
+      if (url || rowGpx) {
+        links.push({ url, platform: inferPlatform(url, Boolean(rowGpx)), label, done, gpx: rowGpx });
+      }
     }
 
     const altVal = document.getElementById('f-altitude').value;
     const finalCatIds = selectedFormCategoryIds.length > 0
       ? [...selectedFormCategoryIds]
       : [state.categories[0]?.id || 'montana'];
+    const existingPlan = id ? state.plans.find(p => p.id === id) : null;
+    const existingNoLinkDone = existingPlan
+      ? (Boolean(existingPlan.done) && !(Array.isArray(existingPlan.links) && existingPlan.links.length > 0))
+      : false;
+    const isDone = links.length > 0 ? links.every(l => l.done) : existingNoLinkDone;
+    const canFavorite = links.length > 0 ? links.some(l => l.done) : existingNoLinkDone;
+    const requestedFavorite = Boolean(document.getElementById('f-favorite').checked);
+    const favorite = canFavorite && requestedFavorite;
+    const droppedFav = !canFavorite && requestedFavorite;
+
     const payload = {
       name,
       categoryIds: finalCatIds,
       categoryId: finalCatIds[0],
       altitude: altVal ? Number(altVal) : null,
-      favorite: Boolean(document.getElementById('f-favorite').checked),
+      favorite,
       wantToGo: Boolean(document.getElementById('f-want-to-go').checked),
       description: document.getElementById('f-desc').value.trim(),
       location: document.getElementById('f-location').value.trim(),
       lat,
       lng,
       links,
-      done: links.length > 0 && links.every(l => l.done)
+      done: isDone
     };
 
     if (id) {
@@ -3756,14 +4177,14 @@
         state.plans[idx] = {
           ...state.plans[idx],
           ...payload,
-          gpx: gpxData || state.plans[idx].gpx || null
+          gpx: modalLegacyGpx
         };
       }
     } else {
       state.plans.unshift({
         id: 'mp-' + Date.now(),
         ...payload,
-        gpx: gpxData,
+        gpx: modalLegacyGpx,
         comments: []
       });
     }
@@ -3773,7 +4194,9 @@
     renderMapMarkers();
     renderSites();
     if (searchedPlace) renderNearbyDrawer();
-    showToast('✅ Sitio guardado');
+    renderRouletteControls();
+    if (typeof drawWheel === 'function') drawWheel();
+    showToast(droppedFav ? '✅ Sitio guardado (quitada de favoritas: sin rutas hechas)' : '✅ Sitio guardado');
   }
 
   /* Quick Add Variant */
@@ -3781,26 +4204,52 @@
     document.getElementById('var-plan-id').value = planId;
     document.getElementById('var-url').value = '';
     document.getElementById('var-label').value = '';
+    const gpxEl = document.getElementById('var-gpx');
+    if (gpxEl) gpxEl.value = '';
     document.getElementById('variant-modal').classList.add('open');
   }
   function closeVariantModal() {
     document.getElementById('variant-modal').classList.remove('open');
   }
-  function saveQuickVariant() {
+  async function saveQuickVariant() {
     const planId = document.getElementById('var-plan-id').value;
     const url = document.getElementById('var-url').value.trim();
     const label = document.getElementById('var-label').value.trim();
-    if (!url) { showToast('Pega un enlace'); return; }
+    const gpxInput = document.getElementById('var-gpx');
+    let gpxData = null;
+    if (gpxInput && gpxInput.files && gpxInput.files[0]) {
+      try {
+        const text = await gpxInput.files[0].text();
+        gpxData = parseGpxText(text, gpxInput.files[0].name);
+        if (!gpxData) {
+          showToast('⚠️ Archivo GPX no válido');
+          return;
+        }
+      } catch (e) {
+        console.error(e);
+        showToast('⚠️ No se pudo leer el archivo GPX');
+        return;
+      }
+    }
+    if (!url && !gpxData) { showToast('Pega un enlace o sube un GPX'); return; }
     const plan = state.plans.find(p => p.id === planId);
     if (!plan) return;
     if (!Array.isArray(plan.links)) plan.links = [];
-    plan.links.push({ url, platform: inferPlatform(url), label, done: false });
+    const wasFav = Boolean(plan.favorite);
+    plan.links.push({ url, platform: inferPlatform(url, Boolean(gpxData)), label, done: false, gpx: gpxData });
     plan.done = false;
+    let removedFav = false;
+    if (wasFav && !hasPlanBeenDoneOnce(plan)) {
+      plan.favorite = false;
+      removedFav = true;
+    }
     saveState();
     closeVariantModal();
     renderSites();
     renderMapMarkers();
-    showToast('🔗 Variante añadida');
+    renderRouletteControls();
+    if (typeof drawWheel === 'function') drawWheel();
+    showToast(removedFav ? '🔗 Variante añadida (quitada de favoritas: sin rutas hechas)' : '🔗 Variante añadida');
   }
 
   /* ---------------- JSON BACKUP & RESTORE ---------------- */
@@ -3883,8 +4332,15 @@
         return;
       }
 
+      let strippedFavs = 0;
       const normalizedPlans = incomingPlans.map(p => {
         const cids = getPlanCategoryIds(p);
+        const migrated = normalizePlanGpxMigration(p);
+        const normLinks = migrated.links;
+        const normDone = Boolean(p.done);
+        const hasDoneOnce = normLinks.length > 0 ? normLinks.some(l => l.done) : normDone;
+        const rawFav = Boolean(p.favorite);
+        if (rawFav && !hasDoneOnce) strippedFavs++;
         return {
         id: p.id || ('mp-' + Math.random().toString(36).slice(2, 10)),
         name: p.name || 'Sin nombre',
@@ -3895,17 +4351,12 @@
         location: p.location || '',
         lat: Number(p.lat),
         lng: Number(p.lng),
-        links: Array.isArray(p.links) ? p.links.map(l => ({
-          url: l.url || '',
-          platform: l.platform || inferPlatform(l.url || ''),
-          label: l.label || '',
-          done: Boolean(l.done)
-        })) : [],
+        links: normLinks,
         comments: Array.isArray(p.comments) ? p.comments : [],
-        gpx: p.gpx || null,
-        favorite: Boolean(p.favorite),
+        gpx: migrated.gpx,
+        favorite: rawFav && hasDoneOnce,
         wantToGo: Boolean(p.wantToGo),
-        done: Boolean(p.done)
+        done: normDone
       };
       });
 
@@ -3928,7 +4379,9 @@
       renderSites();
       renderMapMarkers();
       if (searchedPlace) renderNearbyDrawer();
-      showToast(`✅ ${normalizedPlans.length} montes importados`);
+      showToast(strippedFavs > 0
+        ? `✅ ${normalizedPlans.length} montes importados (${strippedFavs} sin hacer quitados de favoritas)`
+        : `✅ ${normalizedPlans.length} montes importados`);
     } catch (err) {
       console.error(err);
       showToast('❌ Error al leer el JSON');
@@ -4700,8 +5153,8 @@
         altitude: p.altitude || null,
         favorite: isPlanFavorite(p),
         wantToGo: isPlanWantToGo(p),
-        hasGpx: Boolean(p.gpx),
-        gpxKm: p.gpx?.distanceKm || null,
+        hasGpx: hasPlanGpx(p),
+        gpxKm: getPlanGpxEntries(p).map(e => e.gpx.distanceKm).filter(d => typeof d === 'number'),
         platforms: (p.links || []).map(l => l.platform),
         description: p.description || '',
         comments: p.comments || [],
@@ -4911,7 +5364,7 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
       }
 
       if (requireGpx) {
-        if (p.gpx) {
+        if (hasPlanGpx(p)) {
           score += 25;
           matchedReasons.push('Con GPX');
         } else {
@@ -4930,10 +5383,14 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
         }
       }
 
-      if (maxTrackKm !== null && p.gpx && typeof p.gpx.distanceKm === 'number') {
-        if (p.gpx.distanceKm <= maxTrackKm) {
+      const kmTracks = getPlanGpxEntries(p)
+        .map(e => e.gpx.distanceKm)
+        .filter(d => typeof d === 'number');
+      if (maxTrackKm !== null && kmTracks.length > 0) {
+        const minKm = Math.min(...kmTracks);
+        if (minKm <= maxTrackKm) {
           score += 15;
-          matchedReasons.push(`${p.gpx.distanceKm} km track`);
+          matchedReasons.push(`${minKm} km track`);
         } else {
           hardFail = true;
         }
