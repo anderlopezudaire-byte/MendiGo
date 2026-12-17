@@ -1347,6 +1347,121 @@
     }
     .toast.show { opacity: 1; }
 
+
+    /* MULTI-DAY MANUAL ITINERARY & SAVED TRIPS */
+    .multiday-card {
+      border-top: 3px solid var(--primary);
+    }
+    .multiday-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .day-tabs-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .day-tab {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .day-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .day-tab-count {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.22);
+    }
+    .day-tab:not(.active) .day-tab-count {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .day-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .day-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .day-note-input {
+      flex: 1;
+      min-width: 160px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      background: #fff;
+    }
+    .move-btns {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .move-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 10px;
+      line-height: 1.2;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .saved-trip-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .saved-trip-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .saved-trip-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .saved-trip-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
     .empty-state {
       text-align: center; padding: 28px 16px;
       background: #fff; border-radius: var(--radius);
@@ -2013,6 +2128,302 @@
       border: 1.5px dashed var(--primary-border);
       border-radius: var(--radius);
     }
+
+    /* ---- SAVED ITINERARY MAP OVERLAY ---- */
+    .map-pill-btn.itin-active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(11, 59, 43, 0.32);
+    }
+
+    .itin-pin-dimmed {
+      opacity: 0.32;
+      filter: grayscale(0.25);
+    }
+    .itin-pin-highlighted {
+      box-shadow: 0 0 0 3px #ffffff, 0 0 0 5.5px var(--primary), 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+      transform: scale(1.06);
+    }
+
+    .itin-stop-badge-wrap {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .itin-stop-badge {
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1;
+      padding: 3px 6px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.42);
+      white-space: nowrap;
+      letter-spacing: -0.2px;
+    }
+
+    .itin-map-sheet {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 840;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      box-shadow: 0 -4px 24px rgba(15, 23, 42, 0.22);
+      border: 1.5px solid var(--primary-border, #c8d9d0);
+      padding: 11px 12px;
+      max-height: 50%;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .itin-map-sheet.open { display: flex; }
+    .itin-map-sheet.collapsed {
+      max-height: none;
+      gap: 0;
+      padding: 9px 12px;
+    }
+    .itin-map-sheet.collapsed .itin-map-collapsible {
+      display: none !important;
+    }
+
+    .itin-map-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .itin-map-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+    .itin-map-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .itin-map-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .itin-map-head-btns {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .itin-day-pills {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .itin-day-pills::-webkit-scrollbar { display: none; }
+    .itin-day-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .itin-day-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .itin-day-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.15);
+    }
+
+    .itin-map-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .itin-status-banner {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 9px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #c8d9d0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .itin-status-banner.warn {
+      background: var(--warn-light);
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .itin-map-stops-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 175px;
+      padding-right: 2px;
+    }
+    .itin-map-picker-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      padding-right: 2px;
+    }
+    .itin-picker-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .itin-picker-item:active { background: var(--primary-light); }
+
+    .itin-map-stop-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .itin-map-stop-row:active { background: var(--primary-light); }
+    .itin-leg-connector {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 1px 0 1px 16px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .itin-leg-dots {
+      display: inline-block;
+      width: 18px;
+      height: 0;
+      border-top: 3px dotted currentColor;
+      flex-shrink: 0;
+    }
+    .itin-day-divider {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 2px 2px 0;
+    }
+    .itin-map-tooltip {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Buscador y selector desde el mapa en Itinerarios */
+    .itin-route-search-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+    .itin-route-search-row .search-input {
+      padding: 7px 10px;
+      font-size: 12.5px;
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .itin-map-pick-btn {
+      flex-shrink: 0;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary-border);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .itin-map-pick-btn:active {
+      transform: scale(0.97);
+    }
+    .itin-cat-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      vertical-align: middle;
+      flex-shrink: 0;
+      margin-right: 3px;
+    }
+    .custom-pin.imp-selected {
+      box-shadow: 0 0 0 3.5px var(--accent, #b9732f), 0 4px 10px rgba(0, 0, 0, 0.42);
+      transform: scale(1.12);
+    }
+    .custom-pin.imp-unselected {
+      opacity: 0.46;
+    }
+    .imp-pin-order {
+      position: absolute;
+      bottom: -5px;
+      right: -5px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 3px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #fff;
+      z-index: 4;
+    }
   </style>
 </head>
 <body>
@@ -2066,6 +2477,7 @@
         <button class="map-pill-btn" onclick="cycleTileLayer()" id="tile-toggle-btn">🗺️ Topo</button>
         <button class="map-pill-btn" onclick="fitAllPins()">🎯 Centrar</button>
         <button class="map-pill-btn" onclick="toggleAllGpx()" id="gpx-toggle-btn">〰️ GPX</button>
+        <button class="map-pill-btn" onclick="toggleSavedItinMapDrawer()" id="itin-map-btn">🗓️ Itinerarios</button>
       </div>
 
       <!-- Multi-Select Map Filter Panel -->
@@ -2207,6 +2619,68 @@
         <button type="button" class="btn-primary" style="width:100%; padding:10px;" id="rmp-done-btn" onclick="closeRouletteMapPicker(true)">
           🎲 Ir a la Ruleta (0 rutas)
         </button>
+      </div>
+
+      <!-- Itinerary Map Picker Drawer -->
+      <div class="rmp-sheet" id="itin-map-picker-sheet">
+        <div class="nearby-header">
+          <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+            <span class="nearby-title" id="imp-title">🧭 Elegir rutas en el mapa</span>
+            <span class="proposal-badge" id="imp-selected-count">0 paradas</span>
+          </div>
+          <button type="button" class="radius-pill" onclick="closeItinMapPicker(false)">✕ Salir</button>
+        </div>
+
+        <div style="font-size:12px; color:var(--muted);" id="imp-subtitle">
+          Toca encima de cada pin en el mapa para añadirlo o quitarlo del itinerario (en el orden que los pulses).
+        </div>
+
+        <div class="rmp-preview-list" id="imp-preview-list"></div>
+
+        <div class="backup-grid">
+          <button type="button" class="btn-secondary" style="padding:8px; font-size:12px;" onclick="fitAllPins()">🎯 Ver todo</button>
+          <button type="button" class="btn-secondary" style="padding:8px; font-size:12px; color:#a7332e; border-color:#ecc1be; background:var(--danger-light);" onclick="clearItinMapPickerSelection()">🗑️ Vaciar</button>
+        </div>
+
+        <button type="button" class="btn-primary" style="width:100%; padding:10px;" id="imp-done-btn" onclick="closeItinMapPicker(true)">
+          ✓ Volver a Itinerario (0 paradas)
+        </button>
+      </div>
+
+      <!-- Saved Itinerary Map Overlay Drawer -->
+      <div class="itin-map-sheet" id="saved-itin-map-sheet">
+        <div class="itin-map-head">
+          <div class="itin-map-title-wrap">
+            <div class="itin-map-title" id="itin-map-title">🗓️ Itinerarios guardados</div>
+            <div class="itin-map-sub" id="itin-map-sub">Elige uno para trazarlo sobre el mapa</div>
+          </div>
+          <div class="itin-map-head-btns">
+            <button type="button" class="radius-pill" id="itin-map-change-btn" style="display:none;" onclick="openSavedItinSelectorDrawer()">Cambiar</button>
+            <button type="button" class="radius-pill" id="itin-map-collapse-btn" style="display:none;" onclick="toggleSavedItinDrawerCollapse()" title="Plegar/desplegar panel">▾</button>
+            <button type="button" class="radius-pill" onclick="closeSavedItineraryOnMap(true)" title="Cerrar">✕</button>
+          </div>
+        </div>
+
+        <div class="itin-map-collapsible" id="itin-map-picker-body" style="display:none; flex-direction:column; gap:7px;">
+          <div class="itin-map-picker-list" id="itin-map-picker-list"></div>
+        </div>
+
+        <div class="itin-map-collapsible" id="itin-map-viewer-body" style="display:none; flex-direction:column; gap:7px;">
+          <div class="itin-day-pills" id="itin-map-day-pills"></div>
+
+          <div class="itin-map-controls">
+            <button type="button" class="radius-pill active" id="itin-map-join-days-btn" onclick="toggleJoinDaysOnMap()">🔗 Unir días</button>
+            <button type="button" class="radius-pill" onclick="fitActiveSavedItineraryOnMap()">🎯 Encuadrar</button>
+            <button type="button" class="radius-pill" id="itin-map-gmaps-btn" onclick="openActiveMapItineraryInGoogleMaps()">🧭 Maps</button>
+            <button type="button" class="radius-pill" id="itin-map-retry-btn" style="display:none; background:var(--warn-light); color:#92400e; border-color:#fcd34d;" onclick="retryRoadRoutingOnMap()">↻ Reintentar</button>
+          </div>
+
+          <div class="itin-status-banner" id="itin-map-status-banner">
+            <span id="itin-map-status-text">Preparando recorrido…</span>
+          </div>
+
+          <div class="itin-map-stops-list" id="itin-map-stops-list"></div>
+        </div>
       </div>
 
     </section>
@@ -2423,6 +2897,11 @@
           </div>
           <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Carga una opción de arriba o añade paradas manualmente para ordenarlas y abrir en Google Maps.</p>
 
+          <div class="itin-route-search-row">
+            <input type="text" class="search-input" id="itin-route-search" placeholder="🔎 Filtrar ruta por nombre..." oninput="renderItineraryRouteSelectOptions()" />
+            <button type="button" class="itin-map-pick-btn" onclick="openItinMapPicker('active')">🗺️ Elegir en mapa</button>
+          </div>
+
           <div style="display:flex; gap:6px; margin-bottom:10px;">
             <select id="itin-select" style="flex:1; padding:9px; border-radius:10px; border:1px solid var(--border); font-size:13.5px;"></select>
             <button class="btn-primary" onclick="addToItinerary()">+ Añadir</button>
@@ -2435,6 +2914,74 @@
             <button class="btn-secondary" onclick="optimizeItinerary()">⚡ Ordenar por cercanía</button>
             <button class="btn-primary" onclick="openItineraryInMaps()">🗺️ Abrir en Maps</button>
           </div>
+        </div>
+
+        <!-- D. MANUAL MULTI-DAY ITINERARY BUILDER & SAVER -->
+        <div class="card multiday-card" id="multiday-builder-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+            <h3 style="font-size:16px; font-weight:800;">🗓️ Itinerario a Mano (Varios Días)</h3>
+            <button type="button" class="radius-pill" onclick="resetMultiDayDraft()" style="color:#a7332e; border-color:#ecc1be; background:var(--danger-light);">Nuevo borrador</button>
+          </div>
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Crea un itinerario de varios días a mano, reparte tus rutas por día y guárdalo para consultarlo o cargarlo cuando quieras.</p>
+
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="multiday-title-input">Nombre del itinerario</label>
+              <input id="multiday-title-input" type="text" placeholder="Ej: Puente Pirineos 3 días" oninput="updateMultiDayTitle(this.value)" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="multiday-days-count">Días del itinerario</label>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <input id="multiday-days-count" type="number" min="1" max="30" value="2" style="width:76px; text-align:center; font-weight:800;" onchange="setMultiDayCount(this.value)" />
+                <button type="button" class="btn-secondary" style="padding:8px 10px; font-size:12px;" onclick="addMultiDay()">+ Día</button>
+                <button type="button" class="btn-secondary" style="padding:8px 10px; font-size:12px;" onclick="removeLastMultiDay()">- Día</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-tabs-bar" id="multiday-tabs"></div>
+
+          <div class="day-panel" id="multiday-active-day-panel">
+            <div class="day-panel-head">
+              <div id="multiday-day-heading" style="font-size:13.5px; font-weight:800; color:var(--primary);">Día 1</div>
+              <input id="multiday-day-note" class="day-note-input" type="text" placeholder="Nota del día (ej: dormir en refugio, madrugar...)" oninput="updateActiveDayNote(this.value)" />
+            </div>
+
+            <div class="itin-route-search-row">
+              <input type="text" class="search-input" id="multiday-route-search" placeholder="🔎 Filtrar ruta por nombre..." oninput="renderMultiDayRouteSelectOptions()" />
+              <button type="button" class="itin-map-pick-btn" onclick="openItinMapPicker('multiday')">🗺️ Elegir en mapa</button>
+            </div>
+
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+              <select id="multiday-route-select" style="flex:1; padding:8px; border-radius:10px; border:1px solid var(--border); font-size:13px; background:#fff;"></select>
+              <button type="button" class="btn-primary" style="padding:8px 12px; font-size:12.5px;" onclick="addRouteToActiveDay()">+ Al día</button>
+            </div>
+
+            <div id="multiday-day-stops" style="display:flex; flex-direction:column; gap:6px;"></div>
+            <div id="multiday-day-summary" style="font-size:11.5px; font-weight:700; color:var(--muted); margin-top:6px;"></div>
+          </div>
+
+          <div id="multiday-total-summary" style="font-size:12.5px; font-weight:800; color:var(--primary); margin-bottom:8px;"></div>
+
+          <div class="backup-grid" style="margin-bottom:8px;">
+            <button type="button" class="btn-secondary" onclick="optimizeActiveDay()">⚡ Ordenar día por cercanía</button>
+            <button type="button" class="btn-secondary" onclick="openActiveDayInMaps()">🗺️ Ver día en Maps</button>
+          </div>
+
+          <div class="backup-grid">
+            <button type="button" class="btn-secondary" onclick="importActiveItineraryToDay()">📥 Traer "Itinerario Activo" al día</button>
+            <button type="button" class="btn-primary" onclick="saveMultiDayItinerary()">💾 Guardar itinerario</button>
+          </div>
+        </div>
+
+        <!-- E. SAVED MULTI-DAY ITINERARIES -->
+        <div class="card" id="saved-itineraries-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+            <h3 style="font-size:16px; font-weight:800;">📚 Itinerarios Guardados</h3>
+            <span id="saved-itineraries-count" style="font-size:11.5px; font-weight:800; color:var(--primary);">0 guardados</span>
+          </div>
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Tus itinerarios de varios días guardados localmente y en tus copias de seguridad JSON.</p>
+          <div id="saved-itineraries-list" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
 
       </div>
@@ -2755,7 +3302,8 @@
       geminiApiKey: ''
     },
     categories: [...DEFAULT_CATEGORIES],
-    plans: []
+    plans: [],
+    savedItineraries: []
   };
 
   function getMultiCategoryColor() {
@@ -2802,7 +3350,27 @@
   let currentTileKey = state.settings.defaultTile || 'topo';
   let markersLayer = null;
   let gpxLayer = null;
+  let savedItinLayer = null;
   let showAllGpx = true;
+
+  // Saved itinerary map overlay & road routing state
+  const ITIN_DAY_COLORS = [
+    '#1d4ed8', '#d97706', '#be123c', '#6d28d9', '#047857',
+    '#c2410c', '#0369a1', '#a21caf', '#4d7c0f', '#0f766e'
+  ];
+  const ITIN_TRANSFER_COLOR = '#334155';
+  const ROAD_CACHE_STORAGE_KEY = 'mendigo_road_cache_v1';
+  const ROAD_CACHE_MAX_ENTRIES = 60;
+  let savedItinMapDrawerOpen = false;
+  let activeMapItineraryId = null;
+  let activeMapItinDayFilter = 'all'; // 'all' or 0-based dayIdx
+  let activeMapItinJoinDays = true;
+  let activeMapItinCollapsed = false;
+  let itinMapRenderSeq = 0;
+  let roadLegCache = loadRoadLegCache();
+  let lastItinLegResults = []; // { from, to, dayIdx, stopIdx, toDayIdx, toStopIdx, isTransfer, color, result }
+  let lastItinMissingCount = 0;
+  let itinRoutingInProgress = false;
 
   // Map multi-select filters
   let mapMarkersById = {};
@@ -2960,6 +3528,74 @@
   let itineraryIds = [];
   let autoItinCount = 3;
 
+  // Itinerary Map Picker state
+  let itinMapPickerActive = false;
+  let itinMapPickerTarget = 'active'; // 'active' | 'multiday'
+
+  function getPlanCategoryEmojiText(plan) {
+    const allCats = getAllCategories();
+    const cats = getPlanCategoryIds(plan)
+      .map(cid => allCats.find(c => c.id === cid))
+      .filter(Boolean);
+    if (cats.length > 1) {
+      const iconSetting = getMultiCategoryIconSetting();
+      return (iconSetting && iconSetting !== DEFAULT_MULTI_CAT_ICON)
+        ? iconSetting
+        : cats.map(c => c.emoji || '⛰️').join('');
+    }
+    return (cats[0] && cats[0].emoji) || DEFAULT_CATEGORIES[0].emoji || '⛰️';
+  }
+
+  function getPlanCategoryEmojiHtml(plan, px = 15) {
+    const allCats = getAllCategories();
+    const cats = getPlanCategoryIds(plan)
+      .map(cid => allCats.find(c => c.id === cid))
+      .filter(Boolean);
+    if (cats.length > 1) {
+      return `<span class="itin-cat-ico">${getMultiCategoryIconHtml(px)}</span>`;
+    }
+    const emoji = (cats[0] && cats[0].emoji) || DEFAULT_CATEGORIES[0].emoji || '⛰️';
+    return `<span class="itin-cat-ico" style="font-size:${px}px;">${escapeHtml(emoji)}</span>`;
+  }
+
+  function filterPlansByRouteQuery(rawQuery) {
+    const q = normalizeText((rawQuery || '').trim());
+    if (!q) return state.plans; // Sin texto: lógica y orden originales intactos
+    return state.plans.filter(p => normalizeText(p.name || '').includes(q));
+  }
+
+  function renderSelectOptionsWithFilter(selectEl, searchInputId) {
+    if (!selectEl) return;
+    const prevVal = selectEl.value;
+    const q = document.getElementById(searchInputId)?.value || '';
+    const list = filterPlansByRouteQuery(q);
+
+    if (state.plans.length === 0) {
+      selectEl.innerHTML = `<option value="">Sin rutas guardadas aún</option>`;
+      return;
+    }
+    if (list.length === 0) {
+      selectEl.innerHTML = `<option value="">Sin coincidencias para "${escapeHtml(q.trim())}"</option>`;
+      return;
+    }
+
+    selectEl.innerHTML = list.map(p =>
+      `<option value="${escapeHtml(p.id)}">${escapeHtml(getPlanCategoryEmojiText(p))} ${escapeHtml(p.name)}</option>`
+    ).join('');
+
+    if (prevVal && list.some(p => p.id === prevVal)) {
+      selectEl.value = prevVal;
+    }
+  }
+
+  function renderItineraryRouteSelectOptions() {
+    renderSelectOptionsWithFilter(document.getElementById('itin-select'), 'itin-route-search');
+  }
+
+  function renderMultiDayRouteSelectOptions() {
+    renderSelectOptionsWithFilter(document.getElementById('multiday-route-select'), 'multiday-route-search');
+  }
+
   function normalizeCategoriesWithColors(cats) {
     if (!Array.isArray(cats) || !cats.length) {
       return JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
@@ -2991,7 +3627,8 @@
                   ? { ...norm, favorite: false }
                   : norm;
               })
-            : []
+            : [],
+          savedItineraries: Array.isArray(parsed.savedItineraries) ? parsed.savedItineraries : []
         };
       }
     } catch (e) {
@@ -3083,7 +3720,7 @@
 
     const emptyBanner = document.getElementById('map-empty-banner');
     if (emptyBanner) {
-      emptyBanner.style.display = (total === 0 && !searchedPlace && !rouletteMapPickerActive) ? 'block' : 'none';
+      emptyBanner.style.display = (total === 0 && !searchedPlace && !rouletteMapPickerActive && !itinMapPickerActive) ? 'block' : 'none';
     }
   }
 
@@ -3268,9 +3905,10 @@
 
     markersLayer = L.layerGroup().addTo(map);
     gpxLayer = L.layerGroup().addTo(map);
+    savedItinLayer = L.layerGroup().addTo(map);
 
     map.on('contextmenu', (e) => {
-      if (rouletteMapPickerActive) return;
+      if (rouletteMapPickerActive || itinMapPickerActive) return;
       openPlanModal(null, e.latlng.lat, e.latlng.lng);
     });
 
@@ -3361,16 +3999,26 @@
       const inRadiusPreview = rouletteMapPickerActive && roulettePickerSubMode === 'radius' && rouletteRadiusCenter &&
         haversineKm(rouletteRadiusCenter.lat, rouletteRadiusCenter.lng, plan.lat, plan.lng) <= rouletteRadiusKm;
 
+      const itinOrderIdx = itinMapPickerActive ? getItinMapPickerIdsRef().indexOf(plan.id) : -1;
+      const inItinPicker = itinOrderIdx !== -1;
+
+      const activeTripPlanIds = activeMapItineraryId ? getVisibleActiveItineraryPlanIds() : null;
+      const inActiveItin = Boolean(activeTripPlanIds && activeTripPlanIds.has(plan.id));
+
       let extraPinClass = '';
       if (rouletteMapPickerActive) {
         if (inRoulette) extraPinClass = 'rmp-selected';
         else if (inRadiusPreview) extraPinClass = 'rmp-in-radius';
         else extraPinClass = 'rmp-unselected';
+      } else if (itinMapPickerActive) {
+        extraPinClass = inItinPicker ? 'imp-selected' : 'imp-unselected';
+      } else if (activeMapItineraryId) {
+        extraPinClass = inActiveItin ? 'itin-pin-highlighted' : 'itin-pin-dimmed';
       }
 
       const borderWidth = Math.max(3, Math.round(size * 0.14));
       const totalOuterSize = size + borderWidth * 2;
-      const pinShadowStyle = !rouletteMapPickerActive
+      const pinShadowStyle = (!rouletteMapPickerActive && !itinMapPickerActive && !activeMapItineraryId)
         ? `box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.88), 0 0 0 1.5px rgba(15,23,42,0.35), 0 3px 8px rgba(0,0,0,0.42);`
         : `box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.88);`;
       const labelStatusStyle = `style="border: 1.5px solid ${statusColor};"`;
@@ -3388,6 +4036,7 @@
             ${isWant ? `<span class="pin-flag-badge pin-flag-want" style="font-size:${flagFontPx}px;" title="Quiero ir">💥</span>` : ''}
             ${extraCatsCount > 0 ? `<span class="pin-multi-badge">+${extraCatsCount}</span>` : ''}
             ${inRoulette ? `<span class="rmp-pin-check">✓</span>` : ''}
+            ${inItinPicker ? `<span class="imp-pin-order">${itinOrderIdx + 1}</span>` : ''}
           </div>
           ${showLabels ? `<div class="pin-label-tag" ${labelStatusStyle}>${escapeHtml(plan.name)}</div>` : ''}
         </div>
@@ -3400,12 +4049,17 @@
         iconAnchor: [totalOuterSize / 2, totalOuterSize / 2]
       });
 
-      const marker = L.marker([plan.lat, plan.lng], { icon });
+      const marker = L.marker([plan.lat, plan.lng], inItinPicker ? { icon, zIndexOffset: 500 } : { icon });
 
       if (rouletteMapPickerActive) {
         marker.on('click', (e) => {
           L.DomEvent.stopPropagation(e);
           togglePlanInRouletteFromMap(plan.id);
+        });
+      } else if (itinMapPickerActive) {
+        marker.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          togglePlanInItinFromMap(plan.id);
         });
       } else {
         const linksCount = (plan.links || []).length;
@@ -3575,6 +4229,16 @@
       return;
     }
 
+    if (itinMapPickerActive) {
+      map.flyTo([place.lat, place.lng], 11);
+      return;
+    }
+
+    if (savedItinMapDrawerOpen) {
+      const itinSheet = document.getElementById('saved-itin-map-sheet');
+      if (itinSheet) itinSheet.classList.remove('open');
+      savedItinMapDrawerOpen = false;
+    }
     searchedPlace = place;
     drawSearchedPlaceOnMap();
     renderNearbyDrawer();
@@ -4153,6 +4817,7 @@
     saveState();
     renderSites();
     renderMapMarkers();
+    if (activeMapItineraryId) renderSavedItineraryOnMap(false, false);
     showToast('Sitio eliminado');
   }
 
@@ -4875,6 +5540,7 @@
     renderMapMarkers();
     renderSites();
     if (searchedPlace) renderNearbyDrawer();
+    if (activeMapItineraryId) renderSavedItineraryOnMap(false, false);
     renderRouletteControls();
     if (typeof drawWheel === 'function') drawWheel();
     showToast(droppedFav ? '✅ Sitio guardado (quitada de favoritas: sin rutas hechas)' : '✅ Sitio guardado');
@@ -4941,7 +5607,8 @@
       exportedAt: new Date().toISOString(),
       settings: state.settings,
       categories: state.categories,
-      plans: state.plans
+      plans: state.plans,
+      savedItineraries: Array.isArray(state.savedItineraries) ? state.savedItineraries : []
     }, null, 2);
   }
 
@@ -5049,7 +5716,19 @@
         if (data.settings) {
           state.settings = { ...state.settings, ...data.settings };
         }
+        if (Array.isArray(data.savedItineraries)) {
+          state.savedItineraries = normalizeSavedItineraries(data.savedItineraries);
+        }
       } else {
+        if (Array.isArray(data.savedItineraries)) {
+          const existingTripIds = new Set((state.savedItineraries || []).map(t => t.id));
+          normalizeSavedItineraries(data.savedItineraries).forEach(t => {
+            if (!existingTripIds.has(t.id)) {
+              state.savedItineraries = state.savedItineraries || [];
+              state.savedItineraries.push(t);
+            }
+          });
+        }
         const existingIds = new Set(state.plans.map(x => x.id));
         normalizedPlans.forEach(np => {
           if (!existingIds.has(np.id)) state.plans.push(np);
@@ -5060,6 +5739,14 @@
       renderSites();
       renderMapMarkers();
       if (searchedPlace) renderNearbyDrawer();
+      renderSavedItineraries();
+      if (activeMapItineraryId) {
+        const stillExists = normalizeSavedItineraries(state.savedItineraries).some(t => t.id === activeMapItineraryId);
+        if (stillExists) renderSavedItineraryOnMap(false, false);
+        else closeSavedItineraryOnMap(false);
+      } else if (savedItinMapDrawerOpen) {
+        renderSavedItinPickerList();
+      }
       showToast(strippedFavs > 0
         ? `✅ ${normalizedPlans.length} montes importados (${strippedFavs} sin hacer quitados de favoritas)`
         : `✅ ${normalizedPlans.length} montes importados`);
@@ -5257,10 +5944,12 @@
   }
 
   function openRouletteMapPicker(mode = 'tap') {
+    if (itinMapPickerActive) closeItinMapPicker(false);
     rouletteMapPickerActive = true;
     roulettePickerSubMode = mode;
     switchTab('map');
 
+    closeSavedItineraryOnMap(false);
     document.getElementById('nearby-sheet').classList.remove('open');
     document.getElementById('map-empty-banner').style.display = 'none';
     document.getElementById('roulette-map-picker-sheet').classList.add('open');
@@ -5289,6 +5978,128 @@
       switchTab('roulette');
       showToast(`🎲 ${getRoulettePool().length} rutas listas en la ruleta`);
     }
+  }
+
+  function getItinMapPickerIdsRef() {
+    if (itinMapPickerTarget === 'multiday') {
+      const dayObj = multiDayDraft.days[multiDayDraft.activeDayIdx];
+      return dayObj ? dayObj.routeIds : [];
+    }
+    return itineraryIds;
+  }
+
+  function openItinMapPicker(target = 'active') {
+    if (state.plans.length === 0) {
+      showToast('Aún no tienes rutas guardadas');
+      return;
+    }
+    itinMapPickerTarget = target === 'multiday' ? 'multiday' : 'active';
+    itinMapPickerActive = true;
+
+    if (rouletteMapPickerActive) closeRouletteMapPicker(false);
+    closeSavedItineraryOnMap(false);
+    document.getElementById('nearby-sheet').classList.remove('open');
+    document.getElementById('map-filter-panel').classList.remove('open');
+    document.getElementById('map-empty-banner').style.display = 'none';
+
+    switchTab('map');
+    document.getElementById('itin-map-picker-sheet').classList.add('open');
+
+    setTimeout(() => {
+      if (map) map.invalidateSize();
+      renderMapMarkers();
+      updateItinMapPickerUI();
+      if (state.plans.length > 0) fitAllPins();
+    }, 80);
+  }
+
+  function closeItinMapPicker(returnToItinerary = false) {
+    itinMapPickerActive = false;
+    const sheet = document.getElementById('itin-map-picker-sheet');
+    if (sheet) sheet.classList.remove('open');
+
+    renderMapMarkers();
+    updateHeaderStats();
+    if (searchedPlace) renderNearbyDrawer();
+
+    if (returnToItinerary) {
+      switchTab('itinerary');
+      renderItinerary();
+      renderMultiDayBuilder();
+      const targetId = itinMapPickerTarget === 'multiday' ? 'multiday-active-day-panel' : 'itin-stops';
+      setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 90);
+      const count = getItinMapPickerIdsRef().length;
+      showToast(itinMapPickerTarget === 'multiday'
+        ? `🗓️ Día ${multiDayDraft.activeDayIdx + 1}: ${count} ${count === 1 ? 'parada' : 'paradas'}`
+        : `🧭 Itinerario activo: ${count} ${count === 1 ? 'parada' : 'paradas'}`);
+    }
+  }
+
+  function togglePlanInItinFromMap(planId) {
+    const plan = state.plans.find(p => p.id === planId);
+    if (!plan) return;
+    const ids = getItinMapPickerIdsRef();
+    const idx = ids.indexOf(planId);
+    if (idx !== -1) {
+      ids.splice(idx, 1);
+      showToast(`➖ Quitada: ${plan.name}`);
+    } else {
+      ids.push(planId);
+      showToast(`✅ Parada ${ids.length}: ${plan.name}`);
+    }
+    renderMapMarkers();
+    updateItinMapPickerUI();
+  }
+
+  function clearItinMapPickerSelection() {
+    const ids = getItinMapPickerIdsRef();
+    if (ids.length === 0) return;
+    ids.length = 0;
+    renderMapMarkers();
+    updateItinMapPickerUI();
+    showToast('Lista de paradas vaciada');
+  }
+
+  function updateItinMapPickerUI() {
+    const ids = getItinMapPickerIdsRef();
+    const stops = ids.map(id => state.plans.find(p => p.id === id)).filter(Boolean);
+    const titleEl = document.getElementById('imp-title');
+    const badgeEl = document.getElementById('imp-selected-count');
+    const previewEl = document.getElementById('imp-preview-list');
+    const doneBtn = document.getElementById('imp-done-btn');
+
+    if (titleEl) {
+      titleEl.textContent = itinMapPickerTarget === 'multiday'
+        ? `🗓️ Añadir al Día ${multiDayDraft.activeDayIdx + 1}`
+        : '🧭 Elegir paradas (Activo)';
+    }
+    const labelCount = `${stops.length} ${stops.length === 1 ? 'parada' : 'paradas'}`;
+    if (badgeEl) badgeEl.textContent = labelCount;
+    if (doneBtn) {
+      doneBtn.textContent = itinMapPickerTarget === 'multiday'
+        ? `✓ Volver al Día ${multiDayDraft.activeDayIdx + 1} (${labelCount})`
+        : `✓ Volver a Itinerario (${labelCount})`;
+    }
+
+    if (!previewEl) return;
+    if (stops.length === 0) {
+      previewEl.innerHTML = `<div style="font-size:12px; color:var(--muted); text-align:center; padding:8px;">Toca los pines del mapa para añadir rutas aquí.</div>`;
+      return;
+    }
+
+    previewEl.innerHTML = stops.map((p, i) => `
+      <div class="nearby-item" style="padding:5px 8px;">
+        <div class="nearby-item-left" style="display:flex; align-items:center; gap:6px;">
+          <span class="itin-num" style="width:20px; height:20px; font-size:10.5px;">${i + 1}</span>
+          <span style="font-weight:700; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            ${getPlanCategoryEmojiHtml(p, 13)}${escapeHtml(p.name)}
+          </span>
+        </div>
+        <button type="button" class="radius-pill" style="color:#a7332e; border-color:#ecc1be; background:var(--danger-light); padding:2px 7px;" onclick="togglePlanInItinFromMap('${escapeHtml(p.id)}')">✕</button>
+      </div>
+    `).join('');
   }
 
   function setRoulettePickerSubMode(mode) {
@@ -5612,7 +6423,7 @@
     if (geoPlans.length > 0) {
       html += `<optgroup label="Empezando cerca de...">`;
       geoPlans.forEach(p => {
-        html += `<option value="plan:${p.id}">📍 ${escapeHtml(p.name)}</option>`;
+        html += `<option value="plan:${escapeHtml(p.id)}">${escapeHtml(getPlanCategoryEmojiText(p))} ${escapeHtml(p.name)}</option>`;
       });
       html += `</optgroup>`;
     }
@@ -5748,7 +6559,7 @@
       return `
         <div style="font-size:12.5px; display:flex; align-items:center; gap:6px;">
           <span style="font-weight:800; color:var(--primary); min-width:16px;">${i + 1}.</span>
-          <span>${dot} <b>${escapeHtml(s.name)}</b> ${getPlanFlagMarksHtml(s)}${s.altitude ? ` (${s.altitude}m)` : ''}<span style="color:var(--muted); font-size:11px;">${leg}</span></span>
+          <span>${dot} ${getPlanCategoryEmojiHtml(s, 14)}<b>${escapeHtml(s.name)}</b> ${getPlanFlagMarksHtml(s)}${s.altitude ? ` (${s.altitude}m)` : ''}<span style="color:var(--muted); font-size:11px;">${leg}</span></span>
         </div>
       `;
     }).join('');
@@ -6167,10 +6978,7 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
   function renderItinerary() {
     populateAutoItinAnchors();
 
-    const sel = document.getElementById('itin-select');
-    sel.innerHTML = state.plans.map(p =>
-      `<option value="${p.id}">${escapeHtml(p.name)}</option>`
-    ).join('');
+    renderItineraryRouteSelectOptions();
 
     const stopsBox = document.getElementById('itin-stops');
     const validStops = itineraryIds.map(id => state.plans.find(p => p.id === id)).filter(Boolean);
@@ -6178,6 +6986,8 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
     if (validStops.length === 0) {
       stopsBox.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:12px;">Añade 2 o más montes arriba o manualmente para armar tu escapada.</div>`;
       document.getElementById('itin-summary').textContent = '';
+      renderMultiDayBuilder();
+      renderSavedItineraries();
       return;
     }
 
@@ -6193,7 +7003,7 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
         <div class="itin-stop">
           <div class="itin-num">${idx + 1}</div>
           <div style="flex:1; min-width:0;">
-            <div style="font-weight:800; font-size:13.5px;">${escapeHtml(p.name)}</div>
+            <div style="font-weight:800; font-size:13.5px; display:flex; align-items:center; gap:2px;">${getPlanCategoryEmojiHtml(p, 15)}<span>${escapeHtml(p.name)}</span></div>
             <div style="font-size:11.5px; color:var(--muted);">${legText}</div>
           </div>
           <button onclick="removeFromItinerary(${idx})" style="border:none;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:6px 9px;cursor:pointer;">✕</button>
@@ -6203,11 +7013,491 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
 
     document.getElementById('itin-summary').textContent =
       validStops.length > 1 ? `Distancia total entre paradas: ${totalKm.toFixed(1)} km` : '';
+
+    renderMultiDayBuilder();
+    renderSavedItineraries();
   }
+
+  /* ---- MULTI-DAY MANUAL ITINERARY BUILDER & SAVED TRIPS ---- */
+  function createEmptyDay(dayIndex) {
+    return {
+      day: dayIndex,
+      note: '',
+      routeIds: []
+    };
+  }
+
+  function createEmptyMultiDayDraft() {
+    return {
+      editingId: null,
+      title: '',
+      activeDayIdx: 0,
+      days: [createEmptyDay(1), createEmptyDay(2)]
+    };
+  }
+
+  let multiDayDraft = createEmptyMultiDayDraft();
+
+  function normalizeSavedItineraries(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    return rawList
+      .filter(item => item && typeof item === 'object')
+      .map((item, idx) => {
+        const rawDays = Array.isArray(item.days) ? item.days : [];
+        const normDays = (rawDays.length > 0 ? rawDays : [createEmptyDay(1)]).map((d, dIdx) => ({
+          day: Number(d && d.day) || (dIdx + 1),
+          note: (d && d.note) ? String(d.note) : '',
+          routeIds: Array.isArray(d && d.routeIds) ? d.routeIds.map(String) : []
+        }));
+        return {
+          id: item.id ? String(item.id) : ('trip-' + Date.now() + '-' + idx),
+          title: (item.title && String(item.title).trim()) ? String(item.title).trim() : `Itinerario ${normDays.length} días`,
+          createdAt: item.createdAt || new Date().toISOString(),
+          updatedAt: item.updatedAt || new Date().toISOString(),
+          days: normDays
+        };
+      });
+  }
+
+  function renumberDraftDays() {
+    multiDayDraft.days.forEach((d, idx) => {
+      d.day = idx + 1;
+    });
+    if (multiDayDraft.activeDayIdx >= multiDayDraft.days.length) {
+      multiDayDraft.activeDayIdx = Math.max(0, multiDayDraft.days.length - 1);
+    }
+  }
+
+  function updateMultiDayTitle(val) {
+    multiDayDraft.title = val;
+  }
+
+  function setMultiDayCount(val) {
+    let target = parseInt(val, 10);
+    if (isNaN(target) || target < 1) target = 1;
+    if (target > 30) target = 30;
+    while (multiDayDraft.days.length < target) {
+      multiDayDraft.days.push(createEmptyDay(multiDayDraft.days.length + 1));
+    }
+    while (multiDayDraft.days.length > target) {
+      multiDayDraft.days.pop();
+    }
+    renumberDraftDays();
+    renderMultiDayBuilder();
+  }
+
+  function addMultiDay() {
+    if (multiDayDraft.days.length >= 30) {
+      showToast('Máximo 30 días por itinerario');
+      return;
+    }
+    multiDayDraft.days.push(createEmptyDay(multiDayDraft.days.length + 1));
+    multiDayDraft.activeDayIdx = multiDayDraft.days.length - 1;
+    renumberDraftDays();
+    renderMultiDayBuilder();
+  }
+
+  function removeLastMultiDay() {
+    if (multiDayDraft.days.length <= 1) {
+      showToast('Debe haber al menos 1 día');
+      return;
+    }
+    const removed = multiDayDraft.days.pop();
+    if (Array.isArray(removed.routeIds) && removed.routeIds.length > 0) {
+      const lastDay = multiDayDraft.days[multiDayDraft.days.length - 1];
+      removed.routeIds.forEach(rid => {
+        if (!lastDay.routeIds.includes(rid)) lastDay.routeIds.push(rid);
+      });
+      showToast('Rutas del último día movidas al día anterior');
+    }
+    renumberDraftDays();
+    renderMultiDayBuilder();
+  }
+
+  function selectMultiDay(dayIdx) {
+    if (dayIdx < 0 || dayIdx >= multiDayDraft.days.length) return;
+    multiDayDraft.activeDayIdx = dayIdx;
+    renderMultiDayBuilder();
+  }
+
+  function updateActiveDayNote(noteVal) {
+    const dayObj = multiDayDraft.days[multiDayDraft.activeDayIdx];
+    if (dayObj) dayObj.note = noteVal;
+  }
+
+  function addRouteToActiveDay() {
+    const sel = document.getElementById('multiday-route-select');
+    if (!sel || !sel.value) {
+      showToast('No hay rutas disponibles para añadir');
+      return;
+    }
+    const routeId = sel.value;
+    const dayObj = multiDayDraft.days[multiDayDraft.activeDayIdx];
+    if (!dayObj) return;
+    if (dayObj.routeIds.includes(routeId)) {
+      showToast('Esa ruta ya está en este día');
+      return;
+    }
+    dayObj.routeIds.push(routeId);
+    renderMultiDayBuilder();
+  }
+
+  function removeRouteFromActiveDay(stopIdx) {
+    const dayObj = multiDayDraft.days[multiDayDraft.activeDayIdx];
+    if (!dayObj) return;
+    dayObj.routeIds.splice(stopIdx, 1);
+    renderMultiDayBuilder();
+  }
+
+  function moveRouteInActiveDay(stopIdx, delta) {
+    const dayObj = multiDayDraft.days[multiDayDraft.activeDayIdx];
+    if (!dayObj) return;
+    const targetIdx = stopIdx + delta;
+    if (targetIdx < 0 || targetIdx >= dayObj.routeIds.length) return;
+    const temp = dayObj.routeIds[stopIdx];
+    dayObj.routeIds[stopIdx] = dayObj.routeIds[targetIdx];
+    dayObj.routeIds[targetIdx] = temp;
+    renderMultiDayBuilder();
+  }
+
+  function moveRouteToDay(stopIdx, targetDayIdx) {
+    const srcDay = multiDayDraft.days[multiDayDraft.activeDayIdx];
+    const dstDay = multiDayDraft.days[targetDayIdx];
+    if (!srcDay || !dstDay || srcDay === dstDay) return;
+    const [routeId] = srcDay.routeIds.splice(stopIdx, 1);
+    if (routeId && !dstDay.routeIds.includes(routeId)) {
+      dstDay.routeIds.push(routeId);
+    }
+    multiDayDraft.activeDayIdx = targetDayIdx;
+    renderMultiDayBuilder();
+    showToast(`Movida al Día ${targetDayIdx + 1}`);
+  }
+
+  function optimizeActiveDay() {
+    const dayObj = multiDayDraft.days[multiDayDraft.activeDayIdx];
+    if (!dayObj) return;
+    const stops = dayObj.routeIds.map(id => state.plans.find(p => p.id === id)).filter(Boolean);
+    if (stops.length < 3) {
+      showToast('Añade al menos 3 rutas en el día para ordenar');
+      return;
+    }
+    const ordered = [stops[0]];
+    const remaining = stops.slice(1);
+    while (remaining.length > 0) {
+      const last = ordered[ordered.length - 1];
+      let bestIdx = 0, bestDist = Infinity;
+      remaining.forEach((cand, i) => {
+        const d = haversineKm(last.lat, last.lng, cand.lat, cand.lng);
+        if (d < bestDist) { bestDist = d; bestIdx = i; }
+      });
+      ordered.push(remaining.splice(bestIdx, 1)[0]);
+    }
+    dayObj.routeIds = ordered.map(p => p.id);
+    renderMultiDayBuilder();
+    showToast(`⚡ Día ${multiDayDraft.activeDayIdx + 1} ordenado por cercanía`);
+  }
+
+  function openActiveDayInMaps() {
+    const dayObj = multiDayDraft.days[multiDayDraft.activeDayIdx];
+    if (!dayObj) return;
+    const stops = dayObj.routeIds.map(id => state.plans.find(p => p.id === id)).filter(Boolean);
+    if (stops.length === 0) {
+      showToast('Añade rutas a este día primero');
+      return;
+    }
+    const coords = stops.map(p => `${p.lat},${p.lng}`).join('/');
+    window.open(`https://www.google.com/maps/dir/${coords}`, '_blank');
+  }
+
+  function importActiveItineraryToDay() {
+    if (!Array.isArray(itineraryIds) || itineraryIds.length === 0) {
+      showToast('El "Itinerario Activo" está vacío');
+      return;
+    }
+    const dayObj = multiDayDraft.days[multiDayDraft.activeDayIdx];
+    if (!dayObj) return;
+    let added = 0;
+    itineraryIds.forEach(id => {
+      if (state.plans.some(p => p.id === id) && !dayObj.routeIds.includes(id)) {
+        dayObj.routeIds.push(id);
+        added++;
+      }
+    });
+    renderMultiDayBuilder();
+    showToast(added > 0 ? `📥 ${added} ruta(s) añadidas al Día ${multiDayDraft.activeDayIdx + 1}` : 'Esas rutas ya estaban en el día');
+  }
+
+  function resetMultiDayDraft() {
+    multiDayDraft = createEmptyMultiDayDraft();
+    renderMultiDayBuilder();
+    showToast('Nuevo borrador de varios días listo');
+  }
+
+  function computeDayStats(dayObj) {
+    const stops = (dayObj.routeIds || []).map(id => state.plans.find(p => p.id === id)).filter(Boolean);
+    let km = 0;
+    for (let i = 1; i < stops.length; i++) {
+      km += haversineKm(stops[i - 1].lat, stops[i - 1].lng, stops[i].lat, stops[i].lng);
+    }
+    return { stops, km };
+  }
+
+  function saveMultiDayItinerary() {
+    const titleInput = document.getElementById('multiday-title-input');
+    const rawTitle = (titleInput ? titleInput.value : multiDayDraft.title || '').trim();
+    const totalRoutes = multiDayDraft.days.reduce((acc, d) => acc + d.routeIds.length, 0);
+    if (totalRoutes === 0) {
+      showToast('Añade al menos 1 ruta en algún día antes de guardar');
+      return;
+    }
+    const finalTitle = rawTitle || `Itinerario ${multiDayDraft.days.length} ${multiDayDraft.days.length === 1 ? 'día' : 'días'}`;
+    const cleanDays = multiDayDraft.days.map((d, idx) => ({
+      day: idx + 1,
+      note: (d.note || '').trim(),
+      routeIds: [...d.routeIds]
+    }));
+
+    if (!Array.isArray(state.savedItineraries)) {
+      state.savedItineraries = [];
+    }
+
+    const nowIso = new Date().toISOString();
+    if (multiDayDraft.editingId) {
+      const idx = state.savedItineraries.findIndex(t => t.id === multiDayDraft.editingId);
+      if (idx !== -1) {
+        state.savedItineraries[idx] = {
+          ...state.savedItineraries[idx],
+          title: finalTitle,
+          updatedAt: nowIso,
+          days: cleanDays
+        };
+      } else {
+        state.savedItineraries.unshift({
+          id: multiDayDraft.editingId,
+          title: finalTitle,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          days: cleanDays
+        });
+      }
+      showToast(`💾 Itinerario "${finalTitle}" actualizado`);
+    } else {
+      const newTrip = {
+        id: 'trip-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+        title: finalTitle,
+        createdAt: nowIso,
+        updatedAt: nowIso,
+        days: cleanDays
+      };
+      state.savedItineraries.unshift(newTrip);
+      multiDayDraft.editingId = newTrip.id;
+      showToast(`💾 Itinerario "${finalTitle}" guardado`);
+    }
+
+    saveState();
+    renderMultiDayBuilder();
+    renderSavedItineraries();
+    if (activeMapItineraryId && multiDayDraft.editingId === activeMapItineraryId) {
+      renderSavedItineraryOnMap(false, false);
+    }
+  }
+
+  function loadSavedItineraryIntoDraft(tripId) {
+    const list = normalizeSavedItineraries(state.savedItineraries);
+    const trip = list.find(t => t.id === tripId);
+    if (!trip) {
+      showToast('No se encontró el itinerario guardado');
+      return;
+    }
+    multiDayDraft = {
+      editingId: trip.id,
+      title: trip.title,
+      activeDayIdx: 0,
+      days: trip.days.map((d, idx) => ({
+        day: idx + 1,
+        note: d.note || '',
+        routeIds: [...(d.routeIds || [])]
+      }))
+    };
+    renderMultiDayBuilder();
+    document.getElementById('multiday-builder-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast(`✏️ Editando "${trip.title}"`);
+  }
+
+  function loadSavedItineraryIntoActive(tripId) {
+    const list = normalizeSavedItineraries(state.savedItineraries);
+    const trip = list.find(t => t.id === tripId);
+    if (!trip) return;
+    const flattened = [];
+    trip.days.forEach(d => {
+      (d.routeIds || []).forEach(rid => {
+        if (!flattened.includes(rid)) flattened.push(rid);
+      });
+    });
+    itineraryIds = flattened;
+    renderItinerary();
+    document.getElementById('itin-stops').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast(`📥 Cargadas ${flattened.length} rutas de "${trip.title}" en Itinerario Activo`);
+  }
+
+  function deleteSavedItinerary(tripId) {
+    if (!Array.isArray(state.savedItineraries)) return;
+    const target = state.savedItineraries.find(t => t.id === tripId);
+    const label = target ? `"${target.title}"` : 'este itinerario';
+    if (!confirm(`¿Borrar ${label}?`)) return;
+    state.savedItineraries = state.savedItineraries.filter(t => t.id !== tripId);
+    if (multiDayDraft.editingId === tripId) {
+      multiDayDraft.editingId = null;
+    }
+    if (activeMapItineraryId === tripId) {
+      closeSavedItineraryOnMap(false);
+    }
+    saveState();
+    renderMultiDayBuilder();
+    renderSavedItineraries();
+    if (savedItinMapDrawerOpen && !activeMapItineraryId) renderSavedItinPickerList();
+    showToast('🗑️ Itinerario guardado eliminado');
+  }
+
+  function renderMultiDayBuilder() {
+    const titleEl = document.getElementById('multiday-title-input');
+    const countEl = document.getElementById('multiday-days-count');
+    const tabsEl = document.getElementById('multiday-tabs');
+    const headingEl = document.getElementById('multiday-day-heading');
+    const noteEl = document.getElementById('multiday-day-note');
+    const selEl = document.getElementById('multiday-route-select');
+    const stopsEl = document.getElementById('multiday-day-stops');
+    const daySumEl = document.getElementById('multiday-day-summary');
+    const totalSumEl = document.getElementById('multiday-total-summary');
+
+    if (!titleEl || !countEl || !tabsEl || !stopsEl) return;
+
+    renumberDraftDays();
+    if (document.activeElement !== titleEl) {
+      titleEl.value = multiDayDraft.title || '';
+    }
+    countEl.value = multiDayDraft.days.length;
+
+    renderMultiDayRouteSelectOptions();
+
+    tabsEl.innerHTML = multiDayDraft.days.map((d, idx) => {
+      const activeClass = idx === multiDayDraft.activeDayIdx ? 'active' : '';
+      return `
+        <button type="button" class="day-tab ${activeClass}" onclick="selectMultiDay(${idx})">
+          <span>Día ${idx + 1}</span>
+          <span class="day-tab-count">${d.routeIds.length}</span>
+        </button>
+      `;
+    }).join('');
+
+    const activeDay = multiDayDraft.days[multiDayDraft.activeDayIdx];
+    headingEl.textContent = `Día ${multiDayDraft.activeDayIdx + 1} de ${multiDayDraft.days.length}`;
+    if (document.activeElement !== noteEl) {
+      noteEl.value = activeDay.note || '';
+    }
+
+    const { stops, km } = computeDayStats(activeDay);
+    if (stops.length === 0) {
+      stopsEl.innerHTML = `<div style="font-size:12.5px; color:var(--muted); text-align:center; padding:10px;">Sin rutas en el Día ${multiDayDraft.activeDayIdx + 1}. Selecciona una arriba y pulsa "+ Al día".</div>`;
+    } else {
+      const otherDayOptions = multiDayDraft.days
+        .map((_, dIdx) => dIdx !== multiDayDraft.activeDayIdx ? `<option value="${dIdx}">→ D${dIdx + 1}</option>` : '')
+        .join('');
+
+      stopsEl.innerHTML = stops.map((p, sIdx) => {
+        let legText = 'Inicio del día';
+        if (sIdx > 0) {
+          const dKm = haversineKm(stops[sIdx - 1].lat, stops[sIdx - 1].lng, p.lat, p.lng);
+          legText = `+${dKm.toFixed(1)} km en línea recta`;
+        }
+        const moveDaySelect = multiDayDraft.days.length > 1
+          ? `<select aria-label="Mover a otro día" onchange="if(this.value!==''){moveRouteToDay(${sIdx}, Number(this.value)); this.value='';}" style="border:1px solid var(--border); border-radius:7px; padding:4px 5px; font-size:11px; background:#fff; font-weight:700;"><option value="">Día…</option>${otherDayOptions}</select>`
+          : '';
+        return `
+          <div class="itin-stop">
+            <div class="itin-num">${sIdx + 1}</div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:800; font-size:13px; display:flex; align-items:center; gap:2px;">${getPlanCategoryEmojiHtml(p, 14)}<span>${escapeHtml(p.name)}</span></div>
+              <div style="font-size:11px; color:var(--muted);">${legText}</div>
+            </div>
+            <div class="move-btns">
+              <button type="button" class="move-btn" onclick="moveRouteInActiveDay(${sIdx}, -1)" title="Subir">▲</button>
+              <button type="button" class="move-btn" onclick="moveRouteInActiveDay(${sIdx}, 1)" title="Bajar">▼</button>
+            </div>
+            ${moveDaySelect}
+            <button type="button" onclick="removeRouteFromActiveDay(${sIdx})" style="border:none;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:6px 8px;cursor:pointer;font-weight:800;">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    daySumEl.textContent = stops.length > 0
+      ? `Día ${multiDayDraft.activeDayIdx + 1}: ${stops.length} ${stops.length === 1 ? 'ruta' : 'rutas'}${stops.length > 1 ? ` · ${km.toFixed(1)} km entre paradas` : ''}`
+      : '';
+
+    let grandTotalRoutes = 0;
+    let grandTotalKm = 0;
+    multiDayDraft.days.forEach(d => {
+      const st = computeDayStats(d);
+      grandTotalRoutes += st.stops.length;
+      grandTotalKm += st.km;
+    });
+
+    const editBadge = multiDayDraft.editingId ? ' · Editando guardado' : '';
+    totalSumEl.textContent = `Total borrador: ${multiDayDraft.days.length} ${multiDayDraft.days.length === 1 ? 'día' : 'días'} · ${grandTotalRoutes} ${grandTotalRoutes === 1 ? 'ruta' : 'rutas'}${grandTotalKm > 0 ? ` · ${grandTotalKm.toFixed(1)} km` : ''}${editBadge}`;
+  }
+
+  function renderSavedItineraries() {
+    const listEl = document.getElementById('saved-itineraries-list');
+    const countEl = document.getElementById('saved-itineraries-count');
+    if (!listEl || !countEl) return;
+
+    const trips = normalizeSavedItineraries(state.savedItineraries);
+    countEl.textContent = `${trips.length} ${trips.length === 1 ? 'guardado' : 'guardados'}`;
+
+    if (trips.length === 0) {
+      listEl.innerHTML = `<div style="font-size:12.5px; color:var(--muted); text-align:center; padding:12px;">Aún no tienes itinerarios de varios días guardados. Crea uno arriba y pulsa "Guardar itinerario".</div>`;
+      return;
+    }
+
+    listEl.innerHTML = trips.map(trip => {
+      let totalRoutes = 0;
+      let totalKm = 0;
+      const daysHtml = trip.days.map((d, dIdx) => {
+        const st = computeDayStats(d);
+        totalRoutes += st.stops.length;
+        totalKm += st.km;
+        const routeNames = st.stops.length > 0
+          ? st.stops.map(r => `${getPlanCategoryEmojiHtml(r, 13)}${escapeHtml(r.name)}`).join(' → ')
+          : '<span style="color:var(--muted); font-style:italic;">Sin rutas</span>';
+        const noteSuffix = d.note ? ` <em>(${escapeHtml(d.note)})</em>` : '';
+        return `<div style="font-size:12px; line-height:1.35;"><b>Día ${dIdx + 1}:</b> ${routeNames}${noteSuffix}</div>`;
+      }).join('');
+
+      return `
+        <div class="saved-trip-card">
+          <div class="saved-trip-head">
+            <div>
+              <div style="font-size:14px; font-weight:800; color:var(--text);">${escapeHtml(trip.title)}</div>
+              <div class="saved-trip-meta">${trip.days.length} ${trip.days.length === 1 ? 'día' : 'días'} · ${totalRoutes} ${totalRoutes === 1 ? 'ruta' : 'rutas'}${totalKm > 0 ? ` · ${totalKm.toFixed(1)} km` : ''}</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:3px;">${daysHtml}</div>
+          <div class="saved-trip-actions">
+            <button type="button" class="btn-primary" style="padding:7px 11px; font-size:12px;" onclick="viewSavedItineraryOnMap('${escapeHtml(trip.id)}')">🗺️ Ver en mapa</button>
+            <button type="button" class="btn-secondary" style="padding:7px 10px; font-size:12px;" onclick="loadSavedItineraryIntoDraft('${escapeHtml(trip.id)}')">✏️ Editar</button>
+            <button type="button" class="btn-secondary" style="padding:7px 10px; font-size:12px;" onclick="loadSavedItineraryIntoActive('${escapeHtml(trip.id)}')">📥 Cargar en Activo</button>
+            <button type="button" class="radius-pill" style="color:#a7332e; border-color:#ecc1be; background:var(--danger-light); padding:6px 10px;" onclick="deleteSavedItinerary('${escapeHtml(trip.id)}')">🗑️ Borrar</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
 
   function addToItinerary() {
     const id = document.getElementById('itin-select').value;
-    if (!id) return;
+    if (!id || !state.plans.some(p => p.id === id)) return;
     if (!itineraryIds.includes(id)) itineraryIds.push(id);
     renderItinerary();
   }
@@ -6246,6 +7536,779 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
     if (stops.length === 0) { showToast('Añade paradas primero'); return; }
     const coords = stops.map(p => `${p.lat},${p.lng}`).join('/');
     window.open(`https://www.google.com/maps/dir/${coords}`, '_blank');
+  }
+
+  /* ---------------- SAVED ITINERARIES ON MAP (DOTTED ROAD LINES) ---------------- */
+  function loadRoadLegCache() {
+    try {
+      const raw = localStorage.getItem(ROAD_CACHE_STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === 'object') ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveRoadLegCache() {
+    try {
+      const keys = Object.keys(roadLegCache);
+      if (keys.length > ROAD_CACHE_MAX_ENTRIES) {
+        keys
+          .sort((a, b) => (roadLegCache[a]?.ts || 0) - (roadLegCache[b]?.ts || 0))
+          .slice(0, keys.length - ROAD_CACHE_MAX_ENTRIES)
+          .forEach(k => delete roadLegCache[k]);
+      }
+      localStorage.setItem(ROAD_CACHE_STORAGE_KEY, JSON.stringify(roadLegCache));
+    } catch (e) {
+      // Ignore storage quota errors silently; cache stays in memory
+    }
+  }
+
+  function getRoadCacheKey(fromPlan, toPlan) {
+    return `${fromPlan.lat.toFixed(4)},${fromPlan.lng.toFixed(4)}->${toPlan.lat.toFixed(4)},${toPlan.lng.toFixed(4)}`;
+  }
+
+  function simplifyLatLngCoords(coords, maxPts = 240) {
+    if (!Array.isArray(coords) || coords.length <= maxPts) return coords;
+    const step = (coords.length - 1) / (maxPts - 1);
+    const out = [];
+    for (let i = 0; i < maxPts - 1; i++) {
+      const pt = coords[Math.round(i * step)];
+      out.push([Number(pt[0].toFixed(5)), Number(pt[1].toFixed(5))]);
+    }
+    const last = coords[coords.length - 1];
+    out.push([Number(last[0].toFixed(5)), Number(last[1].toFixed(5))]);
+    return out;
+  }
+
+  function formatDurationEs(mins) {
+    if (typeof mins !== 'number' || isNaN(mins) || mins < 1) return '<1 min';
+    const rounded = Math.round(mins);
+    const h = Math.floor(rounded / 60);
+    const m = rounded % 60;
+    if (h === 0) return `${m} min`;
+    return m === 0 ? `${h} h` : `${h} h ${m} min`;
+  }
+
+  function getDayColor(dayIdx) {
+    return ITIN_DAY_COLORS[dayIdx % ITIN_DAY_COLORS.length];
+  }
+
+  function getActiveSavedItineraryObj() {
+    if (!activeMapItineraryId) return null;
+    const list = normalizeSavedItineraries(state.savedItineraries);
+    return list.find(t => t.id === activeMapItineraryId) || null;
+  }
+
+  function getVisibleActiveItineraryPlanIds() {
+    const trip = getActiveSavedItineraryObj();
+    const ids = new Set();
+    if (!trip) return ids;
+    trip.days.forEach((d, dIdx) => {
+      if (activeMapItinDayFilter !== 'all' && activeMapItinDayFilter !== dIdx) return;
+      (d.routeIds || []).forEach(rid => ids.add(rid));
+    });
+    return ids;
+  }
+
+  function updateItinMapFloatingBtn() {
+    const btn = document.getElementById('itin-map-btn');
+    if (!btn) return;
+    const activeTrip = getActiveSavedItineraryObj();
+    if (activeTrip) {
+      btn.classList.add('itin-active');
+      btn.textContent = '🗓️ Itinerario ✓';
+    } else {
+      btn.classList.remove('itin-active');
+      btn.textContent = '🗓️ Itinerarios';
+    }
+  }
+
+  function buildRoadConnectedCoords(fromPlan, toPlan, rawRoadCoords) {
+    const pts = rawRoadCoords.map(p => [Number(p[0]), Number(p[1])]);
+    if (pts.length === 0) return [[fromPlan.lat, fromPlan.lng], [toPlan.lat, toPlan.lng]];
+    if (haversineKm(fromPlan.lat, fromPlan.lng, pts[0][0], pts[0][1]) > 0.15) {
+      pts.unshift([fromPlan.lat, fromPlan.lng]);
+    }
+    const last = pts[pts.length - 1];
+    if (haversineKm(toPlan.lat, toPlan.lng, last[0], last[1]) > 0.15) {
+      pts.push([toPlan.lat, toPlan.lng]);
+    }
+    return pts;
+  }
+
+  async function fetchRoadLeg(fromPlan, toPlan, forceRetry = false) {
+    const straightKm = haversineKm(fromPlan.lat, fromPlan.lng, toPlan.lat, toPlan.lng);
+    if (straightKm < 0.05) {
+      return {
+        coords: [[fromPlan.lat, fromPlan.lng], [toPlan.lat, toPlan.lng]],
+        distanceKm: straightKm,
+        durationMin: 0,
+        isRoad: true
+      };
+    }
+
+    const cacheKey = getRoadCacheKey(fromPlan, toPlan);
+    if (!forceRetry && roadLegCache[cacheKey] && Array.isArray(roadLegCache[cacheKey].coords) && roadLegCache[cacheKey].coords.length >= 2) {
+      const cached = roadLegCache[cacheKey];
+      return {
+        coords: buildRoadConnectedCoords(fromPlan, toPlan, cached.coords),
+        distanceKm: cached.distanceKm,
+        durationMin: cached.durationMin,
+        isRoad: true
+      };
+    }
+
+    const url = `https://router.project-osrm.org/route/v1/driving/${fromPlan.lng},${fromPlan.lat};${toPlan.lng},${toPlan.lat}?overview=full&geometries=geojson`;
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 8500) : null;
+
+    try {
+      const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const route = data && data.code === 'Ok' && Array.isArray(data.routes) && data.routes[0];
+      const geom = route && route.geometry && Array.isArray(route.geometry.coordinates) ? route.geometry.coordinates : null;
+      if (!route || !geom || geom.length < 2) throw new Error('NoRoute');
+
+      const latLngs = simplifyLatLngCoords(geom.map(c => [c[1], c[0]]), 240);
+      const distanceKm = Number(((route.distance || 0) / 1000).toFixed(1));
+      const durationMin = Math.round((route.duration || 0) / 60);
+
+      roadLegCache[cacheKey] = {
+        coords: latLngs,
+        distanceKm,
+        durationMin,
+        ts: Date.now()
+      };
+      saveRoadLegCache();
+
+      return {
+        coords: buildRoadConnectedCoords(fromPlan, toPlan, latLngs),
+        distanceKm,
+        durationMin,
+        isRoad: true
+      };
+    } catch (e) {
+      if (timer) clearTimeout(timer);
+      return {
+        coords: [[fromPlan.lat, fromPlan.lng], [toPlan.lat, toPlan.lng]],
+        distanceKm: Number(straightKm.toFixed(1)),
+        durationMin: null,
+        isRoad: false
+      };
+    }
+  }
+
+  function buildActiveItineraryPlan(trip) {
+    const dayBlocks = [];
+    let missingCount = 0;
+
+    trip.days.forEach((d, dIdx) => {
+      if (activeMapItinDayFilter !== 'all' && activeMapItinDayFilter !== dIdx) return;
+      const validStops = [];
+      (d.routeIds || []).forEach(rid => {
+        const plan = state.plans.find(p => p.id === rid && typeof p.lat === 'number' && !isNaN(p.lat) && typeof p.lng === 'number' && !isNaN(p.lng));
+        if (plan) validStops.push(plan);
+        else missingCount++;
+      });
+      dayBlocks.push({
+        dayIdx: dIdx,
+        dayNumber: dIdx + 1,
+        note: d.note || '',
+        color: getDayColor(dIdx),
+        stops: validStops
+      });
+    });
+
+    const legs = [];
+    for (let b = 0; b < dayBlocks.length; b++) {
+      const blk = dayBlocks[b];
+      for (let s = 1; s < blk.stops.length; s++) {
+        legs.push({
+          from: blk.stops[s - 1],
+          to: blk.stops[s],
+          dayIdx: blk.dayIdx,
+          dayNumber: blk.dayNumber,
+          stopIdx: s - 1,
+          toDayIdx: blk.dayIdx,
+          toDayNumber: blk.dayNumber,
+          toStopIdx: s,
+          isTransfer: false,
+          color: blk.color
+        });
+      }
+      if (activeMapItinDayFilter === 'all' && activeMapItinJoinDays && blk.stops.length > 0) {
+        for (let nb = b + 1; nb < dayBlocks.length; nb++) {
+          if (dayBlocks[nb].stops.length > 0) {
+            legs.push({
+              from: blk.stops[blk.stops.length - 1],
+              to: dayBlocks[nb].stops[0],
+              dayIdx: blk.dayIdx,
+              dayNumber: blk.dayNumber,
+              stopIdx: blk.stops.length - 1,
+              toDayIdx: dayBlocks[nb].dayIdx,
+              toDayNumber: dayBlocks[nb].dayNumber,
+              toStopIdx: 0,
+              isTransfer: true,
+              color: ITIN_TRANSFER_COLOR
+            });
+            break;
+          }
+        }
+      }
+    }
+
+    return { dayBlocks, legs, missingCount };
+  }
+
+  function addDottedItinLineToLayer(legObj, result) {
+    if (!savedItinLayer || !result || !Array.isArray(result.coords) || result.coords.length < 2) return;
+    const isRoad = Boolean(result.isRoad);
+    const isTransfer = Boolean(legObj.isTransfer);
+    const weight = isTransfer ? 4 : 4.5;
+    const dash = isTransfer ? '1, 13' : (isRoad ? '1, 11' : '1, 14');
+    const haloWeight = isTransfer ? 7 : (isRoad ? 7.5 : 6.5);
+    const haloOpacity = isRoad ? 0.9 : 0.68;
+    const mainOpacity = isRoad ? 0.98 : 0.72;
+
+    L.polyline(result.coords, {
+      color: '#ffffff',
+      weight: haloWeight,
+      opacity: haloOpacity,
+      dashArray: dash,
+      lineCap: 'round',
+      lineJoin: 'round',
+      interactive: false
+    }).addTo(savedItinLayer);
+
+    const line = L.polyline(result.coords, {
+      color: legObj.color,
+      weight,
+      opacity: mainOpacity,
+      dashArray: dash,
+      lineCap: 'round',
+      lineJoin: 'round'
+    });
+
+    const headerTxt = isTransfer
+      ? `🔗 Cambio Día ${legObj.dayNumber} → Día ${legObj.toDayNumber}`
+      : `Día ${legObj.dayNumber} · Parada ${legObj.stopIdx + 1} → ${legObj.toStopIdx + 1}`;
+    const modeTxt = isRoad
+      ? `🛣️ ${result.distanceKm.toFixed(1)} km por carretera${result.durationMin !== null ? ` · ~${formatDurationEs(result.durationMin)}` : ''}`
+      : `⋯ ${result.distanceKm.toFixed(1)} km en línea recta (sin ruta por carretera)`;
+    line.bindPopup(`
+      <div style="min-width:185px; font-family:inherit;">
+        <div style="font-weight:800; font-size:12.5px; color:${escapeHtml(legObj.color)}; margin-bottom:2px;">${escapeHtml(headerTxt)}</div>
+        <div style="font-size:12px; font-weight:700; margin-bottom:3px;">${escapeHtml(legObj.from.name)} → ${escapeHtml(legObj.to.name)}</div>
+        <div style="font-size:11.5px; color:#475569;">${modeTxt}</div>
+      </div>
+    `);
+    line.addTo(savedItinLayer);
+  }
+
+  function addStopBadgesAndFallbackPins(dayBlocks) {
+    if (!savedItinLayer) return;
+
+    const badgesByPlanId = new Map();
+    dayBlocks.forEach(blk => {
+      blk.stops.forEach((plan, sIdx) => {
+        if (!badgesByPlanId.has(plan.id)) {
+          badgesByPlanId.set(plan.id, { plan, entries: [] });
+        }
+        badgesByPlanId.get(plan.id).entries.push({
+          dayNumber: blk.dayNumber,
+          stopNumber: sIdx + 1,
+          color: blk.color
+        });
+      });
+    });
+
+    badgesByPlanId.forEach(({ plan, entries }) => {
+      // Ensure stops hidden by regular map filters still appear cleanly
+      if (!mapMarkersById[plan.id]) {
+        const allCats = getAllCategories();
+        const planCats = getPlanCategoryIds(plan).map(cid => allCats.find(c => c.id === cid)).filter(Boolean);
+        const routeFillColor = getEffectiveRouteColor(plan, planCats);
+        const st = getPlanStatus(plan);
+        const stColor = st === 'done' ? '#10b981' : st === 'partial' ? '#f59e0b' : '#ef4444';
+        const emoji = planCats.length > 1 ? getMultiCategoryIconHtml(14) : ((planCats[0] && planCats[0].emoji) || '⛰️');
+        const fallbackMarker = L.marker([plan.lat, plan.lng], {
+          icon: L.divIcon({
+            html: `<div class="custom-pin itin-pin-highlighted" style="width:24px;height:24px;background:${escapeHtml(routeFillColor)};border:3px solid ${stColor};font-size:11px;">${emoji}</div>`,
+            className: '',
+            iconSize: [30, 30],
+            iconAnchor: [15, 15]
+          })
+        });
+        fallbackMarker.on('click', () => {
+          openItineraryStopPopup(plan, entries);
+        });
+        fallbackMarker.addTo(savedItinLayer);
+      }
+
+      const firstEntry = entries[0];
+      const badgeLabel = activeMapItinDayFilter !== 'all'
+        ? entries.map(e => `${e.stopNumber}`).join('·')
+        : entries.map(e => `D${e.dayNumber}·${e.stopNumber}`).join(' ');
+      const approxWidth = Math.max(22, badgeLabel.length * 7 + 12);
+
+      const badgeMarker = L.marker([plan.lat, plan.lng], {
+        zIndexOffset: 700,
+        icon: L.divIcon({
+          html: `<div class="itin-stop-badge-wrap"><span class="itin-stop-badge" style="background:${escapeHtml(firstEntry.color)};">${escapeHtml(badgeLabel)}</span></div>`,
+          className: '',
+          iconSize: [approxWidth, 20],
+          iconAnchor: [approxWidth / 2, 34]
+        })
+      });
+      badgeMarker.on('click', () => {
+        openItineraryStopPopup(plan, entries);
+      });
+      badgeMarker.addTo(savedItinLayer);
+    });
+  }
+
+  function openItineraryStopPopup(plan, entries) {
+    if (!map || !plan) return;
+    const tags = entries.map(e =>
+      `<span style="display:inline-block; background:${escapeHtml(e.color)}; color:#fff; border-radius:999px; padding:1px 7px; font-size:10.5px; font-weight:800; margin-right:3px;">Día ${e.dayNumber} · Parada ${e.stopNumber}</span>`
+    ).join('');
+    L.popup({ offset: [0, -14] })
+      .setLatLng([plan.lat, plan.lng])
+      .setContent(`
+        <div style="min-width:175px; font-family:inherit;">
+          <div style="margin-bottom:4px;">${tags}</div>
+          <div style="font-weight:800; font-size:13.5px; margin-bottom:2px; display:flex; align-items:center; gap:2px;">${getPlanCategoryEmojiHtml(plan, 14)}<span>${escapeHtml(plan.name)}</span></div>
+          ${plan.location ? `<div style="font-size:11.5px; color:#5b6960; margin-bottom:6px;">${escapeHtml(plan.location)}</div>` : ''}
+          <button onclick="openPlanInSites('${escapeHtml(plan.id)}')" style="width:100%; padding:6px; border:none; border-radius:8px; background:#0b3b2b; color:#fff; font-weight:700; cursor:pointer; font-size:12px;">Ver ficha y enlaces</button>
+        </div>
+      `)
+      .openOn(map);
+  }
+
+  function drawSavedItinOverlayFromResults(dayBlocks, legEntries) {
+    if (!savedItinLayer) return;
+    savedItinLayer.clearLayers();
+    legEntries.forEach(item => {
+      addDottedItinLineToLayer(item.leg, item.result);
+    });
+    addStopBadgesAndFallbackPins(dayBlocks);
+  }
+
+  function renderSavedItinDrawerUI(trip, dayBlocks, legEntries, pendingLegsCount) {
+    const titleEl = document.getElementById('itin-map-title');
+    const subEl = document.getElementById('itin-map-sub');
+    const changeBtn = document.getElementById('itin-map-change-btn');
+    const collapseBtn = document.getElementById('itin-map-collapse-btn');
+    const pickerBody = document.getElementById('itin-map-picker-body');
+    const viewerBody = document.getElementById('itin-map-viewer-body');
+    const dayPillsEl = document.getElementById('itin-map-day-pills');
+    const joinBtn = document.getElementById('itin-map-join-days-btn');
+    const retryBtn = document.getElementById('itin-map-retry-btn');
+    const bannerEl = document.getElementById('itin-map-status-banner');
+    const statusTxtEl = document.getElementById('itin-map-status-text');
+    const stopsListEl = document.getElementById('itin-map-stops-list');
+    const gmapsBtn = document.getElementById('itin-map-gmaps-btn');
+
+    if (!trip) return;
+
+    changeBtn.style.display = 'inline-flex';
+    collapseBtn.style.display = 'inline-flex';
+    collapseBtn.textContent = activeMapItinCollapsed ? '▴' : '▾';
+    pickerBody.style.display = 'none';
+    viewerBody.style.display = 'flex';
+
+    const totalStops = dayBlocks.reduce((acc, b) => acc + b.stops.length, 0);
+    const totalRoadKm = legEntries.reduce((acc, item) => acc + (item.result.distanceKm || 0), 0);
+    const roadLegsCount = legEntries.filter(item => item.result.isRoad).length;
+    const fallbackLegsCount = legEntries.filter(item => !item.result.isRoad && !item.loading).length;
+    const allHaveDuration = legEntries.length > 0 && legEntries.every(item => typeof item.result.durationMin === 'number');
+    const totalDurationMin = allHaveDuration ? legEntries.reduce((acc, item) => acc + item.result.durationMin, 0) : null;
+
+    titleEl.textContent = `🗓️ ${trip.title}`;
+    const filterLabel = activeMapItinDayFilter === 'all' ? `${trip.days.length} ${trip.days.length === 1 ? 'día' : 'días'}` : `Día ${activeMapItinDayFilter + 1}`;
+    subEl.textContent = `${filterLabel} · ${totalStops} ${totalStops === 1 ? 'parada' : 'paradas'}${legEntries.length > 0 ? ` · ${totalRoadKm.toFixed(1)} km${totalDurationMin !== null ? ` · ~${formatDurationEs(totalDurationMin)}` : ''}` : ''}`;
+
+    // Day pills
+    const allActive = activeMapItinDayFilter === 'all' ? 'active' : '';
+    const totalAllRoutes = trip.days.reduce((acc, d) => acc + (d.routeIds || []).filter(rid => state.plans.some(p => p.id === rid)).length, 0);
+    let pillsHtml = `<button type="button" class="itin-day-pill ${allActive}" onclick="setMapItinDayFilter('all')">Todos (${totalAllRoutes})</button>`;
+    trip.days.forEach((d, dIdx) => {
+      const cnt = (d.routeIds || []).filter(rid => state.plans.some(p => p.id === rid)).length;
+      const isAct = activeMapItinDayFilter === dIdx ? 'active' : '';
+      pillsHtml += `<button type="button" class="itin-day-pill ${isAct}" onclick="setMapItinDayFilter(${dIdx})"><span class="itin-day-dot" style="background:${getDayColor(dIdx)};"></span>D${dIdx + 1} (${cnt})</button>`;
+    });
+    dayPillsEl.innerHTML = pillsHtml;
+
+    const multiDayVisible = activeMapItinDayFilter === 'all' && trip.days.length > 1;
+    joinBtn.style.display = multiDayVisible ? 'inline-flex' : 'none';
+    joinBtn.classList.toggle('active', activeMapItinJoinDays);
+    gmapsBtn.style.display = totalStops >= 1 ? 'inline-flex' : 'none';
+    retryBtn.style.display = (fallbackLegsCount > 0 && pendingLegsCount === 0) ? 'inline-flex' : 'none';
+
+    // Status banner
+    bannerEl.classList.toggle('warn', fallbackLegsCount > 0 || lastItinMissingCount > 0);
+    if (legEntries.length === 0) {
+      statusTxtEl.textContent = lastItinMissingCount > 0
+        ? `⚠️ ${lastItinMissingCount} ruta(s) del itinerario ya no existen.`
+        : (totalStops === 1 ? 'Solo 1 parada en esta vista.' : 'Sin rutas con coordenadas en este filtro.');
+    } else if (pendingLegsCount > 0) {
+      statusTxtEl.textContent = `⏳ Trazando por carretera (${legEntries.length - pendingLegsCount}/${legEntries.length})…`;
+    } else if (fallbackLegsCount > 0) {
+      statusTxtEl.textContent = `🛣️ ${roadLegsCount}/${legEntries.length} tramos por carretera · ${fallbackLegsCount} en línea recta (sin conexión o sin carretera)`;
+    } else {
+      statusTxtEl.textContent = `🛣️ Recorrido trazado por carretera (${totalRoadKm.toFixed(1)} km${totalDurationMin !== null ? ` · ~${formatDurationEs(totalDurationMin)}` : ''})`;
+    }
+    if (lastItinMissingCount > 0 && legEntries.length > 0 && pendingLegsCount === 0) {
+      statusTxtEl.textContent += ` · ⚠️ ${lastItinMissingCount} ruta(s) borrada(s)`;
+    }
+
+    // Stops & legs list
+    const legMap = new Map();
+    legEntries.forEach(item => {
+      const k = `${item.leg.dayIdx}:${item.leg.stopIdx}->${item.leg.toDayIdx}:${item.leg.toStopIdx}`;
+      legMap.set(k, item);
+    });
+
+    let listHtml = '';
+    dayBlocks.forEach((blk, bIdx) => {
+      if (activeMapItinDayFilter === 'all') {
+        listHtml += `<div class="itin-day-divider"><span class="itin-day-dot" style="background:${blk.color};"></span><span>Día ${blk.dayNumber}${blk.note ? ` · <em style="color:var(--muted); font-weight:600;">${escapeHtml(blk.note)}</em>` : ''}</span></div>`;
+      } else if (blk.note) {
+        listHtml += `<div class="itin-day-divider"><em style="color:var(--muted); font-weight:600;">📝 ${escapeHtml(blk.note)}</em></div>`;
+      }
+
+      if (blk.stops.length === 0) {
+        listHtml += `<div style="font-size:11.5px; color:var(--muted); padding:3px 6px;">Sin paradas en Día ${blk.dayNumber}</div>`;
+      }
+
+      blk.stops.forEach((plan, sIdx) => {
+        const badgeLabel = activeMapItinDayFilter !== 'all' ? `${sIdx + 1}` : `D${blk.dayNumber}·${sIdx + 1}`;
+        listHtml += `
+          <div class="itin-map-stop-row" onclick="focusItineraryStopOnMap('${escapeHtml(plan.id)}', ${blk.dayNumber}, ${sIdx + 1}, '${blk.color}')">
+            <span class="itin-stop-badge" style="background:${blk.color}; border-width:1.5px;">${escapeHtml(badgeLabel)}</span>
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:12.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${getPlanCategoryEmojiHtml(plan, 13)}${escapeHtml(plan.name)}</div>
+              ${plan.location ? `<div style="font-size:10.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(plan.location)}</div>` : ''}
+            </div>
+          </div>
+        `;
+        if (sIdx < blk.stops.length - 1) {
+          const item = legMap.get(`${blk.dayIdx}:${sIdx}->${blk.dayIdx}:${sIdx + 1}`);
+          if (item) {
+            const txt = item.loading
+              ? `${item.result.distanceKm.toFixed(1)} km (buscando carretera…)`
+              : (item.result.isRoad
+                ? `${item.result.distanceKm.toFixed(1)} km carretera${item.result.durationMin !== null ? ` · ~${formatDurationEs(item.result.durationMin)}` : ''}`
+                : `${item.result.distanceKm.toFixed(1)} km línea recta`);
+            listHtml += `<div class="itin-leg-connector" style="color:${blk.color};"><span class="itin-leg-dots"></span><span>${escapeHtml(txt)}</span></div>`;
+          }
+        }
+      });
+
+      if (activeMapItinDayFilter === 'all' && activeMapItinJoinDays && blk.stops.length > 0) {
+        for (let nb = bIdx + 1; nb < dayBlocks.length; nb++) {
+          if (dayBlocks[nb].stops.length > 0) {
+            const nextBlk = dayBlocks[nb];
+            const item = legMap.get(`${blk.dayIdx}:${blk.stops.length - 1}->${nextBlk.dayIdx}:0`);
+            if (item) {
+              const txt = item.loading
+                ? `Cambio a D${nextBlk.dayNumber}: ${item.result.distanceKm.toFixed(1)} km (buscando carretera…)`
+                : (item.result.isRoad
+                  ? `Cambio a D${nextBlk.dayNumber}: ${item.result.distanceKm.toFixed(1)} km carretera${item.result.durationMin !== null ? ` · ~${formatDurationEs(item.result.durationMin)}` : ''}`
+                  : `Cambio a D${nextBlk.dayNumber}: ${item.result.distanceKm.toFixed(1)} km línea recta`);
+              listHtml += `<div class="itin-leg-connector" style="color:${ITIN_TRANSFER_COLOR};"><span class="itin-leg-dots"></span><span>${escapeHtml(txt)}</span></div>`;
+            }
+            break;
+          }
+        }
+      }
+    });
+
+    stopsListEl.innerHTML = listHtml;
+  }
+
+  function fitActiveSavedItineraryOnMap() {
+    if (!map || !savedItinLayer) return;
+    const trip = getActiveSavedItineraryObj();
+    if (!trip) return;
+    const { dayBlocks } = buildActiveItineraryPlan(trip);
+    const coords = [];
+    dayBlocks.forEach(blk => blk.stops.forEach(p => coords.push([p.lat, p.lng])));
+    lastItinLegResults.forEach(item => {
+      if (item && item.result && Array.isArray(item.result.coords)) {
+        item.result.coords.forEach(pt => coords.push(pt));
+      }
+    });
+    if (coords.length === 0) return;
+    if (coords.length === 1) {
+      map.flyTo(coords[0], 13);
+      return;
+    }
+    const bottomPad = activeMapItinCollapsed ? 90 : Math.min(280, Math.round((map.getSize().y || 600) * 0.48));
+    map.fitBounds(L.latLngBounds(coords), { paddingTopLeft: [40, 78], paddingBottomRight: [40, bottomPad] });
+  }
+
+  function focusItineraryStopOnMap(planId, dayNumber, stopNumber, color) {
+    const plan = state.plans.find(p => p.id === planId);
+    if (!plan || !map) return;
+    map.flyTo([plan.lat, plan.lng], Math.max(map.getZoom(), 12));
+    setTimeout(() => {
+      openItineraryStopPopup(plan, [{ dayNumber, stopNumber, color }]);
+    }, 280);
+  }
+
+  async function renderSavedItineraryOnMap(fitAfter = true, forceRetry = false) {
+    const trip = getActiveSavedItineraryObj();
+    if (!trip || !map || !savedItinLayer) return;
+
+    const mySeq = ++itinMapRenderSeq;
+    const { dayBlocks, legs, missingCount } = buildActiveItineraryPlan(trip);
+    lastItinMissingCount = missingCount;
+
+    // Immediately show straight-line dotted placeholders or cached road legs
+    const legEntries = legs.map(leg => {
+      const cacheKey = getRoadCacheKey(leg.from, leg.to);
+      const cached = (!forceRetry && roadLegCache[cacheKey]) ? roadLegCache[cacheKey] : null;
+      const straightKm = haversineKm(leg.from.lat, leg.from.lng, leg.to.lat, leg.to.lng);
+      if (straightKm < 0.05) {
+        return {
+          leg,
+          loading: false,
+          result: { coords: [[leg.from.lat, leg.from.lng], [leg.to.lat, leg.to.lng]], distanceKm: straightKm, durationMin: 0, isRoad: true }
+        };
+      }
+      if (cached) {
+        return {
+          leg,
+          loading: false,
+          result: { coords: buildRoadConnectedCoords(leg.from, leg.to, cached.coords), distanceKm: cached.distanceKm, durationMin: cached.durationMin, isRoad: true }
+        };
+      }
+      return {
+        leg,
+        loading: true,
+        result: { coords: [[leg.from.lat, leg.from.lng], [leg.to.lat, leg.to.lng]], distanceKm: Number(straightKm.toFixed(1)), durationMin: null, isRoad: false }
+      };
+    });
+
+    lastItinLegResults = legEntries;
+    renderMapMarkers();
+    drawSavedItinOverlayFromResults(dayBlocks, legEntries);
+    const pendingIndices = legEntries.map((e, i) => e.loading ? i : -1).filter(i => i !== -1);
+    itinRoutingInProgress = pendingIndices.length > 0;
+    renderSavedItinDrawerUI(trip, dayBlocks, legEntries, pendingIndices.length);
+    updateItinMapFloatingBtn();
+
+    if (fitAfter) fitActiveSavedItineraryOnMap();
+
+    // Fetch uncached road legs sequentially in pairs to be polite to public OSRM
+    let remaining = pendingIndices.length;
+    const concurrency = 2;
+    let cursor = 0;
+
+    async function worker() {
+      while (cursor < pendingIndices.length) {
+        const idx = pendingIndices[cursor++];
+        const item = legEntries[idx];
+        const res = await fetchRoadLeg(item.leg.from, item.leg.to, forceRetry);
+        if (mySeq !== itinMapRenderSeq) return; // Stale request cancelled
+        item.result = res;
+        item.loading = false;
+        remaining--;
+        drawSavedItinOverlayFromResults(dayBlocks, legEntries);
+        renderSavedItinDrawerUI(trip, dayBlocks, legEntries, remaining);
+      }
+    }
+
+    if (pendingIndices.length > 0) {
+      await Promise.all(Array.from({ length: Math.min(concurrency, pendingIndices.length) }, () => worker()));
+      if (mySeq === itinMapRenderSeq) {
+        itinRoutingInProgress = false;
+        if (fitAfter) fitActiveSavedItineraryOnMap();
+      }
+    }
+  }
+
+  function viewSavedItineraryOnMap(tripId) {
+    const trips = normalizeSavedItineraries(state.savedItineraries);
+    const trip = trips.find(t => t.id === tripId);
+    if (!trip) {
+      showToast('No se encontró el itinerario guardado');
+      return;
+    }
+
+    if (rouletteMapPickerActive) closeRouletteMapPicker(false);
+    if (itinMapPickerActive) closeItinMapPicker(false);
+    if (searchedPlace) clearMapPlaceSearch();
+    const emptyBanner = document.getElementById('map-empty-banner');
+    if (emptyBanner) emptyBanner.style.display = 'none';
+    const filterPanel = document.getElementById('map-filter-panel');
+    if (filterPanel) filterPanel.classList.remove('open');
+
+    activeMapItineraryId = trip.id;
+    activeMapItinDayFilter = 'all';
+    activeMapItinCollapsed = false;
+    savedItinMapDrawerOpen = true;
+
+    const sheet = document.getElementById('saved-itin-map-sheet');
+    if (sheet) {
+      sheet.classList.remove('collapsed');
+      sheet.classList.add('open');
+    }
+
+    switchTab('map');
+    setTimeout(() => {
+      if (map) map.invalidateSize();
+      renderSavedItineraryOnMap(true, false);
+    }, 100);
+  }
+
+  function renderSavedItinPickerList() {
+    const titleEl = document.getElementById('itin-map-title');
+    const subEl = document.getElementById('itin-map-sub');
+    const changeBtn = document.getElementById('itin-map-change-btn');
+    const collapseBtn = document.getElementById('itin-map-collapse-btn');
+    const pickerBody = document.getElementById('itin-map-picker-body');
+    const viewerBody = document.getElementById('itin-map-viewer-body');
+    const listEl = document.getElementById('itin-map-picker-list');
+
+    titleEl.textContent = '🗓️ Itinerarios guardados';
+    changeBtn.style.display = 'none';
+    collapseBtn.style.display = 'none';
+    viewerBody.style.display = 'none';
+    pickerBody.style.display = 'flex';
+
+    const trips = normalizeSavedItineraries(state.savedItineraries);
+    subEl.textContent = trips.length > 0
+      ? `${trips.length} ${trips.length === 1 ? 'guardado' : 'guardados'} · Toca uno para verlo con puntos por carretera`
+      : 'Aún no tienes itinerarios guardados';
+
+    if (trips.length === 0) {
+      listEl.innerHTML = `
+        <div style="text-align:center; padding:12px; font-size:12.5px; color:var(--muted);">
+          Crea y guarda un itinerario de varios días en la pestaña <b>Itinerario</b> para verlo dibujado aquí.
+          <div style="margin-top:8px;">
+            <button type="button" class="btn-primary" style="padding:8px 12px; font-size:12px; margin:0 auto;" onclick="closeSavedItineraryOnMap(false); switchTab('itinerary');">Ir a Itinerarios</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    listEl.innerHTML = trips.map(trip => {
+      let totalRoutes = 0;
+      let totalKm = 0;
+      trip.days.forEach(d => {
+        const st = computeDayStats(d);
+        totalRoutes += st.stops.length;
+        totalKm += st.km;
+      });
+      const isCur = trip.id === activeMapItineraryId;
+      return `
+        <button type="button" class="itin-picker-item" style="${isCur ? 'border-color:var(--primary); background:var(--primary-light);' : ''}" onclick="viewSavedItineraryOnMap('${escapeHtml(trip.id)}')">
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:13.5px; font-weight:800; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(trip.title)} ${isCur ? '✓' : ''}</div>
+            <div style="font-size:11.5px; color:var(--muted);">${trip.days.length} ${trip.days.length === 1 ? 'día' : 'días'} · ${totalRoutes} ${totalRoutes === 1 ? 'ruta' : 'rutas'}${totalKm > 0 ? ` · ~${totalKm.toFixed(1)} km` : ''}</div>
+          </div>
+          <span class="radius-pill" style="background:var(--primary); color:#fff; border-color:var(--primary);">Ver →</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function openSavedItinSelectorDrawer() {
+    const sheet = document.getElementById('saved-itin-map-sheet');
+    if (sheet) {
+      sheet.classList.remove('collapsed');
+      sheet.classList.add('open');
+    }
+    activeMapItinCollapsed = false;
+    savedItinMapDrawerOpen = true;
+    renderSavedItinPickerList();
+  }
+
+  function toggleSavedItinMapDrawer() {
+    const sheet = document.getElementById('saved-itin-map-sheet');
+    if (!sheet) return;
+    if (savedItinMapDrawerOpen) {
+      sheet.classList.remove('open');
+      savedItinMapDrawerOpen = false;
+      return;
+    }
+
+    if (rouletteMapPickerActive) closeRouletteMapPicker(false);
+    if (itinMapPickerActive) closeItinMapPicker(false);
+    document.getElementById('nearby-sheet').classList.remove('open');
+    document.getElementById('map-filter-panel').classList.remove('open');
+
+    savedItinMapDrawerOpen = true;
+    sheet.classList.add('open');
+
+    if (activeMapItineraryId && getActiveSavedItineraryObj()) {
+      sheet.classList.toggle('collapsed', activeMapItinCollapsed);
+      renderSavedItineraryOnMap(false, false);
+    } else {
+      sheet.classList.remove('collapsed');
+      activeMapItinCollapsed = false;
+      renderSavedItinPickerList();
+    }
+  }
+
+  function toggleSavedItinDrawerCollapse() {
+    activeMapItinCollapsed = !activeMapItinCollapsed;
+    const sheet = document.getElementById('saved-itin-map-sheet');
+    const collapseBtn = document.getElementById('itin-map-collapse-btn');
+    if (sheet) sheet.classList.toggle('collapsed', activeMapItinCollapsed);
+    if (collapseBtn) collapseBtn.textContent = activeMapItinCollapsed ? '▴' : '▾';
+  }
+
+  function setMapItinDayFilter(dayVal) {
+    activeMapItinDayFilter = dayVal;
+    renderSavedItineraryOnMap(true, false);
+  }
+
+  function toggleJoinDaysOnMap() {
+    activeMapItinJoinDays = !activeMapItinJoinDays;
+    renderSavedItineraryOnMap(false, false);
+  }
+
+  function retryRoadRoutingOnMap() {
+    renderSavedItineraryOnMap(false, true);
+  }
+
+  function openActiveMapItineraryInGoogleMaps() {
+    const trip = getActiveSavedItineraryObj();
+    if (!trip) return;
+    const { dayBlocks } = buildActiveItineraryPlan(trip);
+    const allStops = [];
+    dayBlocks.forEach(blk => blk.stops.forEach(p => allStops.push(p)));
+    if (allStops.length === 0) { showToast('No hay paradas en esta vista'); return; }
+    const coords = allStops.slice(0, 10).map(p => `${p.lat},${p.lng}`).join('/');
+    if (allStops.length > 10) showToast('Google Maps admite hasta 10 paradas seguidas; mostrando las primeras 10');
+    window.open(`https://www.google.com/maps/dir/${coords}`, '_blank');
+  }
+
+  function closeSavedItineraryOnMap(clearRoute = true) {
+    savedItinMapDrawerOpen = false;
+    activeMapItinCollapsed = false;
+    const sheet = document.getElementById('saved-itin-map-sheet');
+    if (sheet) {
+      sheet.classList.remove('open');
+      sheet.classList.remove('collapsed');
+    }
+    if (clearRoute) {
+      itinMapRenderSeq++;
+      activeMapItineraryId = null;
+      lastItinLegResults = [];
+      itinRoutingInProgress = false;
+      if (savedItinLayer) savedItinLayer.clearLayers();
+      renderMapMarkers();
+    }
+    updateItinMapFloatingBtn();
   }
 
   /* ---------------- SETTINGS MODAL ---------------- */
@@ -6288,6 +8351,8 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
     if (!confirm('¿Seguro que quieres borrar todas las rutas y dejar la app a 0?')) return;
     state.plans = [];
     expandedSiteIds.clear();
+    if (activeMapItineraryId) closeSavedItineraryOnMap(true);
+    if (itinMapPickerActive) closeItinMapPicker(false);
     saveState();
     renderMapMarkers();
     renderSites();
@@ -6303,6 +8368,8 @@ Asegúrate de que las rutas de cada opción estén geográficamente cerca entre 
     renderSites();
     renderRouletteControls();
     renderItinerary();
+    renderMultiDayBuilder();
+    renderSavedItineraries();
   });
 
   if ('serviceWorker' in navigator) {
